@@ -1,9 +1,28 @@
 package kandango.reagenica.registries;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
+
 import kandango.reagenica.Reagenica;
+import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockItemTagId;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -11,7 +30,162 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ReagenicaBlocks {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Reagenica.MODID);
   public static final DeferredRegister.Items BLOCKITEMS = DeferredRegister.createItems(Reagenica.MODID);
+  public static final List<ReagenicaBlockData<? extends Block>> blockDatas = new ArrayList<>();
 
-  public static final DeferredBlock<Block> INITIAL_BLOCK = BLOCKS.registerSimpleBlock("initial_block", p -> p.mapColor(MapColor.STONE));
-  public static final DeferredItem<BlockItem> INITIAL_BLOCK_ITEM = BLOCKITEMS.registerSimpleBlockItem(INITIAL_BLOCK);
+  public static final ReagenicaBlockData<Block> INITIAL_BLOCK = ReagenicaBlockData.Builder.of("initial_block").properties(p -> p.strength(1.0f)).tool(Tool.PICKAXE).build();
+
+  public static record ReagenicaBlockData<T extends Block>(DeferredBlock<T> block, DeferredItem<BlockItem> item, ResourceKey<CreativeModeTab> tab, ModelType model, LootType loot, Set<TagKey<Block>> blockTags, Set<TagKey<Item>> itemTags){
+    public static class Builder<B extends Block>{
+      private final String name;
+      private ResourceKey<CreativeModeTab> tab;
+      private ModelType model;
+      private LootType loot;
+      private Tool properTool;
+      private UnaryOperator<BlockBehaviour.Properties> props;
+      private Function<BlockBehaviour.Properties, B> block;
+      private Supplier<? extends BlockItem> item;
+      private RequiredToolTier requiredToolTier;
+      private Set<TagKey<Block>> blockTags;
+      private Set<TagKey<Item>> itemTags;
+      private Builder(String name){
+        this(name, null, null);
+      }
+      private Builder(String name, Function<BlockBehaviour.Properties, B> block){
+        this(name, block, null);
+      }
+      private Builder(String name, Function<BlockBehaviour.Properties, B> block, Supplier<? extends BlockItem> item){
+        this.name = name;
+        this.tab = CreativeModeTabs.TOOLS_AND_UTILITIES;
+        this.model = ModelType.CUBE_ALL;
+        this.loot = new LootType.Self();
+        this.props = p -> p;
+        this.block = block;
+        this.item = item;
+        this.requiredToolTier = RequiredToolTier.NONE;
+        this.properTool = Tool.NONE;
+        this.blockTags = new HashSet<>();
+        this.itemTags = new HashSet<>();
+      }
+
+      public static Builder<Block> of(String name){
+        return new Builder<>(name);
+      }
+      public static <X extends Block> Builder<X> of(String name, Function<BlockBehaviour.Properties, X> blockSupplier){
+        return new Builder<>(name, blockSupplier);
+      }
+      public static <X extends Block> Builder<X> of(String name, Function<BlockBehaviour.Properties, X> blockSupplier, Supplier<? extends BlockItem> itemSupplier){
+        Objects.requireNonNull(blockSupplier);
+        return new Builder<>(name, blockSupplier, itemSupplier);
+      }
+
+      public Builder<B> creativeTab(ResourceKey<CreativeModeTab> tab){
+        this.tab = tab;
+        return this;
+      }
+      public Builder<B> model(ModelType type){
+        this.model = type;
+        return this;
+      }
+      public Builder<B> loot(LootType type){
+        this.loot = type;
+        return this;
+      }
+      public Builder<B> tool(Tool tool){
+        this.properTool = tool;
+        return this;
+      }
+      public Builder<B> miningLevel(RequiredToolTier tier){
+        this.requiredToolTier = tier;
+        return this;
+      }
+      @SafeVarargs
+      public final Builder<B> blockTags(TagKey<Block>... tags){
+        for(TagKey<Block> tag : tags){
+          this.blockTags.add(tag);
+        }
+        return this;
+      }
+      @SafeVarargs
+      public final Builder<B> itemTags(TagKey<Item>... tags){
+        for(TagKey<Item> tag : tags){
+          this.itemTags.add(tag);
+        }
+        return this;
+      }
+      @SafeVarargs
+      public final Builder<B> blockAndItemTags(BlockItemTagId... tags){
+        for(BlockItemTagId tagPair : tags){
+          this.blockTags.add(tagPair.block());
+          this.itemTags.add(tagPair.item());
+        }
+        return this;
+      }
+      public Builder<B> properties(UnaryOperator<BlockBehaviour.Properties> props){
+        this.props = this.props.andThen(props)::apply;
+        return this;
+      }
+      @SuppressWarnings("unchecked")
+      public ReagenicaBlockData<B> build(){
+        this.properTool.nativeTag().ifPresent(blockTags::add);
+        this.requiredToolTier.nativeTag().ifPresent(blockTags::add);
+        ReagenicaBlockData<B> data;
+        if(this.block == null){
+          DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, props);
+          DeferredItem<BlockItem> item = BLOCKITEMS.registerSimpleBlockItem(block);
+          data = (ReagenicaBlockData<B>) new ReagenicaBlockData<>(block, item, this.tab, this.model, this.loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
+        }else if(this.item == null){
+          DeferredBlock<B> block = BLOCKS.registerBlock(name, this.block, props);
+          DeferredItem<BlockItem> item = BLOCKITEMS.registerSimpleBlockItem(block);
+          data = new ReagenicaBlockData<>(block, item, tab, model, loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
+        }else{
+          DeferredBlock<B> block = BLOCKS.registerBlock(name, this.block, props);
+          DeferredItem<BlockItem> item = BLOCKITEMS.registerItem(name, p -> this.item.get());
+          data = new ReagenicaBlockData<>(block, item, tab, model, loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
+        }
+        blockDatas.add(data);
+        return data;
+      }
+    }
+
+    public static enum ModelType {
+      CUBE_ALL,
+      CUBE_COLUMN,
+      CROSS,
+      DIRECTIONAL
+    }
+    public static enum Tool {
+      NONE(null),
+      PICKAXE(BlockTags.MINEABLE_WITH_PICKAXE),
+      AXE(BlockTags.MINEABLE_WITH_AXE),
+      SHOVEL(BlockTags.MINEABLE_WITH_SHOVEL),
+      HOE(BlockTags.MINEABLE_WITH_HOE);
+      private final TagKey<Block> nativeTag;
+      private Tool(TagKey<Block> tag){
+        this.nativeTag = tag;
+      }
+      public Optional<TagKey<Block>> nativeTag(){
+        return Optional.ofNullable(this.nativeTag);
+      }
+    }
+    public static enum RequiredToolTier {
+      NONE(null),
+      STONE(BlockTags.NEEDS_STONE_TOOL),
+      IRON(BlockTags.NEEDS_IRON_TOOL),
+      DIAMOND(BlockTags.NEEDS_DIAMOND_TOOL);
+      private final TagKey<Block> nativeTag;
+      private RequiredToolTier(TagKey<Block> tag){
+        this.nativeTag = tag;
+      }
+      public Optional<TagKey<Block>> nativeTag(){
+        return Optional.ofNullable(this.nativeTag);
+      }
+    }
+    public static sealed interface LootType {
+      public record Self() implements LootType{}
+      public record SilkTouchOnly() implements LootType{}
+      public record Ore(DeferredItem<? extends Item> item, int min, int max) implements LootType{}
+      public record Other(DeferredItem<? extends Item> item) implements LootType{}
+      public record Leaf(DeferredBlock<SaplingBlock> sapling, Optional<DeferredItem<? extends Item>> other) implements LootType{}
+    }
+  }
 }
