@@ -1,5 +1,7 @@
 {
   "values": [
-    "reagenica:initial_block"
+    "reagenica:initial_block",
+    "reagenica:oilsand_ore",
+    "reagenica:deepslate_oilsand_ore"
   ]
 }

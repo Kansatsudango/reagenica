@@ -2,10 +2,12 @@ package kandango.reagenica.generator;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.registries.ReagenicaBlocks;
+import kandango.reagenica.registries.ReagenicaItems;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
@@ -20,6 +22,7 @@ public class ReagenicaModelProvider extends ModelProvider{
 
   @Override
   protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+    itemModels.generateFlatItem(ReagenicaItems.TESTTUBE.get(), ModelTemplates.FLAT_ITEM);
     ReagenicaBlocks.blockDatas.forEach(entry -> {
       ModelType type = entry.model();
       switch (type) {

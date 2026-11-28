@@ -11,9 +11,11 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
+import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTagId;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
@@ -22,7 +24,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -33,6 +37,23 @@ public class ReagenicaBlocks {
   public static final List<ReagenicaBlockData<? extends Block>> blockDatas = new ArrayList<>();
 
   public static final ReagenicaBlockData<Block> INITIAL_BLOCK = ReagenicaBlockData.Builder.of("initial_block").properties(p -> p.strength(1.0f)).tool(Tool.PICKAXE).build();
+
+  private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
+  private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();
+  public static final ReagenicaBlockData<Block> OILSAND_ORE = ReagenicaBlockData.Builder
+                                                                .of("oilsand_ore")
+                                                                .properties(stoneOresProps)
+                                                                .tool(Tool.PICKAXE)
+                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE,1,3))
+                                                                .blockAndItemTags(BlockItemTags.ORES)
+                                                                .build();
+  public static final ReagenicaBlockData<Block> DEEPSLATE_OILSAND_ORE = ReagenicaBlockData.Builder
+                                                                .of("deepslate_oilsand_ore")
+                                                                .properties(deepslateOresProps)
+                                                                .tool(Tool.PICKAXE)
+                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE,1,3))
+                                                                .blockAndItemTags(BlockItemTags.ORES)
+                                                                .build();
 
   public static record ReagenicaBlockData<T extends Block>(DeferredBlock<T> block, DeferredItem<BlockItem> item, ResourceKey<CreativeModeTab> tab, ModelType model, LootType loot, Set<TagKey<Block>> blockTags, Set<TagKey<Item>> itemTags){
     public static class Builder<B extends Block>{
