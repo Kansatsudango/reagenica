@@ -44,18 +44,26 @@ public class ReagenicaBlocks {
                                                                 .of("oilsand_ore")
                                                                 .properties(stoneOresProps)
                                                                 .tool(Tool.PICKAXE)
-                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE,1,3))
+                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE.item(),1,3))
                                                                 .blockAndItemTags(BlockItemTags.ORES)
                                                                 .build();
   public static final ReagenicaBlockData<Block> DEEPSLATE_OILSAND_ORE = ReagenicaBlockData.Builder
                                                                 .of("deepslate_oilsand_ore")
                                                                 .properties(deepslateOresProps)
                                                                 .tool(Tool.PICKAXE)
-                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE,1,3))
+                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE.item(),1,3))
                                                                 .blockAndItemTags(BlockItemTags.ORES)
                                                                 .build();
 
-  public static record ReagenicaBlockData<T extends Block>(DeferredBlock<T> block, DeferredItem<BlockItem> item, ResourceKey<CreativeModeTab> tab, ModelType model, LootType loot, Set<TagKey<Block>> blockTags, Set<TagKey<Item>> itemTags){
+  public static record ReagenicaBlockData<T extends Block>(
+    DeferredBlock<T> block, 
+    DeferredItem<BlockItem> item, 
+    ResourceKey<CreativeModeTab> tab, 
+    ModelType model, 
+    LootType loot, 
+    Set<TagKey<Block>> blockTags, 
+    Set<TagKey<Item>> itemTags
+  ) {
     public static class Builder<B extends Block>{
       private final String name;
       private ResourceKey<CreativeModeTab> tab;
