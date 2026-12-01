@@ -26,6 +26,14 @@ public class ReagenicaCreativeTabs {
                       .displayItems(new TabItemGenerator(ReagenicaCreativeTabs.REAGENICA::key)).build()
                     
               );
+  public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOODS = 
+              CREATIVE_TABS.register("foods", 
+              () -> CreativeModeTab.builder()
+                      .title(Component.translatable("itemGroup.reagenica.foods"))
+                      .icon(() -> ReagenicaItems.NIKUJAGA.item().get().getDefaultInstance())
+                      .displayItems(new TabItemGenerator(ReagenicaCreativeTabs.FOODS::key)).build()
+                    
+              );
   
   public static class TabItemGenerator implements DisplayItemsGenerator{
     private final Supplier<ResourceKey<CreativeModeTab>> key;
