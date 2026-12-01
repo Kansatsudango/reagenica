@@ -42,9 +42,41 @@ public class ReagenicaFluids {
 
   public static final List<ReagenicaFluidData<?>> fluidDatas = new ArrayList<>();
 
+  public static final ReagenicaFluidData<LiquidBlock> BIOETHANOL = ReagenicaFluidData.Builder.of("bioethanol").color(0x99ffddbb).build();
   public static final ReagenicaFluidData<LiquidBlock> SULFURIC_ACID = ReagenicaFluidData.Builder.of("sulfuric_acid").color(0xFFDDAA22).build();
-
-  public static final ReagenicaFluidData<LiquidBlock> CRUDE_OIL = ReagenicaFluidData.Builder.of("crude_oil").color(0xFF222222).opaque().build();
+  public static final ReagenicaFluidData<LiquidBlock> DILUTE_SULFURIC_ACID = ReagenicaFluidData.Builder.of("dilute_sulfuric_acid").color(0xFFDDCF7C).build();
+  public static final ReagenicaFluidData<LiquidBlock> SODIUM_HYDROXIDE = ReagenicaFluidData.Builder.of("sodium_hydroxide").color(0xFF2196F3).build();
+  public static final ReagenicaFluidData<LiquidBlock> HYDROCHLORIC_ACID = ReagenicaFluidData.Builder.of("hydrochloric_acid").color(0xFF4CAF50).build();
+  public static final ReagenicaFluidData<LiquidBlock> ETHANOL = ReagenicaFluidData.Builder.of("ethanol").color(0xFFDCDcdc).build();
+  public static final ReagenicaFluidData<LiquidBlock> PHOSPHORIC_ACID = ReagenicaFluidData.Builder.of("phosphoric_acid").color(0xFFFAA07A).build();
+  public static final ReagenicaFluidData<LiquidBlock> COPPER_SULFATE = ReagenicaFluidData.Builder.of("copper_sulfate").color(0xcc0099ff).build();
+  public static final ReagenicaFluidData<LiquidBlock> SOY_SAUCE = ReagenicaFluidData.Builder.of("soy_sauce").opaque().color(0xdd431606).build();
+  public static final ReagenicaFluidData<LiquidBlock> SALT_WATER = ReagenicaFluidData.Builder.of("salt_water").color(0xddb0e0e6).build();
+  public static final ReagenicaFluidData<LiquidBlock> DISTILLED_WATER = ReagenicaFluidData.Builder.of("distilled_water").color(0xcc5599ff).build();
+  public static final ReagenicaFluidData<LiquidBlock> HEATED_WATER = ReagenicaFluidData.Builder.of("heated_water").color(0xccfff0f5).build();
+  public static final ReagenicaFluidData<LiquidBlock> AQUA_REGIA = ReagenicaFluidData.Builder.of("aqua_regia").color(0xccfa8072).build();
+  public static final ReagenicaFluidData<LiquidBlock> ALUMINA_MELT = ReagenicaFluidData.Builder.of("alumina_melt").opaque().color(0x33cc9988).build();
+  public static final ReagenicaFluidData<LiquidBlock> SODIUM_CHLORIDE_MELT = ReagenicaFluidData.Builder.of("sodium_chloride_melt").color(0x339ea66f).build();
+  public static final ReagenicaFluidData<LiquidBlock> GOLD_SOLUTION = ReagenicaFluidData.Builder.of("gold_solution").color(0xbbffd700).build();
+  public static final ReagenicaFluidData<LiquidBlock> SILVER_SOLUTION = ReagenicaFluidData.Builder.of("silver_solution").color(0xbb87cefa).build();
+  public static final ReagenicaFluidData<LiquidBlock> PLATINUM_SOLUTION = ReagenicaFluidData.Builder.of("platinum_solution").color(0xbbdda0dd).build();
+  public static final ReagenicaFluidData<LiquidBlock> COOKING_SAKE = ReagenicaFluidData.Builder.of("cooking_sake").color(0xFFFFFFE0).build();
+  public static final ReagenicaFluidData<LiquidBlock> MIRIN = ReagenicaFluidData.Builder.of("mirin").color(0xFFF8E58C).build();
+  public static final ReagenicaFluidData<LiquidBlock> RICE_VINEGAR = ReagenicaFluidData.Builder.of("rice_vinegar").color(0xFFe0bc67).build();
+  public static final ReagenicaFluidData<LiquidBlock> FRUIT_VINEGAR = ReagenicaFluidData.Builder.of("fruit_vinegar").color(0xFFc93264).build();
+  public static final ReagenicaFluidData<LiquidBlock> WINE = ReagenicaFluidData.Builder.of("wine").color(0xFF59006b).build();
+  public static final ReagenicaFluidData<LiquidBlock> COOKING_OIL = ReagenicaFluidData.Builder.of("cooking_oil").color(0xfff8cb60).build();
+  public static final ReagenicaFluidData<LiquidBlock> CRUDE_OIL = ReagenicaFluidData.Builder.of("crude_oil").opaque().color(0xFF333333).build();
+  public static final ReagenicaFluidData<LiquidBlock> DIESEL_FUEL = ReagenicaFluidData.Builder.of("diesel_fuel").color(0xCC00ff7f).build();
+  public static final ReagenicaFluidData<LiquidBlock> NAPHTHA = ReagenicaFluidData.Builder.of("naphtha").color(0xCCFFFF00).build();
+  public static final ReagenicaFluidData<LiquidBlock> ETHYLENE = ReagenicaFluidData.Builder.of("ethylene").color(0xCCDCDCDC).build();
+  public static final ReagenicaFluidData<LiquidBlock> BENZENE = ReagenicaFluidData.Builder.of("benzene").color(0xCC808080).build();
+  public static final ReagenicaFluidData<LiquidBlock> AMMONIA = ReagenicaFluidData.Builder.of("ammonia").color(0xCC83ccd2).build();
+  public static final ReagenicaFluidData<LiquidBlock> HYDROGEN = ReagenicaFluidData.Builder.of("hydrogen").color(0xCCdddddd).build();
+  public static final ReagenicaFluidData<LiquidBlock> OXYGEN = ReagenicaFluidData.Builder.of("oxygen").color(0xCCffe4e1).build();
+  public static final ReagenicaFluidData<LiquidBlock> NITROGEN = ReagenicaFluidData.Builder.of("nitrogen").color(0xCCf0faff).build();
+  public static final ReagenicaFluidData<LiquidBlock> CHLORINE = ReagenicaFluidData.Builder.of("chlorine").color(0xCCB8D200).build();
+  public static final ReagenicaFluidData<LiquidBlock> HYDROGEN_CHLORIDE = ReagenicaFluidData.Builder.of("hydrogen_chloride").color(0xCC90BC00).build();
 
   public static final ReagenicaFluidData<OnsenFluidBlock> SIMPLE_HOTSPRING = ReagenicaFluidData.Builder
                                                           .of("simple_hotspring", (p, f) -> new OnsenFluidBlock(f, p))
