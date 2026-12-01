@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
@@ -13,8 +14,8 @@ import kandango.reagenica.registries.ReagenicaItems.ReagenicaItemData.ItemModelT
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -33,10 +34,10 @@ public class ReagenicaItems {
 
   public static record ReagenicaItemData<T extends Item>(
     DeferredItem<T> item,
-    ResourceKey<CreativeModeTab> tab, 
+    Supplier<ResourceKey<CreativeModeTab>> tab, 
     ItemModelType model,
     Set<TagKey<Item>> tags
-  ){
+  ) implements ReagenicaCreativeTabs.CreativeTabContent {
     public static enum ItemModelType{
       FLAT,
       REAGENT_FLUID,
@@ -46,7 +47,7 @@ public class ReagenicaItems {
     }
     public static class Builder<I extends Item> {
       private final String name;
-      private ResourceKey<CreativeModeTab> tab;
+      private Supplier<ResourceKey<CreativeModeTab>> tab;
       private final Function<Item.Properties, ? extends I> item;
       private ItemModelType type;
       private Set<TagKey<Item>> tags;
@@ -54,7 +55,7 @@ public class ReagenicaItems {
       private Builder(String name, Function<Item.Properties, ? extends I> item){
         this.name = name;
         this.item = item;
-        this.tab = CreativeModeTabs.TOOLS_AND_UTILITIES;
+        this.tab = ReagenicaCreativeTabs.REAGENICA::key;
         this.type = ItemModelType.FLAT;
         this.tags = new HashSet<>();
         this.props = p -> p;
@@ -70,8 +71,8 @@ public class ReagenicaItems {
         return new Builder<>(name, item);
       }
 
-      public Builder<I> creativeTab(ResourceKey<CreativeModeTab> tab){
-        this.tab = tab;
+      public Builder<I> creativeTab(Supplier<? extends ResourceKey<CreativeModeTab>> tab){
+        this.tab = tab::get;
         return this;
       }
       public Builder<I> model(ItemModelType type){
@@ -104,6 +105,14 @@ public class ReagenicaItems {
         return data;
       }
 
+    }
+    @Override
+    public ItemStack getItem() {
+      return this.item.toStack();
+    }
+    @Override
+    public boolean matches(ResourceKey<CreativeModeTab> tab) {
+      return this.tab.get().equals(tab);
     }
   }
 }

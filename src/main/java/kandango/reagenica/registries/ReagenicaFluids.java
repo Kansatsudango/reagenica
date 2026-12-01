@@ -10,13 +10,15 @@ import java.util.function.UnaryOperator;
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.block.OnsenFluidBlock;
 import kandango.reagenica.fluid.ReagenicaFluid;
-import kandango.reagenica.registries.ReagenicaFluids.ReagenicaFluidData;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -73,7 +75,7 @@ public class ReagenicaFluids {
     DeferredItem<BucketItem> bucket,
     int color,
     boolean isTranslucent
-  ) {
+  ) implements ReagenicaCreativeTabs.CreativeTabContent {
     public static class Builder<T extends LiquidBlock>{
       private final String name;
       private UnaryOperator<FluidType.Properties> props;
@@ -137,6 +139,16 @@ public class ReagenicaFluids {
         if(this.bff_props == null) throw new IllegalStateException("Fluid Property initialize failed");
         return this.bff_props;
       }
+    }
+
+    @Override
+    public ItemStack getItem() {
+      return this.bucket.toStack();
+    }
+
+    @Override
+    public boolean matches(ResourceKey<CreativeModeTab> tab) {
+      return tab.equals(ReagenicaCreativeTabs.REAGENICA.keyOrNull());
     }
   }
 }

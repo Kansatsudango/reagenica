@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import kandango.reagenica.registries.ReagenicaBlocks;
+import kandango.reagenica.registries.ReagenicaCreativeTabs;
 import kandango.reagenica.registries.ReagenicaFluids;
 import kandango.reagenica.registries.ReagenicaItems;
 import net.neoforged.bus.api.IEventBus;
@@ -23,5 +24,6 @@ public class Reagenica {
     ReagenicaFluids.FLUID_TYPES.register(modEventBus);
     ReagenicaFluids.BLOCKS.register(modEventBus);
     ReagenicaFluids.FLUIDS.register(modEventBus);
+    ReagenicaCreativeTabs.CREATIVE_TABS.register(modEventBus);
   }
 }

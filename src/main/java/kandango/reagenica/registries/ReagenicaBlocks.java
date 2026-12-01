@@ -20,8 +20,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -58,15 +58,15 @@ public class ReagenicaBlocks {
   public static record ReagenicaBlockData<T extends Block>(
     DeferredBlock<T> block, 
     DeferredItem<BlockItem> item, 
-    ResourceKey<CreativeModeTab> tab, 
+    Supplier<ResourceKey<CreativeModeTab>> tab, 
     ModelType model, 
     LootType loot, 
     Set<TagKey<Block>> blockTags, 
     Set<TagKey<Item>> itemTags
-  ) {
+  ) implements ReagenicaCreativeTabs.CreativeTabContent {
     public static class Builder<B extends Block>{
       private final String name;
-      private ResourceKey<CreativeModeTab> tab;
+      private Supplier<ResourceKey<CreativeModeTab>> tab;
       private ModelType model;
       private LootType loot;
       private Tool properTool;
@@ -84,7 +84,7 @@ public class ReagenicaBlocks {
       }
       private Builder(String name, Function<BlockBehaviour.Properties, B> block, Supplier<? extends BlockItem> item){
         this.name = name;
-        this.tab = CreativeModeTabs.TOOLS_AND_UTILITIES;
+        this.tab = ReagenicaCreativeTabs.REAGENICA::key;
         this.model = ModelType.CUBE_ALL;
         this.loot = new LootType.Self();
         this.props = p -> p;
@@ -107,8 +107,8 @@ public class ReagenicaBlocks {
         return new Builder<>(name, blockSupplier, itemSupplier);
       }
 
-      public Builder<B> creativeTab(ResourceKey<CreativeModeTab> tab){
-        this.tab = tab;
+      public Builder<B> creativeTab(Supplier<? extends ResourceKey<CreativeModeTab>> tab){
+        this.tab = tab::get;
         return this;
       }
       public Builder<B> model(ModelType type){
@@ -215,6 +215,14 @@ public class ReagenicaBlocks {
       public record Ore(DeferredItem<? extends Item> item, int min, int max) implements LootType{}
       public record Other(DeferredItem<? extends Item> item) implements LootType{}
       public record Leaf(DeferredBlock<SaplingBlock> sapling, Optional<DeferredItem<? extends Item>> other) implements LootType{}
+    }
+    @Override
+    public boolean matches(ResourceKey<CreativeModeTab> tab) {
+      return this.tab.get().equals(tab);
+    }
+    @Override 
+    public ItemStack getItem(){
+      return this.item.toStack();
     }
   }
 }
