@@ -1,3 +1,5 @@
-// 26.3	2026-11-29T23:59:46.6632958	reagenica-global/Tags for minecraft:block mod id reagenica
+// 26.3	2026-12-03T02:46:11.7305458	reagenica-global/Tags for minecraft:block mod id reagenica
+903092c5678f41ae5b42a9c40457e790103a1db4 data/minecraft/tags/block/crops.json
+903092c5678f41ae5b42a9c40457e790103a1db4 data/minecraft/tags/block/maintains_farmland.json
 065c23f508da2c895a6ad7d48cda4f21279b7aac data/minecraft/tags/block/mineable/pickaxe.json
 d858eb109dc8f6afa438c260d4acbd7c10718296 data/minecraft/tags/block/ores.json

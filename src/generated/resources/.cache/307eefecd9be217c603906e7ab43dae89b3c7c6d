@@ -1,4 +1,10 @@
-// 26.3	2026-11-29T23:59:46.6632958	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-03T02:46:11.7315459	Registries for Reloadable (reagenica[0]): [reagenica]
+837daafc08fb6699e5cec0c57893e1cb1b720b17 data/reagenica/loot_table/blocks/corn.json
 d0ff3684772f8825527ba8f8250980570e455e39 data/reagenica/loot_table/blocks/deepslate_oilsand_ore.json
 7e8ac44d6205b9f86e84aedb98f9cb8721d33803 data/reagenica/loot_table/blocks/initial_block.json
+6011354bb8feada40e4f6a6fc602734266ac2a19 data/reagenica/loot_table/blocks/mizuna.json
 069f4100c755cc1b2114286bde95cfe8d0faeaa1 data/reagenica/loot_table/blocks/oilsand_ore.json
+34c839a5a5a34e2649c61a7f1f1086973414a790 data/reagenica/loot_table/blocks/onion.json
+03b7e3f7d836a4b52e3391aba117970e0f1aab73 data/reagenica/loot_table/blocks/rice.json
+52aa775fda01009fad9edbb0cdc7d63a1ef6df82 data/reagenica/loot_table/blocks/soybeans.json
+6ecfd1be1d18f2424ad9f0a6535d592ceecf936b data/reagenica/loot_table/blocks/tomato.json

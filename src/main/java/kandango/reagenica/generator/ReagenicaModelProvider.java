@@ -20,6 +20,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.data.models.BlockModelGenerators.PlantType;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ReagenicaModelProvider extends ModelProvider{
   public ReagenicaModelProvider(PackOutput output) {
@@ -41,6 +42,8 @@ public class ReagenicaModelProvider extends ModelProvider{
             .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(entry.block().get(), "_front"))
             .put(TextureSlot.TOP, TextureMapping.getBlockTexture(entry.block().get(), "_top"))
           ));
+        case CROP -> blockModels.createCropBlock(entry.block().get(), BlockStateProperties.AGE_7, 0,0,1,1,2,2,2,3);
+        case FARMLAND -> blockModels.createFarmland(entry.block().get(), ofVanilla("block/dirt"), ofVanilla("block/dirt"), ModelTemplates.CUBE_BOTTOM_TOP_INDENTED);
       }
     });
     ReagenicaFluids.fluidDatas.forEach(entry -> {
@@ -72,5 +75,15 @@ public class ReagenicaModelProvider extends ModelProvider{
   private void generateReagentItem(ItemModelGenerators itemModels, Reagent item, Identifier base, Identifier tinted){
     Identifier model = itemModels.generateLayeredItem(item, new Material(base), new Material(tinted));
     itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, ItemModelGenerators.BLANK_LAYER, new Constant(item.getColor())));
+  }
+
+  @SuppressWarnings("unused")
+  private Material ofMod(String path){
+    Identifier id = Identifier.fromNamespaceAndPath("reagenica", path);
+    return new Material(id);
+  }
+  private Material ofVanilla(String path){
+    Identifier id = Identifier.fromNamespaceAndPath("minecraft", path);
+    return new Material(id);
   }
 }

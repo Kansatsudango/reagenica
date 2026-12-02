@@ -11,7 +11,9 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
+import kandango.reagenica.block.AdvancedCropBlock;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
+import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTagId;
@@ -54,6 +56,39 @@ public class ReagenicaBlocks {
                                                                 .loot(new LootType.Ore(ReagenicaItems.TESTTUBE.item(),1,3))
                                                                 .blockAndItemTags(BlockItemTags.ORES)
                                                                 .build();
+
+  private static final UnaryOperator<BlockBehaviour.Properties> cropsProps = p -> p.mapColor(MapColor.GRASS).noCollision().noOcclusion().instabreak().sound(SoundType.CROP).randomTicks();                                                           
+  public static final ReagenicaBlockData<AdvancedCropBlock> ONION = ReagenicaBlockData.Builder
+                                                                .of("onion", p -> new AdvancedCropBlock(p, ReagenicaBlocks.ONION::item))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.ONION.item().get(), Optional.empty(), 0))
+                                                                .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
+                                                                .properties(cropsProps).model(ModelType.CROP).build();
+  public static final ReagenicaBlockData<AdvancedCropBlock> RICE = ReagenicaBlockData.Builder
+                                                                .of("rice", p -> new AdvancedCropBlock(p, ReagenicaBlocks.RICE::item))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.RICE.item().get(), Optional.empty(), 0))
+                                                                .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
+                                                                .properties(cropsProps).model(ModelType.CROP).build();
+  public static final ReagenicaBlockData<AdvancedCropBlock> SOYBEANS = ReagenicaBlockData.Builder
+                                                                .of("soybeans", p -> new AdvancedCropBlock(p, ReagenicaBlocks.SOYBEANS::item))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.SOYBEANS.item().get(), Optional.empty(), 0))
+                                                                .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
+                                                                .properties(cropsProps).model(ModelType.CROP).build();
+  public static final ReagenicaBlockData<AdvancedCropBlock> CORN = ReagenicaBlockData.Builder
+                                                                .of("corn", p -> new AdvancedCropBlock(p, ReagenicaBlocks.CORN::item))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.CORN.item().get(), Optional.empty(), 0))
+                                                                .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
+                                                                .properties(cropsProps).model(ModelType.CROP).build();
+  public static final ReagenicaBlockData<AdvancedCropBlock> TOMATO = ReagenicaBlockData.Builder
+                                                                .of("tomato", p -> new AdvancedCropBlock(p, ReagenicaBlocks.TOMATO::item))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.TOMATO.item().get(), Optional.empty(), 0))
+                                                                .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
+                                                                .properties(cropsProps).model(ModelType.CROP).build();
+  public static final ReagenicaBlockData<AdvancedCropBlock> MIZUNA = ReagenicaBlockData.Builder
+                                                                .of("mizuna", p -> new AdvancedCropBlock(p, ReagenicaBlocks.MIZUNA::item))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.MIZUNA.item().get(), Optional.empty(), 0))
+                                                                .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
+                                                                .properties(cropsProps).model(ModelType.CROP).build();
+
 
   public static record ReagenicaBlockData<T extends Block>(
     DeferredBlock<T> block, 
@@ -180,7 +215,9 @@ public class ReagenicaBlocks {
       CUBE_ALL,
       CUBE_COLUMN,
       CROSS,
-      DIRECTIONAL
+      DIRECTIONAL,
+      CROP,
+      FARMLAND
     }
     public static enum Tool {
       NONE(null),
@@ -215,6 +252,7 @@ public class ReagenicaBlocks {
       public record Ore(DeferredItem<? extends Item> item, int min, int max) implements LootType{}
       public record Other(DeferredItem<? extends Item> item) implements LootType{}
       public record Leaf(DeferredBlock<SaplingBlock> sapling, Optional<DeferredItem<? extends Item>> other) implements LootType{}
+      public record Crop(Supplier<? extends Item> item, Optional<Supplier<? extends Item>> rare, float chance) implements LootType{}
     }
     @Override
     public boolean matches(ResourceKey<CreativeModeTab> tab) {
