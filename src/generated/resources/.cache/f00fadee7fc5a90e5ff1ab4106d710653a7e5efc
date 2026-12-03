@@ -1,4 +1,5 @@
-// 26.3	2026-12-04T01:16:31.617221	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-04T01:38:09.3351476	reagenica-global/Model Definitions - reagenica
+5282e1602595bb9fad378dded129b2dc3eccaa76 assets/reagenica/blockstates/advanced_farmland.json
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
 ef0a9dedd8ae7aaa9c299200629aff375efa6d63 assets/reagenica/blockstates/aqua_regia.json
@@ -50,6 +51,7 @@ b11e6c56f4e66a6e9601204bb4a8334242ea6dd8 assets/reagenica/blockstates/simple_hot
 21486c7ae3b5578e035167509d3e1c02dc1e276d assets/reagenica/blockstates/wine.json
 726dd2aec423c437a395013ceed7286bfe8f3ef0 assets/reagenica/items/adipamide.json
 c78f4059c77cedf01c3ccb787967431519bb17b1 assets/reagenica/items/adipic_acid.json
+e581104833284d1303771584c4f5fb0c0e28dba1 assets/reagenica/items/advanced_farmland.json
 e1792da4e2c725f9e8aa1727ec6de2183fe32b90 assets/reagenica/items/agar.json
 9f040727792dceae1ee0e81d97f2a8a70386c78a assets/reagenica/items/alumina.json
 a7354ad3d0dfc471092daf2477ce5278a0c5b271 assets/reagenica/items/alumina_melt.json
@@ -397,6 +399,8 @@ ef4671a9681e5415b0a66e47c84b23535c341671 assets/reagenica/items/volcano_map_book
 f7b4b5cc5d80868f7293f6a1dc9f59805d750123 assets/reagenica/items/wine_bucket.json
 d7fcf60cfd8d6af7aa1be16afbbb8a80a0b9d81e assets/reagenica/items/wood_chips.json
 34f27087b2bbeadf0e95c9bf6c025eb7db54dfef assets/reagenica/items/yellow_azo_dye.json
+c508822d2270f0316bca7e8cabe35068b67c4072 assets/reagenica/models/block/advanced_farmland.json
+989c2953c1bd4c8eb7e17afcec798ebd6e5b7506 assets/reagenica/models/block/advanced_farmland_moist.json
 be1dbf870b766e53e6ee4279f5e30975a4220aee assets/reagenica/models/block/corn_stage0.json
 a701ad6b09bfe2cf6abd7425f4da55e2da3315e1 assets/reagenica/models/block/corn_stage1.json
 4170c78f9c5207323872744718d9cd099914a035 assets/reagenica/models/block/corn_stage2.json

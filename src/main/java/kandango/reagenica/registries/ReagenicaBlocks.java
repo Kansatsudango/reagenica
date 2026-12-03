@@ -12,6 +12,7 @@ import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.block.AdvancedCropBlock;
+import kandango.reagenica.block.AdvancedFarmland;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
@@ -25,6 +26,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -55,6 +57,14 @@ public class ReagenicaBlocks {
                                                                 .tool(Tool.PICKAXE)
                                                                 .loot(new LootType.Ore(ReagenicaItems.TESTTUBE.item(),1,3))
                                                                 .blockAndItemTags(BlockItemTags.ORES)
+                                                                .build();
+  public static final ReagenicaBlockData<AdvancedFarmland> ADVANCED_FARMLAND = ReagenicaBlockData.Builder
+                                                                .of("advanced_farmland", AdvancedFarmland::new)
+                                                                .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.FARMLAND))
+                                                                .tool(Tool.SHOVEL)
+                                                                .loot(new LootType.Other(Blocks.DIRT::asItem))
+                                                                .model(ModelType.FARMLAND)
+                                                                .blockTags(BlockTags.SUPPORTS_VEGETATION)
                                                                 .build();
 
   private static final UnaryOperator<BlockBehaviour.Properties> cropsProps = p -> p.mapColor(MapColor.GRASS).noCollision().noOcclusion().instabreak().sound(SoundType.CROP).randomTicks();                                                           
@@ -249,9 +259,9 @@ public class ReagenicaBlocks {
     public static sealed interface LootType {
       public record Self() implements LootType{}
       public record SilkTouchOnly() implements LootType{}
-      public record Ore(DeferredItem<? extends Item> item, int min, int max) implements LootType{}
-      public record Other(DeferredItem<? extends Item> item) implements LootType{}
-      public record Leaf(DeferredBlock<SaplingBlock> sapling, Optional<DeferredItem<? extends Item>> other) implements LootType{}
+      public record Ore(Supplier<? extends Item> item, int min, int max) implements LootType{}
+      public record Other(Supplier<? extends Item> item) implements LootType{}
+      public record Leaf(Supplier<SaplingBlock> sapling, Optional<Supplier<? extends Item>> other) implements LootType{}
       public record Crop(Supplier<? extends Item> item, Optional<Supplier<? extends Item>> rare, float chance) implements LootType{}
     }
     @Override

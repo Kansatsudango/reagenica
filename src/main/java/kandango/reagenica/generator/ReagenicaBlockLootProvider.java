@@ -47,7 +47,7 @@ public class ReagenicaBlockLootProvider extends BlockLootSubProvider{
         case LootType.Self _ -> dropSelf(block);
         case LootType.SilkTouchOnly _ -> dropWhenSilkTouch(block);
         case LootType.Other other -> dropOther(block, other.item().get());
-        case LootType.Ore ore -> this.add(block, createOreDrops(block, ore.item(), ore.min(), ore.max()));
+        case LootType.Ore ore -> this.add(block, createOreDrops(block, ore.item().get(), ore.min(), ore.max()));
         case LootType.Leaf leaf -> this.add(block, createLeafDrops(block, leaf.sapling().get(), leaf.other()));
         case LootType.Crop crop -> this.add(block, createCropWithBonusItemDrops(block, crop.item().get(), crop.rare().map(Supplier::get), crop.chance()));
       }
@@ -65,8 +65,8 @@ public class ReagenicaBlockLootProvider extends BlockLootSubProvider{
   private LootTable.Builder createOreDrops(Block block, ItemLike item, int min, int max) {
     return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, (LootItem.lootTableItem(item).apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)))).apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))));
   }
-  private LootTable.Builder createLeafDrops(Block block, Block sapling, Optional<? extends ItemLike> other) {
-    if(other.isPresent())return createLeafWithBonusItemDrops(block, sapling, other.get());
+  private LootTable.Builder createLeafDrops(Block block, Block sapling, Optional<? extends Supplier<? extends ItemLike>> other) {
+    if(other.isPresent())return createLeafWithBonusItemDrops(block, sapling, other.get().get());
     else return createLeavesDrops(block, sapling, NORMAL_LEAVES_SAPLING_CHANCES);
   }
 

@@ -10,6 +10,7 @@ import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.item.ColoredPowderItem;
+import kandango.reagenica.item.FertilizerItem;
 import kandango.reagenica.item.Reagent;
 import kandango.reagenica.item.StackableBowlFoodItem;
 import kandango.reagenica.registries.ReagenicaItems.ReagenicaItemData.ItemModelType;
@@ -203,7 +204,7 @@ public class ReagenicaItems {
   public static final ReagenicaItemData<Item> NYLON_BAG = ReagenicaItemData.Builder.of("nylon_bag").marker().build();
   public static final ReagenicaItemData<Item> PLATINUM_BAG = ReagenicaItemData.Builder.of("platinum_bag").marker().build();
   public static final ReagenicaItemData<Item> IRIDIUM_BAG = ReagenicaItemData.Builder.of("iridium_bag").rarity(Rarity.UNCOMMON).marker().build();
-  public static final ReagenicaItemData<Item> FERTILIZER = ReagenicaItemData.Builder.of("fertilizer").marker().build();
+  public static final ReagenicaItemData<FertilizerItem> FERTILIZER = ReagenicaItemData.Builder.of("fertilizer", FertilizerItem::new).build();
   public static final ReagenicaItemData<Item> PHOSPHO_FERTILIZER = ReagenicaItemData.Builder.of("phospho_fertilizer").marker().build();
   public static final ReagenicaItemData<Item> MUSHROOM_FERTILIZER = ReagenicaItemData.Builder.of("mushroom_fertilizer").marker().build();
   public static final ReagenicaItemData<Item> HYDRANGEA_CREATOR = ReagenicaItemData.Builder.of("hydrangea_creator").marker().build();
