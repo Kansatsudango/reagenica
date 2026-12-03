@@ -38,7 +38,7 @@ public class ReagenicaCreativeTabs {
   public static class TabItemGenerator implements DisplayItemsGenerator{
     private final Supplier<ResourceKey<CreativeModeTab>> key;
     private static final List<? extends List<? extends CreativeTabContent>> contents = List.of(
-      ReagenicaItems.itemDatas,
+      ReagenicaItems.tabContents,
       ReagenicaBlocks.blockDatas,
       ReagenicaFluids.fluidDatas
     );

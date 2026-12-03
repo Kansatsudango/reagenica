@@ -53,6 +53,31 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_block",
+            "blocks": "reagenica:onion",
+            "state": {
+              "age": "7"
+            }
+          },
+          {
+            "type": "minecraft:random_chance",
+            "chance": 0.00224719
+          }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reagenica:purple_onion"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "reagenica:blocks/onion"

@@ -1,4 +1,4 @@
-// 26.3	2026-12-03T02:46:11.7255456	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-04T01:16:31.617221	reagenica-global/Model Definitions - reagenica
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
 ef0a9dedd8ae7aaa9c299200629aff375efa6d63 assets/reagenica/blockstates/aqua_regia.json
@@ -307,6 +307,7 @@ b7f41227a2febd58727e87fae5b6e8825f2a2543 assets/reagenica/items/protein_extract_
 2700d2a7d8ae073b7d13f652b9b73ca016742fce assets/reagenica/items/pumpkin_tempura.json
 a263ad983e034fc421e558e8e95c552eac1d742f assets/reagenica/items/pure_iridium_powder.json
 c33dbf488088ffdfb3fdce84487ed76bd913a0e0 assets/reagenica/items/purple_azo_dye.json
+9f9f11011cb71611c80aabcb5c06d07325a31726 assets/reagenica/items/purple_onion.json
 43531795bfb00945e2ef153c83a35bb7d60a0482 assets/reagenica/items/pvc.json
 22792b8fb3619e36174dd5805f0603ba96523367 assets/reagenica/items/p_phenylazophenol.json
 40f900f0de3eda84335227167d171f6362b4b4a0 assets/reagenica/items/radioactive_hotspring_bucket.json
@@ -679,6 +680,7 @@ a73c596c5d6987520f2aec1d60879990ab3207b6 assets/reagenica/models/item/powder_lea
 7a393f789ac4a1f6411294b333cd84762884954a assets/reagenica/models/item/pumpkin_tempura.json
 abbb4b75631ff7e344819fbfb513df5f06d0709c assets/reagenica/models/item/pure_iridium_powder.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/purple_azo_dye.json
+9b31766df36e9a784bf773fc69b7e87205bac796 assets/reagenica/models/item/purple_onion.json
 f601c35704a2d780a4d5ab70aca4b252e41b9f04 assets/reagenica/models/item/pvc.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/p_phenylazophenol.json
 0b30c37937aa562bbe92916130f37b17af01f2f9 assets/reagenica/models/item/radioactive_hotspring_bucket.json

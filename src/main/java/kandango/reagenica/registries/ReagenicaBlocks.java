@@ -60,7 +60,7 @@ public class ReagenicaBlocks {
   private static final UnaryOperator<BlockBehaviour.Properties> cropsProps = p -> p.mapColor(MapColor.GRASS).noCollision().noOcclusion().instabreak().sound(SoundType.CROP).randomTicks();                                                           
   public static final ReagenicaBlockData<AdvancedCropBlock> ONION = ReagenicaBlockData.Builder
                                                                 .of("onion", p -> new AdvancedCropBlock(p, ReagenicaBlocks.ONION::item))
-                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.ONION.item().get(), Optional.empty(), 0))
+                                                                .loot(new LootType.Crop(() -> ReagenicaBlocks.ONION.item().get(), Optional.of(() -> ReagenicaItems.PURPLE_ONION.item().get()), 0.00224719f))
                                                                 .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
                                                                 .properties(cropsProps).model(ModelType.CROP).build();
   public static final ReagenicaBlockData<AdvancedCropBlock> RICE = ReagenicaBlockData.Builder

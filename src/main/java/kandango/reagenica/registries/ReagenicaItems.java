@@ -28,6 +28,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ReagenicaItems {
   public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Reagenica.MODID);
   public static final List<ReagenicaItemData<? extends Item>> itemDatas = new ArrayList<>();
+  public static final List<ReagenicaCreativeTabs.CreativeTabContent> tabContents = new ArrayList<>();
 
   public static final ReagenicaItemData<Item> TESTTUBE = ReagenicaItemData.Builder.of("testtube").build();
   public static final ReagenicaItemData<Reagent> WATER = ReagenicaItemData.Builder.of("water", Reagent.of(0xFF1212A0, () -> Fluids.WATER)).model(ItemModelType.REAGENT_FLUID).build();
@@ -234,6 +235,17 @@ public class ReagenicaItems {
   public static final ReagenicaItemData<Item> VOLCANO_MAP_KIT = ReagenicaItemData.Builder.of("volcano_map_book").marker().build();
 
   public static final ReagenicaItemData<Item> FILLET_KNIFE = ReagenicaItemData.Builder.of("fillet_knife").properties(p -> p.sword(ToolMaterial.IRON, 4.0f, 1.6f)).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
+  static {
+    tabContents.add(new StackInCreativeTab(() -> ReagenicaBlocks.ONION.item().get().getDefaultInstance(), ReagenicaCreativeTabs.FOODS::key));
+  }
+  public static final ReagenicaItemData<Item> PURPLE_ONION = ReagenicaItemData.Builder.of("purple_onion").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
+  static {
+    tabContents.add(new StackInCreativeTab(() -> ReagenicaBlocks.RICE.item().get().getDefaultInstance(), ReagenicaCreativeTabs.FOODS::key));
+    tabContents.add(new StackInCreativeTab(() -> ReagenicaBlocks.SOYBEANS.item().get().getDefaultInstance(), ReagenicaCreativeTabs.FOODS::key));
+    tabContents.add(new StackInCreativeTab(() -> ReagenicaBlocks.CORN.item().get().getDefaultInstance(), ReagenicaCreativeTabs.FOODS::key));
+    tabContents.add(new StackInCreativeTab(() -> ReagenicaBlocks.TOMATO.item().get().getDefaultInstance(), ReagenicaCreativeTabs.FOODS::key));
+    tabContents.add(new StackInCreativeTab(() -> ReagenicaBlocks.MIZUNA.item().get().getDefaultInstance(), ReagenicaCreativeTabs.FOODS::key));
+  }
   public static final ReagenicaItemData<Item> GINKGO_NUTS = ReagenicaItemData.Builder.of("ginkgo_nuts").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> FIG = ReagenicaItemData.Builder.of("fig").food(3, 0.3f).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> SODIUM_NITRITE_FOOD = ReagenicaItemData.Builder.of("sodium_nitrite_food_additive").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
@@ -253,7 +265,7 @@ public class ReagenicaItems {
   public static final ReagenicaItemData<Item> IKURA = ReagenicaItemData.Builder.of("ikura").food(4, 0.6f).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> TARAKO = ReagenicaItemData.Builder.of("tarako").food(4, 0.6f).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> MENTAIKO = ReagenicaItemData.Builder.of("mentaiko").food(6, 0.8f).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
-  public static final ReagenicaItemData<Item> SALMON_FLAKE = ReagenicaItemData.Builder.of("salmon_flake").build();
+  public static final ReagenicaItemData<Item> SALMON_FLAKE = ReagenicaItemData.Builder.of("salmon_flake").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> DOUGH = ReagenicaItemData.Builder.of("dough").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> NOODLE = ReagenicaItemData.Builder.of("noodle").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> MAYONNAISE = ReagenicaItemData.Builder.of("mayonnaise").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
@@ -428,6 +440,7 @@ public class ReagenicaItems {
           data = new ReagenicaItemData<>(item, tab, type, tags);
         }
         itemDatas.add(data);
+        tabContents.add(data);
         return data;
       }
 
@@ -436,6 +449,20 @@ public class ReagenicaItems {
     public ItemStack getItem() {
       return this.item.toStack();
     }
+    @Override
+    public boolean matches(ResourceKey<CreativeModeTab> tab) {
+      return this.tab.get().equals(tab);
+    }
+  }
+  public static record StackInCreativeTab(
+    Supplier<ItemStack> stack,
+    Supplier<ResourceKey<CreativeModeTab>> tab
+  ) implements ReagenicaCreativeTabs.CreativeTabContent {
+    @Override
+    public ItemStack getItem() {
+      return this.stack.get();
+    }
+
     @Override
     public boolean matches(ResourceKey<CreativeModeTab> tab) {
       return this.tab.get().equals(tab);
