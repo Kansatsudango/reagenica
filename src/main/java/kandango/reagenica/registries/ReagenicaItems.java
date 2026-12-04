@@ -249,6 +249,7 @@ public class ReagenicaItems {
   }
   public static final ReagenicaItemData<Item> GINKGO_NUTS = ReagenicaItemData.Builder.of("ginkgo_nuts").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> FIG = ReagenicaItemData.Builder.of("fig").food(3, 0.3f).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
+  public static final ReagenicaItemData<Item> GRAPE = ReagenicaItemData.Builder.of("grape").food(3, 0.3f).creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> SODIUM_NITRITE_FOOD = ReagenicaItemData.Builder.of("sodium_nitrite_food_additive").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> KOJI = ReagenicaItemData.Builder.of("koji").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();
   public static final ReagenicaItemData<Item> MISO = ReagenicaItemData.Builder.of("miso").creativeTab(ReagenicaCreativeTabs.FOODS::key).build();

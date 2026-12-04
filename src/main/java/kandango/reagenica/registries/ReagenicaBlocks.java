@@ -13,6 +13,11 @@ import java.util.function.UnaryOperator;
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.block.AdvancedCropBlock;
 import kandango.reagenica.block.AdvancedFarmland;
+import kandango.reagenica.block.GrapeBlock;
+import kandango.reagenica.block.GrapePargolaBlock;
+import kandango.reagenica.block.GrapeSaplingBlock;
+import kandango.reagenica.block.GrapeStemBlock;
+import kandango.reagenica.block.PargolaBlock;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
@@ -41,6 +46,11 @@ public class ReagenicaBlocks {
   public static final List<ReagenicaBlockData<? extends Block>> blockDatas = new ArrayList<>();
 
   public static final ReagenicaBlockData<Block> INITIAL_BLOCK = ReagenicaBlockData.Builder.of("initial_block").properties(p -> p.strength(1.0f)).tool(Tool.PICKAXE).build();
+  public static final ReagenicaBlockData<PargolaBlock> PARGOLA = ReagenicaBlockData.Builder.of("pargola", PargolaBlock::new).properties(p -> p.strength(0.3f).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<GrapePargolaBlock> GRAPE_PARGOLA = ReagenicaBlockData.Builder.of("grape_pargola", GrapePargolaBlock::new).properties(p -> p.strength(0.5f).noOcclusion().randomTicks()).tool(Tool.AXE).loot(new LootType.Other(ReagenicaBlocks.PARGOLA.item())).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<GrapeStemBlock> GRAPE_STEM = ReagenicaBlockData.Builder.of("grape_stem", GrapeStemBlock::new).properties(p -> p.strength(0.8f).noOcclusion().randomTicks()).tool(Tool.AXE).model(ModelType.EXTERNAL).loot(new LootType.None()).build();
+  public static final ReagenicaBlockData<GrapeSaplingBlock> GRAPE_SAPLING = ReagenicaBlockData.Builder.of("grape_sapling", GrapeSaplingBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().sound(SoundType.GRASS)).model(ModelType.CROSS).loot(new LootType.Crop(() -> ReagenicaItems.GRAPE.item().get(), Optional.of(() -> ReagenicaBlocks.GRAPE_SAPLING.item().get()), 0.05f)).build();
+  public static final ReagenicaBlockData<GrapeBlock> GRAPE_CROP = ReagenicaBlockData.Builder.of("grape_crop", GrapeBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().noCollision()).creativeTab(null).model(ModelType.EXTERNAL).loot(new LootType.External()).build();
 
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();
@@ -103,7 +113,7 @@ public class ReagenicaBlocks {
   public static record ReagenicaBlockData<T extends Block>(
     DeferredBlock<T> block, 
     DeferredItem<BlockItem> item, 
-    Supplier<ResourceKey<CreativeModeTab>> tab, 
+    Optional<Supplier<ResourceKey<CreativeModeTab>>> tab, 
     ModelType model, 
     LootType loot, 
     Set<TagKey<Block>> blockTags, 
@@ -153,7 +163,7 @@ public class ReagenicaBlocks {
       }
 
       public Builder<B> creativeTab(Supplier<? extends ResourceKey<CreativeModeTab>> tab){
-        this.tab = tab::get;
+        this.tab = tab==null ? null : tab::get;
         return this;
       }
       public Builder<B> model(ModelType type){
@@ -206,15 +216,15 @@ public class ReagenicaBlocks {
         if(this.block == null){
           DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, props);
           DeferredItem<BlockItem> item = BLOCKITEMS.registerSimpleBlockItem(block);
-          data = (ReagenicaBlockData<B>) new ReagenicaBlockData<>(block, item, this.tab, this.model, this.loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
+          data = (ReagenicaBlockData<B>) new ReagenicaBlockData<>(block, item, Optional.ofNullable(tab), this.model, this.loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
         }else if(this.item == null){
           DeferredBlock<B> block = BLOCKS.registerBlock(name, this.block, props);
           DeferredItem<BlockItem> item = BLOCKITEMS.registerSimpleBlockItem(block);
-          data = new ReagenicaBlockData<>(block, item, tab, model, loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
+          data = new ReagenicaBlockData<>(block, item, Optional.ofNullable(tab), model, loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
         }else{
           DeferredBlock<B> block = BLOCKS.registerBlock(name, this.block, props);
           DeferredItem<BlockItem> item = BLOCKITEMS.registerItem(name, p -> this.item.get());
-          data = new ReagenicaBlockData<>(block, item, tab, model, loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
+          data = new ReagenicaBlockData<>(block, item, Optional.ofNullable(tab), model, loot, Set.copyOf(this.blockTags), Set.copyOf(this.itemTags));
         }
         blockDatas.add(data);
         return data;
@@ -227,7 +237,8 @@ public class ReagenicaBlocks {
       CROSS,
       DIRECTIONAL,
       CROP,
-      FARMLAND
+      FARMLAND,
+      EXTERNAL
     }
     public static enum Tool {
       NONE(null),
@@ -259,14 +270,16 @@ public class ReagenicaBlocks {
     public static sealed interface LootType {
       public record Self() implements LootType{}
       public record SilkTouchOnly() implements LootType{}
+      public record None() implements LootType{}
       public record Ore(Supplier<? extends Item> item, int min, int max) implements LootType{}
       public record Other(Supplier<? extends Item> item) implements LootType{}
       public record Leaf(Supplier<SaplingBlock> sapling, Optional<Supplier<? extends Item>> other) implements LootType{}
       public record Crop(Supplier<? extends Item> item, Optional<Supplier<? extends Item>> rare, float chance) implements LootType{}
+      public record External() implements LootType{}
     }
     @Override
     public boolean matches(ResourceKey<CreativeModeTab> tab) {
-      return this.tab.get().equals(tab);
+      return this.tab.map(sup -> sup.get().equals(tab)).orElse(false);
     }
     @Override 
     public ItemStack getItem(){

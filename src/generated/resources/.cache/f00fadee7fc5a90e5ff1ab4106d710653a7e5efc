@@ -1,4 +1,4 @@
-// 26.3	2026-12-04T01:38:09.3351476	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-05T00:32:30.5285515	reagenica-global/Model Definitions - reagenica
 5282e1602595bb9fad378dded129b2dc3eccaa76 assets/reagenica/blockstates/advanced_farmland.json
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
@@ -20,6 +20,7 @@ f61e59243df24c5b4fe0b40766ec7f637ae65faa assets/reagenica/blockstates/ethanol.js
 d74c0efea0400ecc7cc4b74ea702c7561508a3a0 assets/reagenica/blockstates/ethylene.json
 7e7d51abb9ca45d244c89a4d6fc4469c2e533773 assets/reagenica/blockstates/fruit_vinegar.json
 46007e4cb2d803a91566ae0c3b6fe8c5b9febca1 assets/reagenica/blockstates/gold_solution.json
+4987ca0e4b861b448f0b0d0ee2eb5bc56de1fafd assets/reagenica/blockstates/grape_sapling.json
 f5cfb496c4b9cbdb79ad522511541615fa3a0c61 assets/reagenica/blockstates/heated_water.json
 e7a80f5f083d408930ceecbcf1941c77a083718b assets/reagenica/blockstates/hydrochloric_acid.json
 39c7fd184ed9fffce06d46c6c314a879b876eb39 assets/reagenica/blockstates/hydrogen.json
@@ -178,6 +179,8 @@ a1cb6b542c58a243a10a8059f4b8b88f46906cc8 assets/reagenica/items/ginkgo_nuts.json
 be009125853a65f68e32815100e5a0d42ffad29f assets/reagenica/items/gold_electrode.json
 df3c61294c9549be9d1099eddf66bc3d3293956a assets/reagenica/items/gold_solution.json
 39d0daacd1bfc7d6091d5b43c6404a35c6556d97 assets/reagenica/items/gold_solution_bucket.json
+7fcbea6251fa5535524bd30a74a3048435c6e093 assets/reagenica/items/grape.json
+6d972b5209150cee551d00e8a4db9d2573b424a9 assets/reagenica/items/grape_sapling.json
 9073a4790638b368cdd3339bb78432a85c3946e0 assets/reagenica/items/green_azo_dye.json
 c1a7256a329516731506c5da35b6458e2677ecb6 assets/reagenica/items/heated_water_bucket.json
 239f6f3a3afee0100fe077a1c1793be4a05cccd0 assets/reagenica/items/hexamethylene_diamine.json
@@ -406,6 +409,7 @@ a701ad6b09bfe2cf6abd7425f4da55e2da3315e1 assets/reagenica/models/block/corn_stag
 4170c78f9c5207323872744718d9cd099914a035 assets/reagenica/models/block/corn_stage2.json
 0b2537e10dcc57a7c771a388b5a18346b302b4d5 assets/reagenica/models/block/corn_stage3.json
 f001830d2aa2ac4f3c6f4dea634c3fcd23ed05f0 assets/reagenica/models/block/deepslate_oilsand_ore.json
+14a495070a93dc4b590260227f2fcd362120b517 assets/reagenica/models/block/grape_sapling.json
 ca152cbfbe645d7315e250dbac455d4db11c628d assets/reagenica/models/block/initial_block.json
 79cecde39f1a9f9cd67631880bd2954e7dcef502 assets/reagenica/models/block/mizuna_stage0.json
 d74e7d409662764b8cfb7dbc57386641cb583b5b assets/reagenica/models/block/mizuna_stage1.json
@@ -555,6 +559,8 @@ f22fed4e362963d1612d35faf8d201c65ba27b01 assets/reagenica/models/item/ginkgo_nut
 e69009349a51078fb635c8c8ea6fa25e69c3af2f assets/reagenica/models/item/gold_electrode.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/gold_solution.json
 f499180c6db4857d7d56c98b77cf4eefaa9dbe20 assets/reagenica/models/item/gold_solution_bucket.json
+4acd4b1baf3989cba807bfbbef5055f7abc26c4b assets/reagenica/models/item/grape.json
+8da0a193308dba26f11631c59257a25f0ee3b92b assets/reagenica/models/item/grape_sapling.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/green_azo_dye.json
 74016295e5e0c05dc1dfe5758e3bcf18006595ec assets/reagenica/models/item/heated_water_bucket.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/hexamethylene_diamine.json

@@ -1,5 +1,8 @@
 package kandango.reagenica.generator;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.item.Reagent;
 import kandango.reagenica.registries.ReagenicaBlocks;
@@ -17,9 +20,12 @@ import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Holder;
 import net.minecraft.client.data.models.BlockModelGenerators.PlantType;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ReagenicaModelProvider extends ModelProvider{
@@ -35,7 +41,7 @@ public class ReagenicaModelProvider extends ModelProvider{
       switch (type) {
         case CUBE_ALL -> blockModels.createTrivialCube(entry.block().get());
         case CUBE_COLUMN -> blockModels.createRotatableColumn(entry.block().get());
-        case CROSS -> blockModels.createCrossBlock(entry.block().get(), PlantType.TINTED);
+        case CROSS -> blockModels.createCrossBlockWithDefaultItem(entry.block().get(), PlantType.TINTED);
         case DIRECTIONAL -> blockModels.createHorizontallyRotatedBlock(entry.block().get(), TexturedModel.ORIENTABLE_ONLY_TOP.updateTexture(mapping ->
           mapping
             .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(entry.block().get(), "_side"))
@@ -44,6 +50,7 @@ public class ReagenicaModelProvider extends ModelProvider{
           ));
         case CROP -> blockModels.createCropBlock(entry.block().get(), BlockStateProperties.AGE_7, 0,0,1,1,2,2,2,3);
         case FARMLAND -> blockModels.createFarmland(entry.block().get(), ofVanilla("block/dirt"), ofVanilla("block/dirt"), ModelTemplates.CUBE_BOTTOM_TOP_INDENTED);
+        case EXTERNAL -> {}
       }
     });
     ReagenicaFluids.fluidDatas.forEach(entry -> {
@@ -85,5 +92,17 @@ public class ReagenicaModelProvider extends ModelProvider{
   private Material ofVanilla(String path){
     Identifier id = Identifier.fromNamespaceAndPath("minecraft", path);
     return new Material(id);
+  }
+
+  protected Stream<? extends Holder<Block>> getKnownBlocks() {
+    List<Holder<Block>> blocks = ReagenicaBlocks.blockDatas.stream().filter(d -> !d.model().equals(ModelType.EXTERNAL)).map(d -> d.block().getDelegate()).toList();
+    List<Holder<Block>> fluidBlocks = ReagenicaFluids.fluidDatas.stream().map(d -> d.block().getDelegate()).toList();
+    return List.of(blocks, fluidBlocks).stream().flatMap(List::stream);
+  }
+
+  protected Stream<? extends Holder<Item>> getKnownItems() {
+    List<Holder<Item>> blockItems = ReagenicaBlocks.blockDatas.stream().filter(d -> !d.model().equals(ModelType.EXTERNAL)).map(d -> d.item().getDelegate()).toList();
+    List<Holder<Item>> items = ReagenicaItems.itemDatas.stream().map(d -> d.item().getDelegate()).toList();
+    return List.of(blockItems, items).stream().flatMap(List::stream);
   }
 }

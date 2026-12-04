@@ -42,14 +42,15 @@ public class ReagenicaBlockLootProvider extends BlockLootSubProvider{
     for (ReagenicaBlockData<? extends Block> data : ReagenicaBlocks.blockDatas) {
       Block block = data.block().get();
       LootType loot = data.loot();
-      if(loot==null)continue;
       switch (loot) {
         case LootType.Self _ -> dropSelf(block);
         case LootType.SilkTouchOnly _ -> dropWhenSilkTouch(block);
         case LootType.Other other -> dropOther(block, other.item().get());
+        case LootType.None _ -> this.add(block, noDrop());
         case LootType.Ore ore -> this.add(block, createOreDrops(block, ore.item().get(), ore.min(), ore.max()));
         case LootType.Leaf leaf -> this.add(block, createLeafDrops(block, leaf.sapling().get(), leaf.other()));
         case LootType.Crop crop -> this.add(block, createCropWithBonusItemDrops(block, crop.item().get(), crop.rare().map(Supplier::get), crop.chance()));
+        case LootType.External _ -> {}
       }
     }
   }
@@ -57,7 +58,7 @@ public class ReagenicaBlockLootProvider extends BlockLootSubProvider{
   @Override
   protected Iterable<Block> getKnownBlocks() {
     return ReagenicaBlocks.blockDatas.stream()
-        .filter(data -> data.loot()!=null)
+        .filter(data -> !(data.loot() instanceof LootType.External))
         .map(data -> (Block) data.block().get())
         .toList();
   }
