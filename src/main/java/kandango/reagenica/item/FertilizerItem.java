@@ -2,7 +2,7 @@ package kandango.reagenica.item;
 
 import javax.annotation.Nonnull;
 
-import kandango.reagenica.block.AdvancedFarmland;
+import kandango.reagenica.block.farming.AdvancedFarmland;
 import kandango.reagenica.registries.ReagenicaBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

@@ -1,4 +1,4 @@
-package kandango.reagenica.block;
+package kandango.reagenica.block.farming;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

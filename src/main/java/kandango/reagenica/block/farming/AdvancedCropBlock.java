@@ -1,4 +1,4 @@
-package kandango.reagenica.block;
+package kandango.reagenica.block.farming;
 
 import java.util.function.Supplier;
 
