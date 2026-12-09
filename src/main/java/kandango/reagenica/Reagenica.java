@@ -3,10 +3,12 @@ package kandango.reagenica;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import kandango.reagenica.registries.ReagenicaBlockEntities;
 import kandango.reagenica.registries.ReagenicaBlocks;
 import kandango.reagenica.registries.ReagenicaCreativeTabs;
 import kandango.reagenica.registries.ReagenicaFluids;
 import kandango.reagenica.registries.ReagenicaItems;
+import kandango.reagenica.registries.ReagenicaMenus;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -25,5 +27,7 @@ public class Reagenica {
     ReagenicaFluids.BLOCKS.register(modEventBus);
     ReagenicaFluids.FLUIDS.register(modEventBus);
     ReagenicaCreativeTabs.CREATIVE_TABS.register(modEventBus);
+    ReagenicaBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+    ReagenicaMenus.MENUS.register(modEventBus);
   }
 }
