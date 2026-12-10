@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "reagenica:metasequoia_planks",
+    "reagenica:taxodium_planks",
+    "reagenica:ginkgo_planks",
+    "reagenica:magnolia_planks",
+    "reagenica:ficus_planks"
+  ]
+}

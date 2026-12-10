@@ -27,6 +27,7 @@ public class GeneratorEventListener {
           LootContextParamSets.BLOCK
       )
     );
+    event.recipe(ReagenicaRecipeProvider::new);
   }
   
 }

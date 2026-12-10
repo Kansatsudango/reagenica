@@ -1,0 +1,21 @@
+package kandango.reagenica.registries;
+
+import kandango.reagenica.Reagenica;
+import kandango.reagenica.recipe.CookingRecipeDisplay;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ReagenicaRecipeDisplays {
+  public static final DeferredRegister<RecipeDisplay.Type<?>> RECIPE_DISPLAY_TYPES = DeferredRegister.create(Registries.RECIPE_DISPLAY, Reagenica.MODID);
+
+  public static final DeferredHolder<RecipeDisplay.Type<?>,RecipeDisplay.Type<CookingRecipeDisplay>> COOKING = 
+    RECIPE_DISPLAY_TYPES.register(
+      "cooking",
+      () -> new RecipeDisplay.Type<>(
+          CookingRecipeDisplay.CODEC,
+          CookingRecipeDisplay.STREAM_CODEC
+      )
+    );
+}

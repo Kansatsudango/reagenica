@@ -1,4 +1,5 @@
-// 26.3	2026-12-09T17:06:56.6051333	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-10T10:40:49.3841419	Registries for Reloadable (reagenica[0]): [reagenica]
+9fc4c799ea12a3d83eebfe4a34aecbc875b7fed8 data/reagenica/advancement/recipes/food/nikujaga.json
 53a2c7109b64553b103b2b0feadbcdb830c3ea69 data/reagenica/loot_table/blocks/advanced_farmland.json
 b070ef2318383ce7dc544546e404795fbd682ed5 data/reagenica/loot_table/blocks/cooking_pot.json
 837daafc08fb6699e5cec0c57893e1cb1b720b17 data/reagenica/loot_table/blocks/corn.json
@@ -14,3 +15,4 @@ f845e7e211624d1bcd0f3dc0aec44fe78e56e048 data/reagenica/loot_table/blocks/pargol
 03b7e3f7d836a4b52e3391aba117970e0f1aab73 data/reagenica/loot_table/blocks/rice.json
 52aa775fda01009fad9edbb0cdc7d63a1ef6df82 data/reagenica/loot_table/blocks/soybeans.json
 6ecfd1be1d18f2424ad9f0a6535d592ceecf936b data/reagenica/loot_table/blocks/tomato.json
+42c63ad33bffe7efd74f59a15677afc831b32055 data/reagenica/recipe/nikujaga.json

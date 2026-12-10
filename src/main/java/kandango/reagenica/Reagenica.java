@@ -9,6 +9,10 @@ import kandango.reagenica.registries.ReagenicaCreativeTabs;
 import kandango.reagenica.registries.ReagenicaFluids;
 import kandango.reagenica.registries.ReagenicaItems;
 import kandango.reagenica.registries.ReagenicaMenus;
+import kandango.reagenica.registries.ReagenicaRecipeBookCategories;
+import kandango.reagenica.registries.ReagenicaRecipeDisplays;
+import kandango.reagenica.registries.ReagenicaRecipeSerializers;
+import kandango.reagenica.registries.ReagenicaRecipes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -29,5 +33,9 @@ public class Reagenica {
     ReagenicaCreativeTabs.CREATIVE_TABS.register(modEventBus);
     ReagenicaBlockEntities.BLOCK_ENTITIES.register(modEventBus);
     ReagenicaMenus.MENUS.register(modEventBus);
+    ReagenicaRecipes.TYPES.register(modEventBus);
+    ReagenicaRecipeSerializers.SERIALIZERS.register(modEventBus);
+    ReagenicaRecipeBookCategories.RECIPE_BOOK_CATEGORIES.register(modEventBus);
+    ReagenicaRecipeDisplays.RECIPE_DISPLAY_TYPES.register(modEventBus);
   }
 }
