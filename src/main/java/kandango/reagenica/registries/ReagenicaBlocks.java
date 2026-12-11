@@ -11,6 +11,7 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
+import kandango.reagenica.block.BlockShapes;
 import kandango.reagenica.block.FacedBlockWithBlockEntity;
 import kandango.reagenica.block.farming.AdvancedCropBlock;
 import kandango.reagenica.block.farming.AdvancedFarmland;
@@ -54,7 +55,7 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<GrapeSaplingBlock> GRAPE_SAPLING = ReagenicaBlockData.Builder.of("grape_sapling", GrapeSaplingBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().sound(SoundType.GRASS)).model(ModelType.CROSS).loot(new LootType.Crop(() -> ReagenicaItems.GRAPE.item().get(), Optional.of(() -> ReagenicaBlocks.GRAPE_SAPLING.item().get()), 0.05f)).build();
   public static final ReagenicaBlockData<GrapeBlock> GRAPE_CROP = ReagenicaBlockData.Builder.of("grape_crop", GrapeBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().noCollision()).creativeTab(null).model(ModelType.EXTERNAL).loot(new LootType.External()).build();
 
-  public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CookingPotBlockEntity>> COOKING_POT = ReagenicaBlockData.Builder.of("cooking_pot", p -> new FacedBlockWithBlockEntity<>(p, CookingPotBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CookingPotBlockEntity>> COOKING_POT = ReagenicaBlockData.Builder.of("cooking_pot", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.COOKING_POT, CookingPotBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();

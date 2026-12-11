@@ -1,9 +1,6 @@
 package kandango.reagenica.recipe.io;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -17,7 +14,7 @@ public class IngredientChecker {
     return new IngredientChecker(ingredients);
   }
   public static IngredientChecker from(List<? extends Ingredient> ingredients){
-    return new IngredientChecker(compress(ingredients));
+    return new IngredientChecker(IngredientWithCount.compress(ingredients));
   }
 
   public boolean containsAll(List<ItemStack> stacks){
@@ -26,13 +23,5 @@ public class IngredientChecker {
       if(!match) return false;
     }
     return true;
-  }
-
-  private static List<IngredientWithCount> compress(List<? extends Ingredient> singleIngredients){
-    Map<Ingredient, Integer> icMap = new HashMap<>();
-    for(Ingredient ingredient : singleIngredients){
-      icMap.compute(ingredient, (i, c) -> c==null?1:(c++));
-    }
-    return icMap.entrySet().stream().map(e -> new IngredientWithCount(e.getKey(), e.getValue())).toList();
   }
 }

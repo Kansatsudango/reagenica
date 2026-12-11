@@ -2,6 +2,7 @@ package kandango.reagenica.util;
 
 
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -53,7 +54,7 @@ public class ShapeStream {
     return buf;
   }
   public Map<Direction,VoxelShape> createRots(Direction[] dirs){
-    Map<Direction,VoxelShape> map = new HashMap<>();
+    Map<Direction,VoxelShape> map = new EnumMap<>(Direction.class);
     for(Direction dir : dirs){
       map.put(dir, rotate(dir).build());
     }

@@ -1,13 +1,16 @@
 package kandango.reagenica.recipe;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import kandango.reagenica.recipe.io.IngredientChecker;
 import kandango.reagenica.registries.ReagenicaBlocks;
+import kandango.reagenica.registries.ReagenicaItems;
 import kandango.reagenica.registries.ReagenicaRecipeBookCategories;
 import kandango.reagenica.registries.ReagenicaRecipes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -20,6 +23,7 @@ import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
@@ -65,6 +69,17 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
   @Override
   public ItemStack assemble(Input in) {
     return result.create();
+  }
+  public ItemStackTemplate peekResult(){
+    return result;
+  }
+
+  @SuppressWarnings("deprecation")
+  public int testtubeCount(){
+    return (int) ingredients.stream().flatMap(i -> i.getSingleItem().stream())
+                    .map(h -> h.value())
+                    .filter(i -> i.getCraftingRemainder().item().value().equals(ReagenicaItems.TESTTUBE.item().get()))
+                    .count();
   }
 
   @Override
@@ -112,9 +127,27 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
   public boolean showNotification() {
     return commonInfo.showNotification();
   }
+
+  private int weight(){
+    return ingredients.size();
+  }
+
+  public static Optional<CookingRecipe> getRecipe(RecipeManager manager, Input input){
+    return manager.recipeMap().byType(ReagenicaRecipes.COOKING.get()).stream()
+              .map(holder -> holder.value())
+              .filter(recipe -> recipe.matches(input, null))
+              .max(Comparator.comparingInt(recipe -> recipe.weight()));
+  }
   
   public static class Input implements RecipeInput {
-    private List<ItemStack> stacks = new ArrayList<>(6);
+    private final List<ItemStack> stacks = new ArrayList<>(6);
+    public Input(ItemStack... inputs){
+      if(inputs.length > 6)throw new IllegalArgumentException("Input Item was too much");
+      for(ItemStack stack : inputs){
+        this.stacks.add(stack);
+      }
+    }
+
     @Override
     public ItemStack getItem(int slot) {
       return stacks.get(slot);
