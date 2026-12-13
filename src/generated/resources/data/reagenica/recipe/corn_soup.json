@@ -1,0 +1,11 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:corn",
+    "reagenica:milk"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:corn_soup"
+  }
+}

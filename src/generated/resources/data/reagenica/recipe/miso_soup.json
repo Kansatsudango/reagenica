@@ -1,0 +1,11 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:miso",
+    "#reagenica:seaweeds"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:miso_soup"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:pork_miso_grill"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "miso": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:miso"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "miso"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:pork_miso_grill"
+    ]
+  }
+}

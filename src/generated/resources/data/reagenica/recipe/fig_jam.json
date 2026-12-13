@@ -1,0 +1,11 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:fig",
+    "minecraft:sugar"
+  ],
+  "no_bowl": true,
+  "result": {
+    "id": "reagenica:fig_jam"
+  }
+}

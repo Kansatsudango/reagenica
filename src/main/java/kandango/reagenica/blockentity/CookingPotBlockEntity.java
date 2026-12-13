@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 import kandango.reagenica.blockentity.handler.ItemHandlerProvider;
 import kandango.reagenica.blockentity.handler.ReagenicaItemHandler;
+import kandango.reagenica.blockentity.slot.ItemPredicates;
 import kandango.reagenica.blockentity.slot.SlotPriorityRule;
 import kandango.reagenica.blockentity.util.ReagenicaFuelUtils;
 import kandango.reagenica.blockentity.util.ReagenicaItemUtils;
@@ -16,6 +17,7 @@ import kandango.reagenica.recipe.CookingRecipe;
 import kandango.reagenica.registries.ReagenicaBlockEntities;
 import kandango.reagenica.registries.ReagenicaItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
@@ -43,7 +45,10 @@ import net.neoforged.neoforge.transfer.item.ItemUtil;
 
 public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, ItemHandlerProvider, SlotProvider{
   public static final int slotCount = 10;
-  public static final List<SlotPriorityRule> rules = List.of();
+  public static final List<SlotPriorityRule> rules = List.of(
+    SlotPriorityRule.single(ItemPredicates.isFuel.and(ir -> !ir.is(Items.STICK)), 6),
+    SlotPriorityRule.single(ir -> ir.is(Items.BOWL), 7)
+  );
   public static final List<Integer> outputs = List.of(8, 9);
   public static boolean isValidItem(int slot, ItemResource resource){
     if(slot==7) return resource.is(Items.BOWL);
@@ -144,7 +149,7 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
         ItemUtil.getStack(itemHandler, 3),
         ItemUtil.getStack(itemHandler, 4),
         ItemUtil.getStack(itemHandler, 5)
-      )).filter(r -> itemHandler.getAmountAsInt(6) >= r.peekResult().count());
+      )).filter(r -> !r.requireBowl() || (itemHandler.getAmountAsInt(7) >= r.peekResult().count()));
     }
     if(this.cachedRecipe.isPresent()){
       CookingRecipe recipe = this.cachedRecipe.get();
@@ -160,20 +165,33 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
           this.progress += this.fuelSpeedMul;
           if(this.progress >= 200.0f){
             this.progress = 0.0f;
-            cook(recipe);
+            cook(level, recipe);
           }
         }
       }
-
+    }
+    if(this.fuel>0){
+      level.sendParticles(ParticleTypes.FLAME,
+        worldPosition.getX() + 0.5,
+        worldPosition.getY() + 0.13,
+        worldPosition.getZ() + 0.5,
+        1,0.2,0,0.2,0.0);
     }
   }
   public boolean canInsert(CookingRecipe recipe){
     ItemStackTemplate dinner = recipe.peekResult();
     ItemStackTemplate testtube = new ItemStackTemplate(ReagenicaItems.TESTTUBE.item(), recipe.testtubeCount());
-    return ReagenicaItemUtils.canInsert(itemHandler, 8, dinner) 
-            && ReagenicaItemUtils.canInsert(itemHandler, 9, testtube);
+    return ReagenicaItemUtils.canInsert(itemHandler, 9, dinner) 
+            && ReagenicaItemUtils.canInsert(itemHandler, 8, testtube);
   }
-  public void cook(CookingRecipe recipe){}
+  public void cook(ServerLevel slv, CookingRecipe recipe){
+    ItemStackTemplate dinner = recipe.peekResult();
+    ItemStackTemplate testtube = new ItemStackTemplate(ReagenicaItems.TESTTUBE.item(), recipe.testtubeCount());
+    ReagenicaItemUtils.consumeAlls(itemHandler, 0, 6, recipe.getIngredients());
+    if(recipe.requireBowl())ReagenicaItemUtils.consume(itemHandler, 7, dinner.count());
+    ReagenicaItemUtils.insert(itemHandler, 9, dinner.create());
+    ReagenicaItemUtils.insertOrDrop(itemHandler, 8, testtube.create(), slv, this.worldPosition);
+  }
   @Override
   public @Nullable SlotAccess getSlot(int slot) {
     if(slot < 0 || slot >= itemHandler.size())return null;

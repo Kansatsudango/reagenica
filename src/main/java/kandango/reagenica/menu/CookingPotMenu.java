@@ -1,8 +1,10 @@
 package kandango.reagenica.menu;
 
+import java.util.List;
 import java.util.Objects;
 
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.blockentity.slot.SlotPriorityRule;
 import kandango.reagenica.registries.ReagenicaBlocks;
 import kandango.reagenica.registries.ReagenicaMenus;
 import net.minecraft.core.BlockPos;
@@ -43,6 +45,10 @@ public class CookingPotMenu extends ReagenicaBlockEntityMenu<CookingPotBlockEnti
   }
   public int getProgress() {
     return data.get(0);
+  }
+  @Override
+  protected List<SlotPriorityRule> quickMoveRules() {
+    return CookingPotBlockEntity.rules;
   }
 
   @Override

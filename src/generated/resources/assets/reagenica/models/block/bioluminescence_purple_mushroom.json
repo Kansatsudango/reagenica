@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/tinted_cross",
+  "textures": {
+    "cross": "reagenica:block/bioluminescence_purple_mushroom"
+  }
+}

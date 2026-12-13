@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -34,10 +35,12 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
   private final CommonInfo commonInfo;
   private final List<Ingredient> ingredients;
   private final ItemStackTemplate result;
-  public CookingRecipe(CommonInfo info, List<Ingredient> ingredients, ItemStackTemplate result){
+  private final boolean noBowl;
+  public CookingRecipe(CommonInfo info, List<Ingredient> ingredients, ItemStackTemplate result, boolean noBowl){
     this.commonInfo = info;
     this.ingredients = ingredients;
     this.result = result;
+    this.noBowl = noBowl;
   }
   public static final MapCodec<CookingRecipe> CODEC =
     RecordCodecBuilder.mapCodec(instance ->
@@ -51,7 +54,11 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
 
             ItemStackTemplate.CODEC
                 .fieldOf("result")
-                .forGetter(recipe -> recipe.result)
+                .forGetter(recipe -> recipe.result),
+
+            Codec.BOOL
+                .optionalFieldOf("no_bowl", false)
+                .forGetter(recipe -> recipe.noBowl)
         ).apply(instance, CookingRecipe::new)
     );
   public static final StreamCodec<RegistryFriendlyByteBuf,CookingRecipe> STREAM_CODEC = StreamCodec.composite(
@@ -63,6 +70,8 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
     recipe -> recipe.ingredients,
     ItemStackTemplate.STREAM_CODEC,
     recipe -> recipe.result,
+    ByteBufCodecs.BOOL,
+        recipe -> recipe.noBowl,
     CookingRecipe::new
   );
   public static final RecipeSerializer<CookingRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
@@ -72,6 +81,12 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
   }
   public ItemStackTemplate peekResult(){
     return result;
+  }
+  public List<Ingredient> getIngredients(){
+    return ingredients;
+  }
+  public boolean requireBowl(){
+    return !noBowl;
   }
 
   @SuppressWarnings("deprecation")

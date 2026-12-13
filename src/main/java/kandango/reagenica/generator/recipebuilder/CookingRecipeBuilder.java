@@ -24,6 +24,7 @@ public class CookingRecipeBuilder implements RecipeBuilder{
   private final List<Ingredient> ingredients = new ArrayList<>();
   private final RecipeCategory category;
   private final ItemStackTemplate result;
+  private boolean noBowl = false;
   private final RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
   private @Nullable String group;
 
@@ -49,6 +50,10 @@ public class CookingRecipeBuilder implements RecipeBuilder{
   public CookingRecipeBuilder addTag(TagKey<Item> tag) {
     return this.addIngredient(Ingredient.of(this.items.getOrThrow(tag)));
   }
+  public CookingRecipeBuilder noBowl() {
+    this.noBowl = true;
+    return this;
+  }
 
   @Override
   public @Nullable ResourceKey<Recipe<?>> defaultId() {
@@ -63,7 +68,7 @@ public class CookingRecipeBuilder implements RecipeBuilder{
 
   @Override
   public void save(RecipeOutput output, ResourceKey<Recipe<?>> key) {
-    CookingRecipe recipe = new CookingRecipe(RecipeBuilder.createCraftingCommonInfo(true), ingredients, result);
+    CookingRecipe recipe = new CookingRecipe(RecipeBuilder.createCraftingCommonInfo(true), ingredients, result, noBowl);
     output.accept(key, recipe, this.advancementBuilder.build(output, key, category));
   }
 

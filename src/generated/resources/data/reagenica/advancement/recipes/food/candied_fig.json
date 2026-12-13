@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "fig": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:fig"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:candied_fig"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "fig"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:candied_fig"
+    ]
+  }
+}

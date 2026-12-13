@@ -1,0 +1,13 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "minecraft:porkchop",
+    "reagenica:miso",
+    "reagenica:mirin",
+    "#reagenica:onions"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:pork_miso_grill"
+  }
+}

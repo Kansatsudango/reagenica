@@ -1,0 +1,12 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:sodium_nitrite_food_additive",
+    "reagenica:salt",
+    "#reagenica:meats"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reagenica:sausage"
+  }
+}

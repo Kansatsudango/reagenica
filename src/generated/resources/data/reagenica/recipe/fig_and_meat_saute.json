@@ -1,0 +1,13 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:fig",
+    "reagenica:salt",
+    "#reagenica:meats",
+    "#reagenica:vinegars"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:fig_and_meat_saute"
+  }
+}

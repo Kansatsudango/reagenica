@@ -1,0 +1,9 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:rice"
+  ],
+  "result": {
+    "id": "reagenica:gohan"
+  }
+}

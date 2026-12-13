@@ -1,0 +1,13 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "minecraft:chicken",
+    "minecraft:potato",
+    "reagenica:soy_sauce",
+    "reagenica:mirin"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:chicken_saute_with_potato"
+  }
+}

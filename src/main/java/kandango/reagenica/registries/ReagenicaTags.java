@@ -8,4 +8,8 @@ import net.minecraft.world.item.Item;
 public class ReagenicaTags {
   public static final TagKey<Item> ONIONS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "onions"));
   public static final TagKey<Item> BEEF_OR_PORK = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "beef_or_pork"));
+  public static final TagKey<Item> EDIBLE_MUSHROOMS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "edible_mushrooms"));
+  public static final TagKey<Item> MEATS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "meats"));
+  public static final TagKey<Item> VINEGARS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "vinegars"));
+  public static final TagKey<Item> SEAWEEDS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "seaweeds"));
 }

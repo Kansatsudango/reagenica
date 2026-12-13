@@ -1,0 +1,14 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:rice_dough",
+    "reagenica:soy_sauce",
+    "reagenica:mirin",
+    "minecraft:stick"
+  ],
+  "no_bowl": true,
+  "result": {
+    "count": 2,
+    "id": "reagenica:dango_mitarashi"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "reagenica:rice",
+    "reagenica:rice",
+    "reagenica:soy_sauce",
+    "reagenica:roasted_ginkgo"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:ginkgo_gohan"
+  }
+}

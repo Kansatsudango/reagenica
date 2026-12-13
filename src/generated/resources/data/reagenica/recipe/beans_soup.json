@@ -1,0 +1,12 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "minecraft:carrot",
+    "reagenica:soybeans",
+    "reagenica:salt"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:beans_soup"
+  }
+}

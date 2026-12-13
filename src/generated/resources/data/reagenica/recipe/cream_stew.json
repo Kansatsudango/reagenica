@@ -1,0 +1,13 @@
+{
+  "type": "reagenica:cooking",
+  "inputs": [
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:chicken",
+    "reagenica:milk"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reagenica:cream_stew"
+  }
+}

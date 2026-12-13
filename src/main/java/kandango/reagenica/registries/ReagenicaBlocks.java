@@ -13,6 +13,7 @@ import java.util.function.UnaryOperator;
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.block.BlockShapes;
 import kandango.reagenica.block.FacedBlockWithBlockEntity;
+import kandango.reagenica.block.ReagenicaMushroomBlock;
 import kandango.reagenica.block.farming.AdvancedCropBlock;
 import kandango.reagenica.block.farming.AdvancedFarmland;
 import kandango.reagenica.block.farming.GrapeBlock;
@@ -21,6 +22,7 @@ import kandango.reagenica.block.farming.GrapeSaplingBlock;
 import kandango.reagenica.block.farming.GrapeStemBlock;
 import kandango.reagenica.block.farming.PargolaBlock;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
@@ -113,6 +115,44 @@ public class ReagenicaBlocks {
                                                                 .loot(new LootType.Crop(() -> ReagenicaBlocks.MIZUNA.item().get(), Optional.empty(), 0))
                                                                 .blockTags(BlockTags.CROPS, BlockTags.MAINTAINS_FARMLAND)
                                                                 .properties(cropsProps).model(ModelType.CROP).build();
+  private static final UnaryOperator<BlockBehaviour.Properties> mushroomProps = p -> p.noCollision().noOcclusion().instabreak().sound(SoundType.CROP).randomTicks();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> BROWN_BISPORUS = ReagenicaBlockData.Builder
+                                                                .of("brown_bisporus", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_BROWN)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> WHITE_BISPORUS = ReagenicaBlockData.Builder
+                                                                .of("white_bisporus", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.SNOW)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> GRIFOLA_FRONDOSA = ReagenicaBlockData.Builder
+                                                                .of("grifola_frondosa", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_BROWN)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> TRICHOLOMA_MATSUTAKE = ReagenicaBlockData.Builder
+                                                                .of("tricholoma_matsutake", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_BROWN)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> MUSHROOM_RED = ReagenicaBlockData.Builder
+                                                                .of("bioluminescence_red_mushroom", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_RED)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> MUSHROOM_BLUE = ReagenicaBlockData.Builder
+                                                                .of("bioluminescence_blue_mushroom", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_BLUE)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> MUSHROOM_GREEN = ReagenicaBlockData.Builder
+                                                                .of("bioluminescence_green_mushroom", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_GREEN)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> MUSHROOM_PURPLE = ReagenicaBlockData.Builder
+                                                                .of("bioluminescence_purple_mushroom", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_PURPLE)
+                                                                .model(ModelType.CROSS).build();
+  public static final ReagenicaBlockData<ReagenicaMushroomBlock> MUSHROOM_GLOWING = ReagenicaBlockData.Builder
+                                                                .of("bioluminescence_mushroom", ReagenicaMushroomBlock::new)
+                                                                .properties(mushroomProps).mapColor(MapColor.COLOR_LIGHT_GREEN)
+                                                                .model(ModelType.CROSS).build();
+                                                                
 
 
   public static record ReagenicaBlockData<T extends Block>(
@@ -185,6 +225,10 @@ public class ReagenicaBlocks {
       }
       public Builder<B> miningLevel(RequiredToolTier tier){
         this.requiredToolTier = tier;
+        return this;
+      }
+      public Builder<B> mapColor(MapColor color){
+        this.properties(p -> p.mapColor(color));
         return this;
       }
       @SafeVarargs
