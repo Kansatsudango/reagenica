@@ -22,7 +22,6 @@ import kandango.reagenica.block.farming.GrapeSaplingBlock;
 import kandango.reagenica.block.farming.GrapeStemBlock;
 import kandango.reagenica.block.farming.PargolaBlock;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
-import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;

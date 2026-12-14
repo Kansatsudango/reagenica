@@ -27,6 +27,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -43,7 +44,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 
-public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, ItemHandlerProvider, SlotProvider{
+public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, ItemHandlerProvider, SlotProvider, ITickable{
   public static final int slotCount = 10;
   public static final List<SlotPriorityRule> rules = List.of(
     SlotPriorityRule.single(ItemPredicates.isFuel.and(ir -> !ir.is(Items.STICK)), 6),
@@ -151,13 +152,13 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
         ItemUtil.getStack(itemHandler, 5)
       )).filter(r -> !r.requireBowl() || (itemHandler.getAmountAsInt(7) >= r.peekResult().count()));
     }
-    if(this.cachedRecipe.isPresent()){
-      CookingRecipe recipe = this.cachedRecipe.get();
+    this.isChanged = false;
+    this.cachedRecipe.ifPresent(recipe -> {
       if(canInsert(recipe)){
         if(this.fuel <= 0){
           ResolvedFuelData fueldata = ReagenicaFuelUtils.consumeAsFuel(itemHandler, 6, createLootContext(level));
           this.fuel = fueldata.burnTime();
-          this.maxFuel = this.fuel==0 ? 100 : 0;
+          this.maxFuel = fueldata.burnTime()==0 ? 100 : fueldata.burnTime();
           this.fuelSpeedMul = fueldata.speedMultiplier();
         }
         if(this.fuel>0){
@@ -169,7 +170,7 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
           }
         }
       }
-    }
+    });
     if(this.fuel>0){
       level.sendParticles(ParticleTypes.FLAME,
         worldPosition.getX() + 0.5,
@@ -180,17 +181,17 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
   }
   public boolean canInsert(CookingRecipe recipe){
     ItemStackTemplate dinner = recipe.peekResult();
-    ItemStackTemplate testtube = new ItemStackTemplate(ReagenicaItems.TESTTUBE.item(), recipe.testtubeCount());
+    ItemStack testtube = new ItemStack(ReagenicaItems.TESTTUBE.item().get(), recipe.testtubeCount());
     return ReagenicaItemUtils.canInsert(itemHandler, 9, dinner) 
             && ReagenicaItemUtils.canInsert(itemHandler, 8, testtube);
   }
   public void cook(ServerLevel slv, CookingRecipe recipe){
     ItemStackTemplate dinner = recipe.peekResult();
-    ItemStackTemplate testtube = new ItemStackTemplate(ReagenicaItems.TESTTUBE.item(), recipe.testtubeCount());
+    ItemStack testtube = new ItemStack(ReagenicaItems.TESTTUBE.item().get(), recipe.testtubeCount());
     ReagenicaItemUtils.consumeAlls(itemHandler, 0, 6, recipe.getIngredients());
     if(recipe.requireBowl())ReagenicaItemUtils.consume(itemHandler, 7, dinner.count());
     ReagenicaItemUtils.insert(itemHandler, 9, dinner.create());
-    ReagenicaItemUtils.insertOrDrop(itemHandler, 8, testtube.create(), slv, this.worldPosition);
+    ReagenicaItemUtils.insertOrDrop(itemHandler, 8, testtube, slv, this.worldPosition);
   }
   @Override
   public @Nullable SlotAccess getSlot(int slot) {

@@ -93,7 +93,10 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
   public int testtubeCount(){
     return (int) ingredients.stream().flatMap(i -> i.getSingleItem().stream())
                     .map(h -> h.value())
-                    .filter(i -> i.getCraftingRemainder().item().value().equals(ReagenicaItems.TESTTUBE.item().get()))
+                    .filter(i -> Optional.ofNullable(i.getCraftingRemainder())
+                      .map(rm -> rm.item().value().equals(ReagenicaItems.TESTTUBE.item().get()))
+                      .orElse(false)
+                    )
                     .count();
   }
 
