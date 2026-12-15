@@ -112,7 +112,7 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
 
   @Override
   public String group() {
-    return "cooking";
+    return result.item().value().toString();
   }
 
   @Override
@@ -164,6 +164,9 @@ public class CookingRecipe implements Recipe<CookingRecipe.Input>{
       for(ItemStack stack : inputs){
         this.stacks.add(stack);
       }
+    }
+    public Input(List<ItemStack> inputs){
+      this(inputs.toArray(ItemStack[]::new));
     }
 
     @Override

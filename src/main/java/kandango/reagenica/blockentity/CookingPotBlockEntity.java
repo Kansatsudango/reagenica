@@ -162,7 +162,6 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
           this.fuelSpeedMul = fueldata.speedMultiplier();
         }
         if(this.fuel>0){
-          this.fuel--;
           this.progress += this.fuelSpeedMul;
           if(this.progress >= 200.0f){
             this.progress = 0.0f;
@@ -171,12 +170,19 @@ public class CookingPotBlockEntity extends BlockEntity implements MenuProvider, 
         }
       }
     });
+    if(this.fuel<=0 || this.cachedRecipe.isEmpty()){
+      if(this.progress>0){
+        this.progress-=4;
+        if(this.progress<0)this.progress=0;
+      }
+    }
     if(this.fuel>0){
       level.sendParticles(ParticleTypes.FLAME,
         worldPosition.getX() + 0.5,
         worldPosition.getY() + 0.13,
         worldPosition.getZ() + 0.5,
         1,0.2,0,0.2,0.0);
+      this.fuel--;
     }
   }
   public boolean canInsert(CookingRecipe recipe){

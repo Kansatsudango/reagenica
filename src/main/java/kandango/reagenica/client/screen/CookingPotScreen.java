@@ -6,20 +6,22 @@ import java.util.List;
 import kandango.reagenica.client.screen.components.ArrowComponent;
 import kandango.reagenica.client.screen.components.FireComponent;
 import kandango.reagenica.client.screen.components.IScreenComponent;
+import kandango.reagenica.client.screen.recipebook.CookingRecipeBookComponent;
 import kandango.reagenica.menu.CookingPotMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.navigation.ScreenPosition;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
-public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> {
+public class CookingPotScreen extends AbstractRecipeBookScreen<CookingPotMenu> {
   private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("reagenica", "textures/gui/container/cooking_pot.png");
   private final List<IScreenComponent> components = new ArrayList<>();
 
   public CookingPotScreen(CookingPotMenu menu,Inventory inv,Component title) {
-    super(menu, inv, title, 176, 165);
+    super(menu, new CookingRecipeBookComponent(menu), inv, title);
     this.inventoryLabelY = this.imageHeight - 94;
     this.titleLabelX = 8;
     this.titleLabelY = 6;
@@ -37,5 +39,10 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> {
   @Override
   protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
     graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
+  }
+
+  @Override
+  protected ScreenPosition getRecipeBookButtonPosition() {
+    return new ScreenPosition(leftPos+143, topPos+29);
   }
 }

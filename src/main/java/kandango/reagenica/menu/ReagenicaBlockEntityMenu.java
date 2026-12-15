@@ -10,9 +10,9 @@ import kandango.reagenica.blockentity.slot.SlotPriorityRule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -21,9 +21,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
-public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandlerProvider> extends AbstractContainerMenu{
+public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandlerProvider> extends RecipeBookMenu{
   protected final Optional<T> be;
-  private final Level level;
+  protected final Level level;
   private final BlockPos pos;
   private final Block block;
   private final int slotCount;
