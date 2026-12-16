@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandlerProvider> extends RecipeBookMenu{
   protected final Optional<T> be;
@@ -27,6 +26,7 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
   private final BlockPos pos;
   private final Block block;
   private final int slotCount;
+  protected ItemResourceHandlerContainer container;
   private int nextSlot = 0;
   protected ReagenicaBlockEntityMenu(@Nullable MenuType<?> menuType, int id, Inventory inv, @Nullable T be, ContainerData data, Level level, BlockPos pos, Block block) {
     super(menuType, id);
@@ -35,8 +35,8 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
     this.pos = pos;
     this.block = block;
     this.slotCount = getHandler().size();
-
     this.addDataSlots(data);
+    this.container = new ItemResourceHandlerContainer(getHandler());
     initSlots(inv, getHandler());
   }
 
@@ -82,9 +82,9 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
       ));
     }
   }
-  protected void installSlot(ItemStacksResourceHandler handler, int x, int y){
+  protected void installSlot(int x, int y){
     if(this.nextSlot >= this.slotCount)throw new IllegalStateException("Slot number mismatch");
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, nextSlot, x, y));
+    this.addSlot(new Slot(container, nextSlot, x, y));
     this.nextSlot++;
   }
 

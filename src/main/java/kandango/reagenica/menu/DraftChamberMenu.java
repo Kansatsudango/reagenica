@@ -50,6 +50,7 @@ public class DraftChamberMenu extends ReagenicaNoBEMenu implements CraftingMenuA
   public DraftChamberMenu(int containerId, Inventory inv, BlockPos pos) {
     super(ReagenicaMenus.DRAFT_CHAMBER_MENU.get(), ReagenicaBlocks.DRAFT_CHAMBER.block().get(), 6, containerId, inv, pos);
     this.handler = new ReagenicaItemHandler(6, () -> {if(!this.placingRecipe){updateRecipe();}}, DraftChamberMenu::isItemValid, rules, List.of(4,5));
+    this.container = new ItemResourceHandlerContainer(handler);
     initSlots(inv, handler);
   }
   private boolean placingRecipe;

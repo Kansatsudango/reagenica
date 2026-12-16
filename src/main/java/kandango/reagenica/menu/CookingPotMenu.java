@@ -28,7 +28,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public class CookingPotMenu extends ReagenicaBlockEntityMenu<CookingPotBlockEntity> implements CraftingMenuAccess<CookingRecipe>{
   private final ContainerData data;
@@ -67,16 +66,16 @@ public class CookingPotMenu extends ReagenicaBlockEntityMenu<CookingPotBlockEnti
 
   @Override
   protected void internalSlots(ItemStacksResourceHandler handler) {
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 0, 27, 17));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 1, 45, 17));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 2, 63, 17));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 3, 27, 35));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 4, 45, 35));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 5, 63, 35));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 6, 28, 60));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 7, 120, 59));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 8, 87, 59));
-    this.addSlot(new ResourceHandlerSlot(handler, handler::set, 9, 120, 33));
+    this.installSlot(27, 17);
+    this.installSlot(45, 17);
+    this.installSlot(63, 17);
+    this.installSlot(27, 35);
+    this.installSlot(45, 35);
+    this.installSlot(63, 35);
+    this.installSlot(28, 60);
+    this.installSlot(120, 59);
+    this.installSlot(87, 59);
+    this.installSlot(120, 33);
   }
 
   public boolean isInputSlot(Slot slot){
