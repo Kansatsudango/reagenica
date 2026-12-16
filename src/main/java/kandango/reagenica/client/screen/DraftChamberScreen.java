@@ -14,6 +14,6 @@ public class DraftChamberScreen extends ReagenicaRecipeBookScreen<DraftChamberMe
 
   @Override
   protected ScreenPosition getRecipeBookButtonPosition() {
-    return new ScreenPosition(leftPos+143, topPos+29);
+    return new ScreenPosition(leftPos+20, topPos+29);
   }
 }

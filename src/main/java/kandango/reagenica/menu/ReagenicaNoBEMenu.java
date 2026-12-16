@@ -2,6 +2,7 @@ package kandango.reagenica.menu;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 import org.jspecify.annotations.Nullable;
 
@@ -39,7 +40,7 @@ public abstract class ReagenicaNoBEMenu extends RecipeBookMenu{
     this.player = inv.player;
     this.level = player.level();
     this.pos = pos;
-    initSlots(inv, getHandler());
+    //initSlots(inv, getHandler());
   }
 
   @Override
@@ -50,7 +51,7 @@ public abstract class ReagenicaNoBEMenu extends RecipeBookMenu{
 
   protected abstract ItemStacksResourceHandler getHandler();
 
-  private void initSlots(Inventory inv, ItemStacksResourceHandler handler) {
+  protected void initSlots(Inventory inv, ItemStacksResourceHandler handler) {
     internalSlots(handler);
     for (int row = 0; row < 3; ++row) {
       for (int col = 0; col < 9; ++col) {
@@ -77,6 +78,11 @@ public abstract class ReagenicaNoBEMenu extends RecipeBookMenu{
   protected void installSlot(ItemStacksResourceHandler handler, int x, int y){
     if(this.nextSlot >= this.slotCount)throw new IllegalStateException("Slot number mismatch");
     this.addSlot(new ResourceHandlerSlot(handler, handler::set, nextSlot, x, y));
+    this.nextSlot++;
+  }
+  protected void installSlot(Function<Integer, ? extends Slot> slotSupplier){
+    if(this.nextSlot >= this.slotCount)throw new IllegalStateException("Slot number mismatch");
+    this.addSlot(slotSupplier.apply(this.nextSlot));
     this.nextSlot++;
   }
 

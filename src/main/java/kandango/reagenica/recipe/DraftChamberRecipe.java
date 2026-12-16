@@ -112,8 +112,11 @@ public class DraftChamberRecipe implements Recipe<DraftChamberRecipe.Input>{
   public ItemStack assemble(Input in) {
     return result1.create();
   }
-  public ItemStackTemplate peekResult(){
+  public ItemStackTemplate peekPrimaryResult(){
     return result1;
+  }
+  public Optional<ItemStackTemplate> peekSubResult(){
+    return result2;
   }
   public List<IngredientWithCount> getIngredients(){
     return ingredients;
