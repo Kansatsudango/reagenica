@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ginkgo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:roasted_ginkgo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:cooking/chawanmushi"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "ginkgo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:cooking/chawanmushi"
+    ]
+  }
+}

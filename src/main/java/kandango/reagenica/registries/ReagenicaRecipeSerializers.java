@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.recipe.CookingRecipe;
+import kandango.reagenica.recipe.DraftChamberRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -13,4 +14,6 @@ public class ReagenicaRecipeSerializers {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CookingRecipe>> COOKING =
         SERIALIZERS.register("cooking", () -> CookingRecipe.SERIALIZER);
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<DraftChamberRecipe>> DRAFT_CHAMBER =
+        SERIALIZERS.register("draft_chamber", () -> DraftChamberRecipe.SERIALIZER);
 }

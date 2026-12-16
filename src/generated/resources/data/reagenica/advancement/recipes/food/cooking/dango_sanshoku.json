@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:cooking/dango_sanshoku"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "rice_dough": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:rice_dough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "rice_dough"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:cooking/dango_sanshoku"
+    ]
+  }
+}

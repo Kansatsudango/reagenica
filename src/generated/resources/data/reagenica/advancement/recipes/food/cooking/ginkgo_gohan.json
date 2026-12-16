@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:cooking/ginkgo_gohan"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "roasted_ginkgo": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:roasted_ginkgo"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "roasted_ginkgo"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:cooking/ginkgo_gohan"
+    ]
+  }
+}

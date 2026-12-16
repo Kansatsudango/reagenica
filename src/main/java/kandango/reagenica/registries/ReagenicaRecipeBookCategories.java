@@ -14,4 +14,9 @@ public class ReagenicaRecipeBookCategories {
       "cooking",
       RecipeBookCategory::new
     );
+  public static final DeferredHolder<RecipeBookCategory,RecipeBookCategory> DRAFT_CHAMBER = 
+    RECIPE_BOOK_CATEGORIES.register(
+      "draft_chamber",
+      RecipeBookCategory::new
+    );
 }

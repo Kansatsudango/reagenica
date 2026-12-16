@@ -12,4 +12,6 @@ public class ReagenicaTags {
   public static final TagKey<Item> MEATS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "meats"));
   public static final TagKey<Item> VINEGARS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "vinegars"));
   public static final TagKey<Item> SEAWEEDS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "seaweeds"));
+  public static final TagKey<Item> CATALYSIS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "catalysts"));
+  public static final TagKey<Item> DRAFT_CHAMBER_HEATS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("reagenica", "draft_chamber_heats"));
 }

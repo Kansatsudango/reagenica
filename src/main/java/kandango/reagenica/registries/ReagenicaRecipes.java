@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.recipe.CookingRecipe;
+import kandango.reagenica.recipe.DraftChamberRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -14,5 +15,10 @@ public class ReagenicaRecipes {
       TYPES.register(
         "cooking",
         () -> new RecipeType<CookingRecipe>() {}
+      );
+    public static final DeferredHolder<RecipeType<?>,RecipeType<DraftChamberRecipe>> DRAFT_CHAMBER = 
+      TYPES.register(
+        "draft_chamber",
+        () -> new RecipeType<DraftChamberRecipe>() {}
       );
 }

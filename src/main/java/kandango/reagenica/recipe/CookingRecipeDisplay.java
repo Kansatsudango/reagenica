@@ -14,46 +14,46 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 
 public record CookingRecipeDisplay(
-    List<SlotDisplay> ingredients,
-    SlotDisplay result,
-    SlotDisplay craftingStation
-) implements RecipeDisplay {
+  List<SlotDisplay> ingredients,
+  SlotDisplay result,
+  SlotDisplay craftingStation
+    ) implements RecipeDisplay {
 
-    public static final MapCodec<CookingRecipeDisplay> CODEC =
-        RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                SlotDisplay.CODEC.listOf()
-                    .fieldOf("ingredients")
-                    .forGetter(CookingRecipeDisplay::ingredients),
+  public static final MapCodec<CookingRecipeDisplay> CODEC =
+    RecordCodecBuilder.mapCodec(instance ->
+      instance.group(
+        SlotDisplay.CODEC.listOf()
+          .fieldOf("ingredients")
+          .forGetter(CookingRecipeDisplay::ingredients),
 
-                SlotDisplay.CODEC
-                    .fieldOf("result")
-                    .forGetter(CookingRecipeDisplay::result),
+        SlotDisplay.CODEC
+          .fieldOf("result")
+          .forGetter(CookingRecipeDisplay::result),
 
-                SlotDisplay.CODEC
-                    .fieldOf("crafting_station")
-                    .forGetter(CookingRecipeDisplay::craftingStation)
-            ).apply(instance, CookingRecipeDisplay::new)
-        );
-
-    public static final StreamCodec<RegistryFriendlyByteBuf,CookingRecipeDisplay> STREAM_CODEC = 
-      StreamCodec.composite(
-        SlotDisplay.STREAM_CODEC.apply(
-            ByteBufCodecs.collection(ArrayList::new)
-        ),
-        CookingRecipeDisplay::ingredients,
-
-        SlotDisplay.STREAM_CODEC,
-        CookingRecipeDisplay::result,
-
-        SlotDisplay.STREAM_CODEC,
-        CookingRecipeDisplay::craftingStation,
-
-        CookingRecipeDisplay::new
+        SlotDisplay.CODEC
+          .fieldOf("crafting_station")
+          .forGetter(CookingRecipeDisplay::craftingStation)
+      ).apply(instance, CookingRecipeDisplay::new)
     );
 
-    @Override
-    public RecipeDisplay.Type<CookingRecipeDisplay> type() {
-      return ReagenicaRecipeDisplays.COOKING.get();
-    }
+  public static final StreamCodec<RegistryFriendlyByteBuf,CookingRecipeDisplay> STREAM_CODEC = 
+    StreamCodec.composite(
+    SlotDisplay.STREAM_CODEC.apply(
+      ByteBufCodecs.collection(ArrayList::new)
+    ),
+    CookingRecipeDisplay::ingredients,
+
+    SlotDisplay.STREAM_CODEC,
+    CookingRecipeDisplay::result,
+
+    SlotDisplay.STREAM_CODEC,
+    CookingRecipeDisplay::craftingStation,
+
+    CookingRecipeDisplay::new
+  );
+
+  @Override
+  public RecipeDisplay.Type<CookingRecipeDisplay> type() {
+    return ReagenicaRecipeDisplays.COOKING.get();
+  }
 }

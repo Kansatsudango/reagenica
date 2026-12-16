@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:adipamide"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:testtube"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:adipic_acid"
+  },
+  "result2": {
+    "id": "reagenica:ammonia"
+  }
+}

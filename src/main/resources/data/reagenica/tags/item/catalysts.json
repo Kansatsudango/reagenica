@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "reagenica:aluminium_catalyst",
+    "reagenica:copper_catalyst",
+    "reagenica:phosphoric_acid_catalyst",
+    "reagenica:platinum_catalyst"
+  ]
+}

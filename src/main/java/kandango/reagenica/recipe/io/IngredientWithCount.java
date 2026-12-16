@@ -4,6 +4,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -27,8 +33,30 @@ public class IngredientWithCount{
   public static List<IngredientWithCount> compress(Iterable<? extends Ingredient> singleIngredients){
     Map<Ingredient, Integer> icMap = new HashMap<>();
     for(Ingredient ingredient : singleIngredients){
-      icMap.compute(ingredient, (i, c) -> c==null?1:(c++));
+      icMap.compute(ingredient, (i, c) -> c==null?1:(c+1));
     }
     return icMap.entrySet().stream().map(e -> new IngredientWithCount(e.getKey(), e.getValue())).toList();
   }
+
+  public static final Codec<IngredientWithCount> CODEC =
+    RecordCodecBuilder.create(instance ->
+        instance.group(
+            Ingredient.CODEC
+                .fieldOf("ingredient")
+                .forGetter(IngredientWithCount::getIngredient),
+            Codec.intRange(1, Integer.MAX_VALUE)
+                .fieldOf("count")
+                .forGetter(IngredientWithCount::getCount)
+        ).apply(instance, IngredientWithCount::new)
+    );
+  public static final StreamCodec<RegistryFriendlyByteBuf, IngredientWithCount> STREAM_CODEC =
+    StreamCodec.composite(
+        Ingredient.CONTENTS_STREAM_CODEC,
+        IngredientWithCount::getIngredient,
+
+        ByteBufCodecs.VAR_INT,
+        IngredientWithCount::getCount,
+
+        IngredientWithCount::new
+    );
 }

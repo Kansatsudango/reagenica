@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:cooking/gohan"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "rice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "rice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:cooking/gohan"
+    ]
+  }
+}

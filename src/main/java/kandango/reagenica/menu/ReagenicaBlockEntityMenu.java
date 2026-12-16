@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandlerProvider> extends RecipeBookMenu{
   protected final Optional<T> be;
@@ -27,6 +27,7 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
   private final BlockPos pos;
   private final Block block;
   private final int slotCount;
+  private int nextSlot = 0;
   protected ReagenicaBlockEntityMenu(@Nullable MenuType<?> menuType, int id, Inventory inv, @Nullable T be, ContainerData data, Level level, BlockPos pos, Block block) {
     super(menuType, id);
     this.be = Optional.ofNullable(be);
@@ -41,7 +42,7 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
 
   @Override
   public final ItemStack quickMoveStack(Player player, int index) {
-    return quickMoveStackFunc(slotCount, player, index, quickMoveRules());
+    return ReagenicaMenuUtils.quickMoveStackFunc(this, this::moveItemStackTo, slotCount, player, index, quickMoveRules());
   }
 
   protected ItemStacksResourceHandler getHandler(){
@@ -49,55 +50,8 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
   }
   protected abstract ItemStacksResourceHandler getCloneHandler();
 
-  protected List<SlotPriorityRule> quickMoveRules() {
-    return List.of();
-  }
+  protected abstract List<SlotPriorityRule> quickMoveRules();
 
-  protected ItemStack quickMoveStackFunc(int slotcount, Player player, int index, List<SlotPriorityRule> rules) {
-    if (index < 0 || index >= this.slots.size()) {
-      return ItemStack.EMPTY;
-    }
-    ItemStack originalStack = ItemStack.EMPTY;
-    Slot slot = this.slots.get(index);
-
-    if (slot.hasItem() && slot.mayPickup(player)) {
-      ItemStack currentStack = slot.getItem();
-      originalStack = currentStack.copy();
-
-      int playerInventoryStart = slotcount;
-      int playerInventoryEnd = playerInventoryStart + 27;
-      int hotbarStart = playerInventoryEnd;
-      int hotbarEnd = hotbarStart + 9;
-
-      if (index < slotcount) {
-        if (!moveItemStackTo(currentStack, playerInventoryStart, hotbarEnd, true)) {
-          return ItemStack.EMPTY;
-        }
-      } else {
-        boolean moved = false;
-        for (SlotPriorityRule rule : rules) {
-          if (rule.matcher().test(ItemResource.of(currentStack))) {
-            moved = moveItemStackTo(currentStack, rule.startSlot(), rule.endSlot(),false);
-            if (moved) {
-              break;
-            }
-          }
-        }
-
-        if (!moved && !moveItemStackTo(currentStack, 0, slotcount, false)) {
-          return ItemStack.EMPTY;
-        }
-      }
-
-      if (currentStack.isEmpty()) {
-        slot.set(ItemStack.EMPTY);
-      } else {
-        slot.setChanged();
-      }
-    }
-
-    return originalStack;
-  }
   @Override
   public boolean stillValid(Player player) {
     return level.getBlockState(pos).is(this.block) && isInDistance(8.0, player, pos);
@@ -127,6 +81,11 @@ public abstract class ReagenicaBlockEntityMenu<T extends BlockEntity & ItemHandl
           hotbar_start()
       ));
     }
+  }
+  protected void installSlot(ItemStacksResourceHandler handler, int x, int y){
+    if(this.nextSlot >= this.slotCount)throw new IllegalStateException("Slot number mismatch");
+    this.addSlot(new ResourceHandlerSlot(handler, handler::set, nextSlot, x, y));
+    this.nextSlot++;
   }
 
   protected abstract void internalSlots(ItemStacksResourceHandler handler);

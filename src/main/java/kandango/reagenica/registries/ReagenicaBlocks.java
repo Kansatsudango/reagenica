@@ -12,6 +12,7 @@ import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.block.BlockShapes;
+import kandango.reagenica.block.DraftChamberBlock;
 import kandango.reagenica.block.FacedBlockWithBlockEntity;
 import kandango.reagenica.block.ReagenicaMushroomBlock;
 import kandango.reagenica.block.farming.AdvancedCropBlock;
@@ -57,6 +58,7 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<GrapeBlock> GRAPE_CROP = ReagenicaBlockData.Builder.of("grape_crop", GrapeBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().noCollision()).creativeTab(null).model(ModelType.EXTERNAL).loot(new LootType.External()).build();
 
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CookingPotBlockEntity>> COOKING_POT = ReagenicaBlockData.Builder.of("cooking_pot", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.COOKING_POT, CookingPotBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<DraftChamberBlock> DRAFT_CHAMBER = ReagenicaBlockData.Builder.of("draft_chamber", DraftChamberBlock::new).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();

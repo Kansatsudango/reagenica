@@ -5,6 +5,12 @@
       "name": "REAGENICA_COOKING",
       "constructor": "()V",
       "parameters": []
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "REAGENICA_DRAFT_CHAMBER",
+      "constructor": "()V",
+      "parameters": []
     }
   ]
 }

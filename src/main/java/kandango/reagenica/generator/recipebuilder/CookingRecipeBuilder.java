@@ -8,10 +8,12 @@ import org.jspecify.annotations.Nullable;
 import kandango.reagenica.recipe.CookingRecipe;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -57,7 +59,9 @@ public class CookingRecipeBuilder implements RecipeBuilder{
 
   @Override
   public @Nullable ResourceKey<Recipe<?>> defaultId() {
-    return RecipeBuilder.getDefaultRecipeId(this.result);
+    ResourceKey<Recipe<?>> original = RecipeBuilder.getDefaultRecipeId(this.result);
+    Identifier id = original.identifier();
+    return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(id.getNamespace(), "cooking/"+id.getPath()));
   }
 
   @Override

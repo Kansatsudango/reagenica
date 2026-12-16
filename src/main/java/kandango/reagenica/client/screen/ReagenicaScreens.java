@@ -15,5 +15,9 @@ public class ReagenicaScreens {
       ReagenicaMenus.COOKING_POT_MENU.get(),
       CookingPotScreen::new
     );
+    event.register(
+      ReagenicaMenus.DRAFT_CHAMBER_MENU.get(),
+      DraftChamberScreen::new
+    );
   }
 }
