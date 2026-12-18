@@ -1,5 +1,6 @@
 package kandango.reagenica.menu;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
@@ -112,9 +113,21 @@ public class DraftChamberMenu extends ReagenicaNoBEMenu implements CraftingMenuA
   @Override
   public PostPlaceAction handlePlacement(boolean useMaxItems, boolean allowDroppingItemsToClear, RecipeHolder<?> recipeHolder, ServerLevel slv, Inventory inventory) {
     Recipe<?> resolvedRecipe = recipeHolder.value();
-    if(resolvedRecipe instanceof DraftChamberRecipe){
-      final List<Slot> inputSlots = List.of(this.slots.get(0), this.slots.get(1), heatSlot(), catalystSlot());
-      return ServerPlaceRecipe.placeRecipe(this, 4, 1, inputSlots, inputSlots, inventory, (RecipeHolder<DraftChamberRecipe>)recipeHolder, useMaxItems, allowDroppingItemsToClear);
+    if(resolvedRecipe instanceof DraftChamberRecipe recipe){
+      int primaryIngredientCount = recipe.getIngredients().get(0).getCount();
+      int secondaryIngredientCount = recipe.getIngredients().size()==2 ? recipe.getIngredients().get(1).getCount() : 0;
+      Slot slot0 = this.slots.get(0);
+      Slot slot1 = this.slots.get(1);
+      List<Slot> virtualSlots = new ArrayList<>();
+      for(int i=0; i<primaryIngredientCount; i++){
+        virtualSlots.add(slot0);
+      }
+      for(int i=0; i<secondaryIngredientCount; i++){
+        virtualSlots.add(slot1);
+      }
+      virtualSlots.add(heatSlot());
+      virtualSlots.add(catalystSlot());
+      return ServerPlaceRecipe.placeRecipe(this, 4, 1, virtualSlots, virtualSlots, inventory, (RecipeHolder<DraftChamberRecipe>)recipeHolder, useMaxItems, allowDroppingItemsToClear);
     }
     return PostPlaceAction.NOTHING;
   }
@@ -225,4 +238,11 @@ public class DraftChamberMenu extends ReagenicaNoBEMenu implements CraftingMenuA
       handler.set(secondaryIngredientSlot, secondaryAfter==0 ? ItemResource.EMPTY : ItemResource.of(stackInSecondary), secondaryAfter);
     }
   }
+  @Override
+  public void removed(Player player) {
+    super.removed(player);
+    if (player instanceof ServerPlayer sp) {
+      IntStream.of(0,1,2,3).mapToObj(i -> ItemUtil.getStack(handler, i)).forEach(stack -> returnItem(stack, sp));
+    }
+}
 }

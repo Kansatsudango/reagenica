@@ -1,8 +1,11 @@
 package kandango.reagenica.recipe.io;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -36,6 +39,12 @@ public class IngredientWithCount{
       icMap.compute(ingredient, (i, c) -> c==null?1:(c+1));
     }
     return icMap.entrySet().stream().map(e -> new IngredientWithCount(e.getKey(), e.getValue())).toList();
+  }
+  public static List<Ingredient> flatten(Collection<? extends IngredientWithCount> ingredientWithCounts){
+    return ingredientWithCounts.stream().flatMap(IngredientWithCount::flatten).toList();
+  }
+  public Stream<Ingredient> flatten(){
+    return Collections.nCopies(count, ingredient).stream();
   }
 
   public static final Codec<IngredientWithCount> CODEC =

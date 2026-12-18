@@ -155,18 +155,17 @@ public class DraftChamberRecipe implements Recipe<DraftChamberRecipe.Input>{
   @Override
   public boolean matches(Input input, Level lv) {
     return this.catalyst.map(catalyst -> catalyst.test(input.catalyst)).orElse(true)
-            && this.requiresHeat ? input.heat.is(ReagenicaTags.DRAFT_CHAMBER_HEATS) : true
+            && (this.requiresHeat ? input.heat.is(ReagenicaTags.DRAFT_CHAMBER_HEATS) : true)
             && IngredientChecker.of(ingredients).containsAll(input.stacks);
   }
 
   @Override
   public PlacementInfo placementInfo() {
-    return PlacementInfo.createFromOptionals(List.of(
-      Optional.of(this.ingredients.get(0).getIngredient()),
-      this.ingredients.size()==2 ? Optional.of(this.ingredients.get(1).getIngredient()) : Optional.empty(),
-      requiresHeat ? Optional.of(Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(ReagenicaTags.DRAFT_CHAMBER_HEATS))) : Optional.empty(),
-      this.catalyst
-    ));
+    List<Optional<Ingredient>> ingredients = new ArrayList<>();
+    ingredients.addAll(this.ingredients.stream().flatMap(IngredientWithCount::flatten).map(Optional::of).toList());
+    ingredients.add(requiresHeat ? Optional.of(Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(ReagenicaTags.DRAFT_CHAMBER_HEATS))) : Optional.empty());
+    ingredients.add(catalyst);
+    return PlacementInfo.createFromOptionals(ingredients);
   }
 
   @Override

@@ -38,7 +38,7 @@ public class DraftChamberRecipeBookComponent extends RecipeBookComponent<DraftCh
       ghostSlots.setInput(menu.heatSlot(), context, display.heat());
       display.catalyst().ifPresent(catalyst -> ghostSlots.setInput(menu.catalystSlot(), context, catalyst));
       ghostSlots.setResult(menu.primaryOutputSlot(), context, display.result());
-      ghostSlots.setResult(menu.subOutputSlot(), context, display.result());
+      display.result2().ifPresent(r2 -> ghostSlots.setResult(menu.subOutputSlot(), context, r2));
     }
   }
 

@@ -8,6 +8,8 @@ import org.jspecify.annotations.Nullable;
 
 import kandango.reagenica.blockentity.slot.SlotPriorityRule;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
@@ -99,6 +101,14 @@ public abstract class ReagenicaNoBEMenu extends RecipeBookMenu{
   }
   protected int hotbar_start(){
     return inv_start()+58;
+  }
+
+  protected void returnItem(ItemStack stack, ServerPlayer sp){
+    if(stack.isEmpty())return;
+    sp.addItem(stack);
+    if(!stack.isEmpty()){
+      sp.drop(stack, false, Prediction.SERVER_ONLY);
+    }
   }
   
 }
