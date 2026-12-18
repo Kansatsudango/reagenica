@@ -28,6 +28,7 @@ public class GeneratorEventListener {
       )
     );
     event.recipe(ReagenicaRecipeProvider::new);
+    ReagenicaFeatureAdder.addFeatures(event);
   }
   
 }

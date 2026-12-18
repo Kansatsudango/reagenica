@@ -4,6 +4,15 @@
     "reagenica:cooking_pot",
     "reagenica:draft_chamber",
     "reagenica:oilsand_ore",
-    "reagenica:deepslate_oilsand_ore"
+    "reagenica:deepslate_oilsand_ore",
+    "reagenica:apatite_ore",
+    "reagenica:deepslate_apatite_ore",
+    "reagenica:chalcopyrite_ore",
+    "reagenica:deepslate_chalcopyrite_ore",
+    "reagenica:bauxite_ore",
+    "reagenica:deepslate_bauxite_ore",
+    "reagenica:lead_ore",
+    "reagenica:deepslate_lead_ore",
+    "reagenica:iridium_ore"
   ]
 }

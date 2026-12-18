@@ -25,18 +25,21 @@ import kandango.reagenica.block.farming.PargolaBlock;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
+import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.RequiredToolTier;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.Tool;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -62,20 +65,17 @@ public class ReagenicaBlocks {
   
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();
-  public static final ReagenicaBlockData<Block> OILSAND_ORE = ReagenicaBlockData.Builder
-                                                                .of("oilsand_ore")
-                                                                .properties(stoneOresProps)
-                                                                .tool(Tool.PICKAXE)
-                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE.item(),1,3))
-                                                                .blockAndItemTags(BlockItemTags.ORES)
-                                                                .build();
-  public static final ReagenicaBlockData<Block> DEEPSLATE_OILSAND_ORE = ReagenicaBlockData.Builder
-                                                                .of("deepslate_oilsand_ore")
-                                                                .properties(deepslateOresProps)
-                                                                .tool(Tool.PICKAXE)
-                                                                .loot(new LootType.Ore(ReagenicaItems.TESTTUBE.item(),1,3))
-                                                                .blockAndItemTags(BlockItemTags.ORES)
-                                                                .build();
+  public static final ReagenicaBlockData<DropExperienceBlock> OILSAND_ORE = ReagenicaBlockData.Builder.of("oilsand_ore", p -> new DropExperienceBlock(UniformInt.of(1,2), p)).properties(stoneOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.OIL_SAND.item(),1,3)).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<DropExperienceBlock> DEEPSLATE_OILSAND_ORE = ReagenicaBlockData.Builder.of("deepslate_oilsand_ore", p -> new DropExperienceBlock(UniformInt.of(1,2), p)).properties(deepslateOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.OIL_SAND.item(),1,3)).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<DropExperienceBlock> APATITE_ORE = ReagenicaBlockData.Builder.of("apatite_ore", p -> new DropExperienceBlock(UniformInt.of(1,2), p)).properties(stoneOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_APATITE.item(),1,3)).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<DropExperienceBlock> DEEPSLATE_APATITE_ORE = ReagenicaBlockData.Builder.of("deepslate_apatite_ore", p -> new DropExperienceBlock(UniformInt.of(1,2), p)).properties(deepslateOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_APATITE.item(),1,3)).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<Block> CHALCOPYRITE_ORE = ReagenicaBlockData.Builder.of("chalcopyrite_ore").properties(stoneOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_CHALCOPYRITE.item(),2,3)).miningLevel(RequiredToolTier.STONE).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<Block> DEEPSLATE_CHALCOPYRITE_ORE = ReagenicaBlockData.Builder.of("deepslate_chalcopyrite_ore").properties(deepslateOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_CHALCOPYRITE.item(),2,3)).miningLevel(RequiredToolTier.STONE).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<Block> BAUXITE_ORE = ReagenicaBlockData.Builder.of("bauxite_ore").properties(stoneOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_BAUXITE.item(),1,1)).blockAndItemTags(BlockItemTags.ORES).miningLevel(RequiredToolTier.STONE).build();
+  public static final ReagenicaBlockData<Block> DEEPSLATE_BAUXITE_ORE = ReagenicaBlockData.Builder.of("deepslate_bauxite_ore").properties(deepslateOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_BAUXITE.item(),1,1)).miningLevel(RequiredToolTier.STONE).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<Block> LEAD_ORE = ReagenicaBlockData.Builder.of("lead_ore").properties(stoneOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_LEAD.item(),1,2)).blockAndItemTags(BlockItemTags.ORES).miningLevel(RequiredToolTier.IRON).build();
+  public static final ReagenicaBlockData<Block> DEEPSLATE_LEAD_ORE = ReagenicaBlockData.Builder.of("deepslate_lead_ore").properties(deepslateOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_LEAD.item(),1,2)).miningLevel(RequiredToolTier.IRON).blockAndItemTags(BlockItemTags.ORES).build();
+  public static final ReagenicaBlockData<Block> IRIDIUM_ORE = ReagenicaBlockData.Builder.of("iridium_ore").properties(deepslateOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.RAW_IRIDIUM.item(),1,1)).miningLevel(RequiredToolTier.DIAMOND).blockAndItemTags(BlockItemTags.ORES).build();
   public static final ReagenicaBlockData<AdvancedFarmland> ADVANCED_FARMLAND = ReagenicaBlockData.Builder
                                                                 .of("advanced_farmland", AdvancedFarmland::new)
                                                                 .properties(p -> BlockBehaviour.Properties.ofFullCopy(Blocks.FARMLAND))

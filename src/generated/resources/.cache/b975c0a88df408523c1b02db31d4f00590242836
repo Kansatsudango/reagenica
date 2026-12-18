@@ -1,0 +1,16 @@
+// 26.3	2026-12-18T23:56:07.2298876	Registries for World (reagenica[0]): [reagenica]
+3d42745131a9faeb59893e01d68eaae5210b9386 data/reagenica/neoforge/biome_modifier/apatite.json
+9e02ff073fa8c45e93401a3e68f24b37e0021170 data/reagenica/neoforge/biome_modifier/bauxite.json
+9293d0780e45dcf3e0887f68537a73eb202311c4 data/reagenica/neoforge/biome_modifier/chalcopyrite.json
+286343161b3173bb922dd24095b5f2f5b5cfbbf0 data/reagenica/neoforge/biome_modifier/lead.json
+3d20433476e238b8f9d1cff71681aa76e9f5adfa data/reagenica/neoforge/biome_modifier/oilsand.json
+e96c0e71cf6cecf77ead5208d7750ba1f88cdfd7 data/reagenica/worldgen/feature/apatite.json
+9f2484898c792ff80c4271526752db8c21a703b4 data/reagenica/worldgen/feature/bauxite.json
+65ed155756cac75628538675b20a8c7be51d51aa data/reagenica/worldgen/feature/chalcopyrite.json
+9b92568a3f97a0b60faf9d03f34ddb07caa1e088 data/reagenica/worldgen/feature/lead.json
+b427c3431631f698f46e18f47cd03a44027350c7 data/reagenica/worldgen/feature/oilsand.json
+8e554ac8095293f9f5695b1c683ff087e9a74327 data/reagenica/worldgen/placed_feature/apatite.json
+889b6362f8b2c2e5cb7e266f0a910f18c5f22742 data/reagenica/worldgen/placed_feature/bauxite.json
+79885ee2e4d05de2ce830f7331e4f65d4602aea3 data/reagenica/worldgen/placed_feature/chalcopyrite.json
+a16a0e0465ff7f3dc8901a810af4fdaaf0a45efe data/reagenica/worldgen/placed_feature/lead.json
+edf6c6a02185a3dc969fcf94e4deeeb5d2238fe3 data/reagenica/worldgen/placed_feature/oilsand.json

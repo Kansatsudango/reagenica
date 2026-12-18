@@ -47,7 +47,10 @@ public class ReagenicaBlockLootProvider extends BlockLootSubProvider{
         case LootType.SilkTouchOnly _ -> dropWhenSilkTouch(block);
         case LootType.Other other -> dropOther(block, other.item().get());
         case LootType.None _ -> this.add(block, noDrop());
-        case LootType.Ore ore -> this.add(block, createOreDrops(block, ore.item().get(), ore.min(), ore.max()));
+        case LootType.Ore ore -> {
+          if(ore.max()==1)this.add(block, createOreDrop(block, ore.item().get()));
+          else this.add(block, createOreDrops(block, ore.item().get(), ore.min(), ore.max()));
+        }
         case LootType.Leaf leaf -> this.add(block, createLeafDrops(block, leaf.sapling().get(), leaf.other()));
         case LootType.Crop crop -> this.add(block, createCropWithBonusItemDrops(block, crop.item().get(), crop.rare().map(Supplier::get), crop.chance()));
         case LootType.External _ -> {}
