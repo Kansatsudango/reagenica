@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:aluminium_catalyst",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:chloroethylene"
+    }
+  ],
+  "result1": {
+    "count": 4,
+    "id": "reagenica:pvc"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

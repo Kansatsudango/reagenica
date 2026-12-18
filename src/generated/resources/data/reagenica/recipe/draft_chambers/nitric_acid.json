@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "reagenica:nitrogen_dioxide"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:distilled_water"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:nitric_acid"
+  },
+  "result2": {
+    "id": "reagenica:nitrogen_monoxide"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:draft_chambers/gold_solution"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "powder_gold": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:powder_gold_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "powder_gold"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:draft_chambers/gold_solution"
+    ]
+  }
+}

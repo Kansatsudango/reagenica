@@ -1,0 +1,16 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:powder_iridium_ore"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sodium_peroxide_melt"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:iridium_solution"
+  }
+}

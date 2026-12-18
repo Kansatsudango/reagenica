@@ -1,0 +1,20 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:adipamide"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:hydrogen"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:hexamethylene_diamine"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

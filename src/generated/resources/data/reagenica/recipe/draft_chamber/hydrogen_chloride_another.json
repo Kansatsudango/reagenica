@@ -1,0 +1,16 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:salt"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sulfuric_acid"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:hydrogen_chloride"
+  }
+}

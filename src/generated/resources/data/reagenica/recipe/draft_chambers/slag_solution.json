@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "reagenica:slag"
+    },
+    {
+      "count": 1,
+      "ingredient": "#reagenica:strong_acids"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:slag_solution"
+  }
+}

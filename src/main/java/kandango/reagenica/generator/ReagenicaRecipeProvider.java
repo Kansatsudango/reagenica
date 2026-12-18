@@ -7,9 +7,12 @@ import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData;
 import kandango.reagenica.registries.ReagenicaTags;
 import kandango.reagenica.registries.ReagenicaItems.ReagenicaItemData;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -231,13 +234,271 @@ public class ReagenicaRecipeProvider extends RecipeProvider{
       .save(output);
   }
   private void reactionRecipes(){
-    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ADIPIC_ACID), item(AMMONIA))
-      .addIngredients(single(ADIPAMIDE, 1), itesttube(1))
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ADIPAMIDE), testtube(1))
+      .addIngredients(single(ADIPIC_ACID, 1), single(AMMONIA, 1))
+      .requiresHeat()
+      .unlockedBy("adipic_acid", has(ADIPIC_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ADIPIC_ACID), item(NITROUS_OXIDE))
+      .addIngredients(single(CYCLOHEXANE, 1), single(NITRIC_ACID, 1))
+      .unlockedBy("cyclohexane", has(CYCLOHEXANE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(AGAR), testtube(1))
+      .addIngredients(single(WATER, 1), single(KELP, 1))
+      .requiresHeat()
+      .unlockedBy("kelp", has(KELP))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(AMINOPHENOL), testtube(1))
+      .addIngredients(single(NITROPHENOL, 1), single(HYDROCHLORIC_ACID, 1))
+      .unlockedBy("nitrophenol", has(NITROPHENOL.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(AMMONIUM_HEXACHLOROIRIDATE), testtube(2))
+      .addIngredients(single(IRIDIUM_SOLUTION_NEU, 1), single(AMMONIA, 1))
+      .unlockedBy("iridium", has(POWDER_IRIDIUM.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ANILINIUM_CHLORIDE), testtube(1))
+      .addIngredients(single(NITROBENZENE, 1), single(HYDROCHLORIC_ACID, 1))
+      .unlockedBy("nitrobenzene", has(NITROBENZENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ANILINE), testtube(1))
+      .addIngredients(single(ANILINIUM_CHLORIDE, 1), single(SODIUM_HYDROXIDE, 1))
+      .unlockedBy("anilinium", has(ANILINIUM_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ANODE_SOLUTION))
+      .addIngredients(single(ANODE_SLIME, 1))
+      .addTag(ReagenicaTags.STRONG_ACIDS, 1)
+      .requiresHeat()
+      .unlockedBy("anode_slime", has(ANODE_SLIME.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(AQUA_REGIA, 4))
+      .addIngredients(single(HYDROCHLORIC_ACID, 3), single(NITRIC_ACID, 1))
+      .unlockedBy("nitric_acid", has(NITRIC_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ALUMINIUM_HYDROXIDE), testtube(1))
+      .addIngredients(single(POWDER_BAUXITE, 1), single(SODIUM_HYDROXIDE, 1))
+      .unlockedBy("bauxite", has(POWDER_BAUXITE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(BENZENE_DISULFONIC), testtube(1))
+      .addIngredients(single(BENZENE, 1), single(SULFURIC_ACID, 1))
+      .unlockedBy("benzene", has(BENZENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(BENZENEDIAZONIUM_CHLORIDE), testtube(1))
+      .addIngredients(single(ANILINIUM_CHLORIDE, 1), single(NITROUS_ACID, 1))
+      .unlockedBy("anilinium", has(ANILINIUM_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(BLUE_AZO,2 ))
+      .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(RESORCINOL, 1))
+      .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(CHLORINE), item(WATER))
+      .addIngredients(single(HYDROGEN_CHLORIDE, 2))
+      .catalyst(single(COPPER_CATALYST))
+      .unlockedBy("hcl", has(HYDROGEN_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(CHLOROETHYLENE), item(HYDROGEN_CHLORIDE))
+      .addIngredients(single(CHLORINE, 1), single(ETHYLENE, 1))
+      .unlockedBy("ethylene", has(ETHYLENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(COPPER_SULFATE))
+      .addIngredients(single(COPPER_OXIDE_REAGENT, 1), single(SULFURIC_ACID, 1))
+      .unlockedBy("sulfuric_acid", has(SULFURIC_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(CYCLOHEXANE, 2))
+      .addIngredients(single(BENZENE, 1), single(HYDROGEN, 1))
+      .catalyst(single(ALUMINIUM_CATALYST))
+      .unlockedBy("benzene", has(BENZENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(DIAMMONIUM_PHOSPHATE, 3))
+      .addIngredients(single(PHOSPHORIC_ACID, 1), single(AMMONIA, 2))
+      .unlockedBy("ammonia", has(AMMONIA.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(DIMETHYLANILINE), testtube(1))
+      .addIngredients(single(ANILINE, 1), single(METHANOL, 1))
+      .catalyst(single(ALUMINIUM_CATALYST))
+      .unlockedBy("aniline", has(ANILINE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ETHANOL), testtube(1))
+      .addIngredients(single(ETHYLENE, 1), single(DISTILLED_WATER_TUBE, 1))
+      .catalyst(single(PHOSPHORIC_ACID_CATALYST))
+      .requiresHeat()
+      .unlockedBy("ethylene", has(ETHYLENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ETHYLENE), testtube(3))
+      .addIngredients(single(CRUDE_OIL, 4))
+      .requiresHeat()
+      .unlockedBy("oil", has(CRUDE_OIL.item()))
+      .save(output, path("draft_chambers", "ethylene_oil"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ETHYLENE), testtube(1))
+      .addIngredients(single(ETHANOL, 1), single(SULFURIC_ACID, 1))
+      .requiresHeat()
+      .unlockedBy("ethanol", has(ETHANOL.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(GOLD_SOLUTION))
+      .addIngredients(single(POWDER_GOLD_ORE, 4), single(AQUA_REGIA, 1))
+      .unlockedBy("powder_gold", has(POWDER_GOLD_ORE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(GREEN_AZO, 2))
+      .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(AMINOPHENOL, 1))
+      .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(HEXAMETHYLENE_DIAMINE), testtube(1))
+      .addIngredients(single(ADIPAMIDE, 1), single(HYDROGEN, 1))
+      .requiresHeat()
       .unlockedBy("adipamide", has(ADIPAMIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(HYDROCHLORIC_ACID), testtube(1))
+      .addIngredients(single(HYDROGEN_CHLORIDE, 1), single(WATER, 1))
+      .unlockedBy("hcl", has(HYDROGEN_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(HYDROCHLORIC_ACID, 2))
+      .addIngredients(single(HYDROGEN_CHLORIDE, 1), single(DISTILLED_WATER_TUBE, 1))
+      .unlockedBy("hcl", has(HYDROGEN_CHLORIDE.item()))
+      .save(output, path("draft_chamber", "hydrochloric_acid_pure"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(HYDROGEN_CHLORIDE, 1))
+      .addIngredients(single(SALT, 1), single(SULFURIC_ACID, 1))
+      .unlockedBy("sulfuric_acid", has(SULFURIC_ACID.item()))
+      .save(output, path("draft_chamber", "hydrogen_chloride_another"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(HYDROGEN_CHLORIDE, 2))
+      .addIngredients(single(CHLORINE, 1), single(HYDROGEN, 1))
+      .catalyst(single(UV_LAMP))
+      .unlockedBy("chlorine", has(CHLORINE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(IRIDIUM_DIOXIDE))
+      .addIngredients(single(AMMONIUM_HEXACHLOROIRIDATE, 1))
+      .requiresHeat()
+      .unlockedBy("iridium", has(POWDER_IRIDIUM.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(IRIDIUM_SOLUTION_NEU), testtube(1))
+      .addIngredients(single(IRIDIUM_SOLUTION, 1), single(HYDROCHLORIC_ACID, 1))
+      .unlockedBy("iridium", has(POWDER_IRIDIUM.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(IRIDIUM_SOLUTION))
+      .addIngredients(single(POWDER_IRIDIUM, 1), single(SODIUM_PEROXIDE_MELT, 1))
+      .unlockedBy("iridium", has(POWDER_IRIDIUM.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(METHANOL))
+      .addIngredients(single(CHARCOAL, 1), single(TESTTUBE, 1))
+      .requiresHeat()
+      .unlockedBy("charcoal", has(CHARCOAL))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(MIXED_ACID, 4))
+      .addIngredients(single(SULFURIC_ACID, 3), single(NITRIC_ACID, 1))
+      .unlockedBy("nitric_acid", has(NITRIC_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NITRIC_ACID), item(NITROGEN_MONOXIDE))
+      .addIngredients(single(NITROGEN_DIOXIDE, 2), single(DISTILLED_WATER_TUBE, 1))
+      .unlockedBy("no2", has(NITROGEN_DIOXIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NITROANILINE), testtube(1))
+      .addIngredients(single(ANILINE, 1), single(MIXED_ACID, 1))
+      .unlockedBy("mixed_acid", has(MIXED_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NITROBENZENE, 2), testtube(1))
+      .addIngredients(single(BENZENE, 1), single(MIXED_ACID, 1))
+      .unlockedBy("mixed_acid", has(MIXED_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NITROGEN_DIOXIDE), testtube(1))
+      .addIngredients(single(AMMONIA, 1), single(OXYGEN, 1))
+      .requiresHeat()
+      .catalyst(single(PLATINUM_CATALYST))
+      .unlockedBy("ammonia", has(AMMONIA.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NITROPHENOL), testtube(1))
+      .addIngredients(single(PHENOL, 1), single(MIXED_ACID, 1))
+      .unlockedBy("mixed_acid", has(MIXED_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NITROUS_ACID, 2))
+      .addIngredients(single(NITRIC_ACID, 1), single(NITROGEN_MONOXIDE, 1))
+      .unlockedBy("nitric_acid", has(NITRIC_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(NYLON_PELLET), testtube(2))
+      .addIngredients(single(ADIPIC_ACID, 1), single(HEXAMETHYLENE_DIAMINE, 1))
+      .unlockedBy("adipic_acid", has(ADIPIC_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(ORANGE_AZO, 2))
+      .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(PHENOL, 1))
+      .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
       .save(output);
     DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(PHENOL), item(NITROGEN))
       .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(DISTILLED_WATER_TUBE, 1))
       .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
       .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(PHOSPHORIC_ACID), item(CALCIUM_SULFATE, 4))
+      .addIngredients(single(POWDER_APATITE, 4), single(SULFURIC_ACID, 1))
+      .unlockedBy("apatite", has(POWDER_APATITE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(POLYETHYLENE, 4), testtube(1))
+      .addIngredients(single(ETHYLENE, 1))
+      .catalyst(single(COPPER_CATALYST))
+      .unlockedBy("ethylene", has(ETHYLENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(POLYETHYLENE, 8), testtube(1))
+      .addIngredients(single(ETHYLENE, 1))
+      .catalyst(single(ALUMINIUM_CATALYST))
+      .unlockedBy("ethylene", has(ETHYLENE.item()))
+      .save(output, path("draft_chamber", "polyethylene_high"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(PURPLE_AZO, 2))
+      .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(NITROANILINE, 1))
+      .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(PVC, 4), testtube(1))
+      .addIngredients(single(CHLOROETHYLENE, 1))
+      .catalyst(single(COPPER_CATALYST))
+      .unlockedBy("chloroethylene", has(CHLOROETHYLENE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(PVC, 4), testtube(1))
+      .addIngredients(single(CHLOROETHYLENE, 1))
+      .catalyst(single(ALUMINIUM_CATALYST))
+      .unlockedBy("chloroethylene", has(CHLOROETHYLENE.item()))
+      .save(output, path("draft_chamber", "pvc_high"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(RED_AZO, 2))
+      .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(DIMETHYLANILINE, 1))
+      .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(RESORCINOL), item(SODIUM_SULFATE))
+      .addIngredients(single(BENZENE_DISULFONIC, 1), single(SODIUM_HYDROXIDE, 1))
+      .unlockedBy("bds", has(BENZENE_DISULFONIC.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SALT_WATER))
+      .addIngredients(single(SALT, 1), single(WATER, 1))
+      .unlockedBy("salt", has(SALT.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SLAG_SOLUTION))
+      .addIngredients(single(SLAG, 4))
+      .addTag(ReagenicaTags.STRONG_ACIDS, 1)
+      .requiresHeat()
+      .unlockedBy("slag", has(SLAG.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SODIUM_NITRITE), testtube(2))
+      .addIngredients(single(NITROUS_ACID, 1), single(SODIUM_HYDROXIDE, 1))
+      .unlockedBy("nitrous_acid", has(NITROUS_ACID.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SODIUM_PEROXIDE_MELT))
+      .addIngredients(single(SODIUM_PEROXIDE, 1), single(TESTTUBE, 1))
+      .requiresHeat()
+      .unlockedBy("sodium_peroxide", has(SODIUM_PEROXIDE.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SODIUM_PEROXIDE), testtube(1))
+      .addIngredients(single(OXYGEN, 1), single(SODIUM_INGOT, 1))
+      .requiresHeat()
+      .unlockedBy("sodium", has(SODIUM_INGOT.item()))
+      .save(output);
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SULFURIC_ACID, 1), item(IRON_NUGGET, 1))
+      .addIngredients(single(WATER, 1), single(RAW_CHALCOPYRITE, 1))
+      .requiresHeat()
+      .unlockedBy("chalcopyrite", has(RAW_CHALCOPYRITE.item()))
+      .save(output, path("draft_chamber", "sulfuric_acid_ch"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(SULFURIC_ACID, 1))
+      .addIngredients(single(WATER, 1), single(COAL, 1))
+      .requiresHeat()
+      .unlockedBy("coal", has(COAL))
+      .save(output, path("draft_chamber", "sulfuric_acid_co"));
+    DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(YELLOW_AZO, 2))
+      .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(ANILINE, 1))
+      .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
+      .save(output);
+  }
+  private ResourceKey<Recipe<?>> path(String category, String name){
+    return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("reagenica", category + "/" + name));
   }
 }

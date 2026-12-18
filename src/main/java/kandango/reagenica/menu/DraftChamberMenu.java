@@ -196,6 +196,8 @@ public class DraftChamberMenu extends ReagenicaNoBEMenu implements CraftingMenuA
   }
 
   private void react(ServerPlayer sp, ItemStack taken, boolean isPrimarySlot){
+    updateRecipe();
+    if(this.currentRecipe.isEmpty())return;
     int index = isPrimarySlot ? 4 : 5;
     int otherIndex = 9-index;
     ItemStack stackInOther = ItemUtil.getStack(handler, otherIndex);
@@ -212,7 +214,7 @@ public class DraftChamberMenu extends ReagenicaNoBEMenu implements CraftingMenuA
     DraftChamberRecipe recipe = currentRecipe.orElseThrow();
     List<IngredientWithCount> ingredients = recipe.getIngredients();
     boolean inverted = !ingredients.get(0).test(ItemUtil.getStack(handler, 0));
-    int primaryIngredientSlot = inverted?0:1;
+    int primaryIngredientSlot = inverted?1:0;
     int secondaryIngredientSlot = 1-primaryIngredientSlot;
     ItemStack stackInPrimary = ItemUtil.getStack(handler, primaryIngredientSlot);
     ItemStack stackInSecondary = ItemUtil.getStack(handler, secondaryIngredientSlot);

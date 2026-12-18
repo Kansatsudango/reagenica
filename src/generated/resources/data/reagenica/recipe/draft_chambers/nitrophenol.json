@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:phenol"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:mixed_acid"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:nitrophenol"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

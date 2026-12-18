@@ -1,0 +1,21 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:phosphoric_acid_catalyst",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:ethylene"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:distilled_water"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:ethanol"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

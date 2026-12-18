@@ -154,7 +154,9 @@ public class DraftChamberRecipe implements Recipe<DraftChamberRecipe.Input>{
 
   @Override
   public boolean matches(Input input, Level lv) {
-    return IngredientChecker.of(ingredients).containsAll(input.stacks);
+    return this.catalyst.map(catalyst -> catalyst.test(input.catalyst)).orElse(true)
+            && this.requiresHeat ? input.heat.is(ReagenicaTags.DRAFT_CHAMBER_HEATS) : true
+            && IngredientChecker.of(ingredients).containsAll(input.stacks);
   }
 
   @Override

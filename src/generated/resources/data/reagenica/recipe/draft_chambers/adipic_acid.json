@@ -3,17 +3,17 @@
   "inputs": [
     {
       "count": 1,
-      "ingredient": "reagenica:adipamide"
+      "ingredient": "reagenica:cyclohexane"
     },
     {
       "count": 1,
-      "ingredient": "reagenica:testtube"
+      "ingredient": "reagenica:nitric_acid"
     }
   ],
   "result1": {
     "id": "reagenica:adipic_acid"
   },
   "result2": {
-    "id": "reagenica:ammonia"
+    "id": "reagenica:nitrous_oxide"
   }
 }

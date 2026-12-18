@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:draft_chambers/slag_solution"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "slag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:slag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "slag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:draft_chambers/slag_solution"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:draft_chamber/hydrochloric_acid_pure"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "hcl": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:hydrogen_chloride"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hcl"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:draft_chamber/hydrochloric_acid_pure"
+    ]
+  }
+}

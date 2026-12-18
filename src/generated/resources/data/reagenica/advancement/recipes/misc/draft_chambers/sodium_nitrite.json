@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:draft_chambers/sodium_nitrite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "nitrous_acid": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:nitrous_acid"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "nitrous_acid"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:draft_chambers/sodium_nitrite"
+    ]
+  }
+}

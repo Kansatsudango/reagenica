@@ -1,0 +1,13 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:ammonium_hexachloroiridate"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:iridium_dioxide"
+  }
+}

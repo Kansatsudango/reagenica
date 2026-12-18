@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:benzene"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sulfuric_acid"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:benzene_disulfonic"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

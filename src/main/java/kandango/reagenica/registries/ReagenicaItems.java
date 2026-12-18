@@ -107,6 +107,8 @@ public class ReagenicaItems {
   public static final ReagenicaItemData<Reagent> AMMONIUM_HEXACHLOROIRIDATE = ReagenicaItemData.Builder.of("ammonium_hexachloroiridate", Reagent.of(0xFF6b3e1d)).model(ItemModelType.REAGENT_POWDER).build();
   public static final ReagenicaItemData<Reagent> IRIDIUM_DIOXIDE = ReagenicaItemData.Builder.of("iridium_dioxide", Reagent.of(0xFF26120a)).model(ItemModelType.REAGENT_POWDER).rarity(Rarity.UNCOMMON).build();
 
+  public static final ReagenicaItemData<Item> EASY_TORCH = ReagenicaItemData.Builder.of("easy_torch").properties(p -> p.durability(32)).build();
+  public static final ReagenicaItemData<Item> ALCHOHOL_LAMP = ReagenicaItemData.Builder.of("alchohol_lamp").properties(p -> p.durability(512)).build();
   
   public static final ReagenicaItemData<Item> RAW_LEAD = ReagenicaItemData.Builder.of("raw_lead").build();
   public static final ReagenicaItemData<Item> RAW_CHALCOPYRITE = ReagenicaItemData.Builder.of("raw_chalcopyrite").build();

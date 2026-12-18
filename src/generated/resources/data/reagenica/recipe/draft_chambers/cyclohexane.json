@@ -1,0 +1,18 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:aluminium_catalyst",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:benzene"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:hydrogen"
+    }
+  ],
+  "result1": {
+    "count": 2,
+    "id": "reagenica:cyclohexane"
+  }
+}

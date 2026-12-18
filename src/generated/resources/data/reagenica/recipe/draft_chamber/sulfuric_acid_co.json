@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:water"
+    },
+    {
+      "count": 1,
+      "ingredient": "minecraft:coal"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:sulfuric_acid"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 3,
+      "ingredient": "reagenica:sulfuric_acid"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:nitric_acid"
+    }
+  ],
+  "result1": {
+    "count": 4,
+    "id": "reagenica:mixed_acid"
+  }
+}

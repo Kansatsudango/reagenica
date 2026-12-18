@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "minecraft:charcoal"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:testtube"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:methanol"
+  }
+}

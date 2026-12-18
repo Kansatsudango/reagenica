@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:anode_slime"
+    },
+    {
+      "count": 1,
+      "ingredient": "#reagenica:strong_acids"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:anode_solution"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:water"
+    },
+    {
+      "count": 1,
+      "ingredient": "minecraft:kelp"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:agar"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

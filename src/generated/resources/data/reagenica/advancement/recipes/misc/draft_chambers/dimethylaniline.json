@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "aniline": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:aniline"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:draft_chambers/dimethylaniline"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "aniline"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:draft_chambers/dimethylaniline"
+    ]
+  }
+}

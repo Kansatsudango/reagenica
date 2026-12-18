@@ -1,0 +1,20 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:iridium_solution_neu"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:ammonia"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:ammonium_hexachloroiridate"
+  },
+  "result2": {
+    "count": 2,
+    "id": "reagenica:testtube"
+  }
+}

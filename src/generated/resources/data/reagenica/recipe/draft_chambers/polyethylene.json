@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:copper_catalyst",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:ethylene"
+    }
+  ],
+  "result1": {
+    "count": 4,
+    "id": "reagenica:polyethylene"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

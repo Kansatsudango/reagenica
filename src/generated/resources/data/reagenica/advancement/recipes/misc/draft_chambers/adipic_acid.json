@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "adipamide": {
+    "cyclohexane": {
       "conditions": {
         "items": [
           {
-            "items": "reagenica:adipamide"
+            "items": "reagenica:cyclohexane"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "adipamide"
+      "cyclohexane"
     ]
   ],
   "rewards": {

@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:chlorine"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:ethylene"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:chloroethylene"
+  },
+  "result2": {
+    "id": "reagenica:hydrogen_chloride"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:ethanol"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sulfuric_acid"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:ethylene"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

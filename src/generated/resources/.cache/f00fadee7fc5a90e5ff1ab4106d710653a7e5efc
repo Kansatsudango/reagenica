@@ -1,4 +1,4 @@
-// 26.3	2026-12-13T22:48:53.0728449	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-18T11:56:50.84921	reagenica-global/Model Definitions - reagenica
 5282e1602595bb9fad378dded129b2dc3eccaa76 assets/reagenica/blockstates/advanced_farmland.json
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
@@ -63,6 +63,7 @@ af376d36a42ee668168a9d3c72f65c61bb08d73b assets/reagenica/blockstates/tricholoma
 c78f4059c77cedf01c3ccb787967431519bb17b1 assets/reagenica/items/adipic_acid.json
 e581104833284d1303771584c4f5fb0c0e28dba1 assets/reagenica/items/advanced_farmland.json
 e1792da4e2c725f9e8aa1727ec6de2183fe32b90 assets/reagenica/items/agar.json
+28331899134726af820065461865c7c1c00d9de4 assets/reagenica/items/alchohol_lamp.json
 9f040727792dceae1ee0e81d97f2a8a70386c78a assets/reagenica/items/alumina.json
 a7354ad3d0dfc471092daf2477ce5278a0c5b271 assets/reagenica/items/alumina_melt.json
 637fa768e8f6025ff4c85780ec0aa30a5b2f0e82 assets/reagenica/items/alumina_melt_bucket.json
@@ -165,6 +166,7 @@ dc249c720e0ce343e8495ff173dede7822c1d3b8 assets/reagenica/items/diesel_fuel_buck
 25c8f2f1239b8cea7b751ef460e7242d61af0752 assets/reagenica/items/distilled_water.json
 28597c39bc60448d389e3dd33a401bd5909ef2ad assets/reagenica/items/distilled_water_bucket.json
 cceed85e6ce681a3e8a2974157baf0a691b30bd5 assets/reagenica/items/dough.json
+36c7d91b8c6f5d3f0be1f3f606421b5d8f4a1be2 assets/reagenica/items/easy_torch.json
 adb51e025c064870278b4345d5e3b35eceefeb44 assets/reagenica/items/emerald_amulet.json
 5cac56991546a7e54b48209141019853f3b9e786 assets/reagenica/items/ethanol.json
 3135a5555e0d10541c01d1ed5e0bc891185676be assets/reagenica/items/ethanol_bucket.json
@@ -462,6 +464,7 @@ f9bd3601d488586504e2b30702248c00ecd5700c assets/reagenica/models/block/tomato_st
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/adipamide.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/adipic_acid.json
 d8eaf2ccfbe1515406d27729c27aa073a015c618 assets/reagenica/models/item/agar.json
+10f45a2e09e1acea5f23602e1e920e3408a469c2 assets/reagenica/models/item/alchohol_lamp.json
 645ba0a8de6d1496b22ac1d617bef5c39a902e92 assets/reagenica/models/item/alumina.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/alumina_melt.json
 dcd160170c46bbd85a169ab684ae0831a5bc3dd7 assets/reagenica/models/item/alumina_melt_bucket.json
@@ -563,6 +566,7 @@ c844cd8dc58afe26714493a1de077ab7db4ff6d9 assets/reagenica/models/item/dilute_sul
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/distilled_water.json
 a712278d648660bb1e2f252027ddbc2e37abf3b4 assets/reagenica/models/item/distilled_water_bucket.json
 84c38e5da877b1300ba81049e95cae7c562398a6 assets/reagenica/models/item/dough.json
+587dc6c7136e1b458f6cdd52dfc3e9c1f8ecf812 assets/reagenica/models/item/easy_torch.json
 07a20c67584ccefa189f7c92bc1470a128d98997 assets/reagenica/models/item/emerald_amulet.json
 9881f588d5b1a561adc195e87fe224f1e3c92be7 assets/reagenica/models/item/ethanol.json
 cc34e53e43fb2d47a1627b79073e5eb5c84372ea assets/reagenica/models/item/ethanol_bucket.json

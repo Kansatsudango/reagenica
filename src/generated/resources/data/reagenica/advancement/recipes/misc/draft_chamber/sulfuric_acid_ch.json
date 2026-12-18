@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "chalcopyrite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:raw_chalcopyrite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:draft_chamber/sulfuric_acid_ch"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "chalcopyrite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:draft_chamber/sulfuric_acid_ch"
+    ]
+  }
+}

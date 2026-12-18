@@ -1,0 +1,16 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "reagenica:powder_gold_ore"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:aqua_regia"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:gold_solution"
+  }
+}

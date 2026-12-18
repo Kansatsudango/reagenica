@@ -1,0 +1,21 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:platinum_catalyst",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:ammonia"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:oxygen"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:nitrogen_dioxide"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

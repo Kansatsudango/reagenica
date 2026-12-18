@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 4,
+      "ingredient": "reagenica:crude_oil"
+    }
+  ],
+  "requires_heat": true,
+  "result1": {
+    "id": "reagenica:ethylene"
+  },
+  "result2": {
+    "count": 3,
+    "id": "reagenica:testtube"
+  }
+}

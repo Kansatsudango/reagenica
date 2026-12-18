@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:phosphoric_acid"
+    },
+    {
+      "count": 2,
+      "ingredient": "reagenica:ammonia"
+    }
+  ],
+  "result1": {
+    "count": 3,
+    "id": "reagenica:diammonium_phosphate"
+  }
+}

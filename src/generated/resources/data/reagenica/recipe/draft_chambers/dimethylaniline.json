@@ -1,0 +1,20 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:aluminium_catalyst",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:aniline"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:methanol"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:dimethylaniline"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

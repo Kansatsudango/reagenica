@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:benzene_disulfonic"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sodium_hydroxide"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:resorcinol"
+  },
+  "result2": {
+    "id": "reagenica:sodium_sulfate"
+  }
+}

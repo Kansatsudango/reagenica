@@ -1,0 +1,17 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:hydrogen_chloride"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:distilled_water"
+    }
+  ],
+  "result1": {
+    "count": 2,
+    "id": "reagenica:hydrochloric_acid"
+  }
+}

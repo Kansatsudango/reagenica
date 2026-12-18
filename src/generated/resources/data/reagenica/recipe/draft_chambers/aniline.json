@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:anilinium_chloride"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sodium_hydroxide"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:aniline"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

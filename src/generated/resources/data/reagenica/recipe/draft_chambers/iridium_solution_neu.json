@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:iridium_solution"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:hydrochloric_acid"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:iridium_solution_neu"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

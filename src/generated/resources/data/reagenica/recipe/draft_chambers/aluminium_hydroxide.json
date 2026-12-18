@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:powder_bauxite"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:sodium_hydroxide"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:aluminium_hydroxide"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}

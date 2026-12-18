@@ -1,0 +1,16 @@
+{
+  "type": "reagenica:draft_chamber",
+  "catalyst": "reagenica:copper_catalyst",
+  "inputs": [
+    {
+      "count": 2,
+      "ingredient": "reagenica:hydrogen_chloride"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:chlorine"
+  },
+  "result2": {
+    "id": "reagenica:water"
+  }
+}

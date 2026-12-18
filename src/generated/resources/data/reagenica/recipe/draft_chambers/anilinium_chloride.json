@@ -1,0 +1,19 @@
+{
+  "type": "reagenica:draft_chamber",
+  "inputs": [
+    {
+      "count": 1,
+      "ingredient": "reagenica:nitrobenzene"
+    },
+    {
+      "count": 1,
+      "ingredient": "reagenica:hydrochloric_acid"
+    }
+  ],
+  "result1": {
+    "id": "reagenica:anilinium_chloride"
+  },
+  "result2": {
+    "id": "reagenica:testtube"
+  }
+}
