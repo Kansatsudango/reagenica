@@ -40,6 +40,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -59,6 +60,11 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<GrapeStemBlock> GRAPE_STEM = ReagenicaBlockData.Builder.of("grape_stem", GrapeStemBlock::new).properties(p -> p.strength(0.8f).noOcclusion().randomTicks()).tool(Tool.AXE).model(ModelType.EXTERNAL).loot(new LootType.None()).build();
   public static final ReagenicaBlockData<GrapeSaplingBlock> GRAPE_SAPLING = ReagenicaBlockData.Builder.of("grape_sapling", GrapeSaplingBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().sound(SoundType.GRASS)).model(ModelType.CROSS).loot(new LootType.Crop(() -> ReagenicaItems.GRAPE.item().get(), Optional.of(() -> ReagenicaBlocks.GRAPE_SAPLING.item().get()), 0.05f)).build();
   public static final ReagenicaBlockData<GrapeBlock> GRAPE_CROP = ReagenicaBlockData.Builder.of("grape_crop", GrapeBlock::new).properties(p -> p.instabreak().randomTicks().noOcclusion().noCollision()).creativeTab(null).model(ModelType.EXTERNAL).loot(new LootType.External()).build();
+  public static final ReagenicaBlockData<MultifaceBlock> YUNOHANA_WHITE = ReagenicaBlockData.Builder.of("yunohana_white", MultifaceBlock::new).properties(p -> p.instabreak().noOcclusion().noCollision()).model(ModelType.YUNOHANA).build();
+  public static final ReagenicaBlockData<MultifaceBlock> YUNOHANA_SPOTTED = ReagenicaBlockData.Builder.of("yunohana_spotted", MultifaceBlock::new).properties(p -> p.instabreak().noOcclusion().noCollision()).model(ModelType.YUNOHANA).build();
+  public static final ReagenicaBlockData<MultifaceBlock> YUNOHANA_RED = ReagenicaBlockData.Builder.of("yunohana_red", MultifaceBlock::new).properties(p -> p.instabreak().noOcclusion().noCollision()).model(ModelType.YUNOHANA).build();
+  public static final ReagenicaBlockData<MultifaceBlock> YUNOHANA_YELLOW = ReagenicaBlockData.Builder.of("yunohana_yellow", MultifaceBlock::new).properties(p -> p.instabreak().noOcclusion().noCollision()).model(ModelType.YUNOHANA).build();
+  public static final ReagenicaBlockData<MultifaceBlock> YUNOHANA_DARK_YELLOW = ReagenicaBlockData.Builder.of("yunohana_dark_yellow", MultifaceBlock::new).properties(p -> p.instabreak().noOcclusion().noCollision()).model(ModelType.YUNOHANA).build();
 
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CookingPotBlockEntity>> COOKING_POT = ReagenicaBlockData.Builder.of("cooking_pot", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.COOKING_POT, CookingPotBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<DraftChamberBlock> DRAFT_CHAMBER = ReagenicaBlockData.Builder.of("draft_chamber", DraftChamberBlock::new).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
@@ -288,6 +294,7 @@ public class ReagenicaBlocks {
       DIRECTIONAL,
       CROP,
       FARMLAND,
+      YUNOHANA,
       EXTERNAL
     }
     public static enum Tool {

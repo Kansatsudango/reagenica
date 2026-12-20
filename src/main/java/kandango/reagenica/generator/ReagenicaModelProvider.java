@@ -7,6 +7,7 @@ import kandango.reagenica.Reagenica;
 import kandango.reagenica.item.Reagent;
 import kandango.reagenica.registries.ReagenicaBlocks;
 import kandango.reagenica.registries.ReagenicaItems;
+import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
 import kandango.reagenica.registries.ReagenicaFluids;
 import kandango.reagenica.registries.ReagenicaItems.ReagenicaItemData.ItemModelType;
@@ -50,6 +51,7 @@ public class ReagenicaModelProvider extends ModelProvider{
           ));
         case CROP -> blockModels.createCropBlock(entry.block().get(), BlockStateProperties.AGE_7, 0,0,1,1,2,2,2,3);
         case FARMLAND -> blockModels.createFarmland(entry.block().get(), ofVanilla("block/dirt"), ofVanilla("block/dirt"), ModelTemplates.CUBE_BOTTOM_TOP_INDENTED);
+        case YUNOHANA -> {this.createYunohanaLike(blockModels, entry);}
         case EXTERNAL -> {}
       }
     });
@@ -82,6 +84,12 @@ public class ReagenicaModelProvider extends ModelProvider{
   private void generateReagentItem(ItemModelGenerators itemModels, Reagent item, Identifier base, Identifier tinted){
     Identifier model = itemModels.generateLayeredItem(item, new Material(base), new Material(tinted));
     itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, ItemModelGenerators.BLANK_LAYER, new Constant(item.getColor())));
+  }
+  private void createYunohanaLike(BlockModelGenerators blockModels, ReagenicaBlockData<? extends Block> blockData) {
+    blockModels.createMultifaceBlockStates(blockData.block().get());
+    Identifier itemModel = blockModels.createFlatItemModel(blockData.item().get());
+    blockModels.registerSimpleItemModel(blockData.block().get(), itemModel);
+    ReagenicaRawModelJsonWriter.createMultifaceModel(blockModels, blockData.block().get());
   }
 
   @SuppressWarnings("unused")

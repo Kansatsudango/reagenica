@@ -1,0 +1,41 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#glow_lichen",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#glow_lichen",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "to": [
+        16.0,
+        16.0,
+        0.1
+      ]
+    }
+  ],
+  "textures": {
+    "glow_lichen": "reagenica:block/yunohana_dark_yellow",
+    "particle": "reagenica:block/yunohana_dark_yellow"
+  }
+}

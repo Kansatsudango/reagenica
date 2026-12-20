@@ -79,25 +79,25 @@ public class ReagenicaFluids {
   public static final ReagenicaFluidData<LiquidBlock> HYDROGEN_CHLORIDE = ReagenicaFluidData.Builder.of("hydrogen_chloride").color(0xCC90BC00).build();
 
   public static final ReagenicaFluidData<OnsenFluidBlock> SIMPLE_HOTSPRING = ReagenicaFluidData.Builder
-                                                          .of("simple_hotspring", (p, f) -> new OnsenFluidBlock(f, p))
+                                                          .of("simple_hotspring", (p, f) -> new OnsenFluidBlock(f, p, ReagenicaBlocks.YUNOHANA_WHITE.block()::get))
                                                           .effect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1))
-                                                          .color(0xFFABCED8).build();
+                                                          .color(0xFFABCED8).randomTick().build();
   public static final ReagenicaFluidData<OnsenFluidBlock> SULFUR_HOTSPRING = ReagenicaFluidData.Builder
-                                                          .of("sulfur_hotspring", (p, f) -> new OnsenFluidBlock(f, p))
+                                                          .of("sulfur_hotspring", (p, f) -> new OnsenFluidBlock(f, p, ReagenicaBlocks.YUNOHANA_YELLOW.block()::get))
                                                           .effect(new MobEffectInstance(MobEffects.STRENGTH, 3600, 0))
-                                                          .color(0xFFDCCB18).build();
+                                                          .color(0xFFDCCB18).randomTick().build();
   public static final ReagenicaFluidData<OnsenFluidBlock> IRON_HOTSPRING = ReagenicaFluidData.Builder
-                                                          .of("iron_hotspring", (p, f) -> new OnsenFluidBlock(f, p))
+                                                          .of("iron_hotspring", (p, f) -> new OnsenFluidBlock(f, p, ReagenicaBlocks.YUNOHANA_RED.block()::get))
                                                           .effect(new MobEffectInstance(MobEffects.RESISTANCE, 3600, 0))
-                                                          .color(0xFFc37854).build();
+                                                          .color(0xFFc37854).randomTick().build();
   public static final ReagenicaFluidData<OnsenFluidBlock> CHLORIDE_HOTSPRING = ReagenicaFluidData.Builder
-                                                          .of("chloride_hotspring", (p, f) -> new OnsenFluidBlock(f, p))
+                                                          .of("chloride_hotspring", (p, f) -> new OnsenFluidBlock(f, p, ReagenicaBlocks.YUNOHANA_SPOTTED.block()::get))
                                                           .effect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1))
-                                                          .color(0xFFC89932).build();
+                                                          .color(0xFFC89932).randomTick().build();
   public static final ReagenicaFluidData<OnsenFluidBlock> RADIOACTIVE_HOTSPRING = ReagenicaFluidData.Builder
-                                                          .of("radioactive_hotspring", (p, f) -> new OnsenFluidBlock(f, p))
+                                                          .of("radioactive_hotspring", (p, f) -> new OnsenFluidBlock(f, p, ReagenicaBlocks.YUNOHANA_DARK_YELLOW.block()::get))
                                                           .effect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1))
-                                                          .color(0xFF7EBEA5).build();
+                                                          .color(0xFF7EBEA5).randomTick().build();
 
   public static record ReagenicaFluidData<T extends LiquidBlock>(
     DeferredHolder<FluidType, FluidType> type, 
@@ -116,6 +116,7 @@ public class ReagenicaFluids {
       private int color;
       private boolean translucent = true;
       private Set<MobEffectInstance> effect = new HashSet<>();
+      private UnaryOperator<BlockBehaviour.Properties> blockProperties;
       private Builder(String name, BiFunction<? super Block.Properties, ? super FlowingFluid, ? extends T> block){
         this.name = name;
         this.block = block;
@@ -123,6 +124,8 @@ public class ReagenicaFluids {
                             .temperature(310).canDrown(true).canSwim(true).isWaterLike(true).canExtinguish(true)
                             .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                             .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY);
+        this.blockProperties = p -> p.liquid().noLootTable().noCollision().replaceable()
+                                                  .sound(SoundType.EMPTY).strength(100);
       }
 
       public static Builder<LiquidBlock> of(String name){
@@ -150,16 +153,16 @@ public class ReagenicaFluids {
         }
         return this;
       }
+      public Builder<T> randomTick(){
+        this.blockProperties = this.blockProperties.andThen(p -> p.randomTicks())::apply;
+        return this;
+      }
 
       public ReagenicaFluidData<T> build(){
         DeferredHolder<FluidType, FluidType> type = FLUID_TYPES.register(name, id -> new FluidType(props.apply(FluidType.Properties.create())));
         DeferredHolder<Fluid, BaseFlowingFluid.Source> source = FLUIDS.register(name, () -> new ReagenicaFluid.Source(getFlowingFluidProperties(), Set.copyOf(effect)));
         DeferredHolder<Fluid, BaseFlowingFluid.Flowing> flow = FLUIDS.register("flowing_"+name, () -> new ReagenicaFluid.Flowing(getFlowingFluidProperties(), Set.copyOf(effect)));
-        DeferredBlock<T> block = BLOCKS.registerBlock(name, p -> this.block.apply(p, source.get()), 
-                                            () -> BlockBehaviour.Properties.of()
-                                                  .liquid().noLootTable().noCollision().replaceable()
-                                                  .sound(SoundType.EMPTY).strength(100)
-                                                );
+        DeferredBlock<T> block = BLOCKS.registerBlock(name, p -> this.block.apply(p, source.get()), this.blockProperties);
         this.bff_props = new BaseFlowingFluid.Properties(type, source, flow).block(block);
         DeferredItem<BucketItem> bucket = ReagenicaItems.ITEMS.registerItem(name+"_bucket", p -> new BucketItem(source.get(), p), () -> new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
         ReagenicaFluidData<T> data = new ReagenicaFluidData<>(type, source, flow, block, bucket, color, translucent);
