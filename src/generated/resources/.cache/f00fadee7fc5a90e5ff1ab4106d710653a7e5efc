@@ -1,4 +1,4 @@
-// 26.3	2026-12-20T22:27:45.8332685	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-21T22:10:16.3418928	reagenica-global/Model Definitions - reagenica
 5282e1602595bb9fad378dded129b2dc3eccaa76 assets/reagenica/blockstates/advanced_farmland.json
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
@@ -49,6 +49,7 @@ f9fc968782e0038ee41f98134a76a2d2d2a5209c assets/reagenica/blockstates/naphtha.js
 ca5c4aa3516a47026aea20fc2ea05e5e1d34bd0b assets/reagenica/blockstates/nitrogen.json
 5f2eae82fee4dde5196327f22e7c2d8b5fae2fc5 assets/reagenica/blockstates/oilsand_ore.json
 5161866d8ff31bcf50fbc443843dc25bec699d15 assets/reagenica/blockstates/onion.json
+8f74707644d8fd8cdf12ab2349a83c4e4d3059bc assets/reagenica/blockstates/onsen_generator.json
 a683b5a205cdca0e95aed35448aea807495af0e5 assets/reagenica/blockstates/oxygen.json
 3f67576a3a23e83d1f01e6150ca4eb2d20ead6e6 assets/reagenica/blockstates/phosphoric_acid.json
 9783048e9a60ede71ffb31a67e5b4bee735526d4 assets/reagenica/blockstates/platinum_solution.json
@@ -311,6 +312,7 @@ a24828555f8a07c791fcd5450b1afabd0c565f95 assets/reagenica/items/onigiri_salt.jso
 388de30528bb99893e267cbd12dbb10d3772046d assets/reagenica/items/onigiri_tunamayo.json
 60316485d2fbb3e7310f6db671b1d33c7b3a0689 assets/reagenica/items/onion.json
 eb2adcb5e94c7acb621546c12b3daca073d57eee assets/reagenica/items/onion_soup.json
+3ebc10c773765352646deecd669803f02748981b assets/reagenica/items/onsen_generator.json
 7fe600089faed37b65d5d6df10ddf94ed5bdd349 assets/reagenica/items/ore_bag.json
 4581dc4aaaf74a71bf88546632fc5e0f40f99e02 assets/reagenica/items/oxygen.json
 0071cb6985d5dd3639a1c97565640854f842ffeb assets/reagenica/items/oxygen_bucket.json
@@ -484,6 +486,7 @@ faa92dc25588b0bea387552a0ba8f5373710f38f assets/reagenica/models/block/mizuna_st
 c9074e996baae6ca8ce39156e420e6653e8f2cdc assets/reagenica/models/block/onion_stage1.json
 e7116755115456424de9aa23c20d787a632e76a7 assets/reagenica/models/block/onion_stage2.json
 a6f3b3058324382fb20ef38043ff656b642fc61f assets/reagenica/models/block/onion_stage3.json
+c6d5e0567474539636302f64f05b9d4dc8a1765c assets/reagenica/models/block/onsen_generator.json
 f901896e432ac0f7e1b650508fdf54d00582b3d5 assets/reagenica/models/block/rice_stage0.json
 de11b15cba66def3d019ab31c77451903a1ed244 assets/reagenica/models/block/rice_stage1.json
 1959fedcd0a684e11a53f5da939638356717e559 assets/reagenica/models/block/rice_stage2.json

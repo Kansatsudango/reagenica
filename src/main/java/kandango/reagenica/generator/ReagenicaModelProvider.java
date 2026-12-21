@@ -43,6 +43,7 @@ public class ReagenicaModelProvider extends ModelProvider{
         case CUBE_ALL -> blockModels.createTrivialCube(entry.block().get());
         case CUBE_COLUMN -> blockModels.createRotatableColumn(entry.block().get());
         case CROSS -> blockModels.createCrossBlockWithDefaultItem(entry.block().get(), PlantType.TINTED);
+        case TOPBOTTOM -> blockModels.createTrivialBlock(entry.block().get(), TexturedModel.CUBE_BOTTOM_TOP);
         case DIRECTIONAL -> blockModels.createHorizontallyRotatedBlock(entry.block().get(), TexturedModel.ORIENTABLE_ONLY_TOP.updateTexture(mapping ->
           mapping
             .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(entry.block().get(), "_side"))

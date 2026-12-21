@@ -35,5 +35,6 @@ public abstract class ReagenicaRecipeBookScreen<T extends RecipeBookMenu> extend
     super.extractBackground(graphics,mouseX,mouseY,partialTick);
     graphics.blit(RenderPipelines.GUI_TEXTURED,texture,leftPos,topPos,0,0,imageWidth,imageHeight,256,256);
     components.forEach(component -> component.render(graphics, partialTick, mouseX, mouseY, topPos, leftPos));
+    components.forEach(component -> component.tooltip(graphics, mouseX, mouseY, topPos, leftPos, font));
   }
 }

@@ -29,7 +29,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
-public class CookingPotMenu extends ReagenicaBlockEntityMenu<CookingPotBlockEntity> implements CraftingMenuAccess<CookingRecipe>{
+public class CookingPotMenu extends ReagenicaBlockEntityRecipeMenu<CookingPotBlockEntity> implements CraftingMenuAccess<CookingRecipe>{
   private final ContainerData data;
 
   // Client constructor

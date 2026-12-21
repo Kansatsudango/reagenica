@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "reagenica:block/onsen_generator_bottom",
+    "side": "reagenica:block/onsen_generator_side",
+    "top": "reagenica:block/onsen_generator_top"
+  }
+}

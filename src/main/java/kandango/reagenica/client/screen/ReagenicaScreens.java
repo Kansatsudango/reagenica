@@ -19,5 +19,9 @@ public class ReagenicaScreens {
       ReagenicaMenus.DRAFT_CHAMBER_MENU.get(),
       DraftChamberScreen::new
     );
+    event.register(
+      ReagenicaMenus.ONSEN_GENERATOR_MENU.get(),
+      OnsenGeneratorScreen::new
+    );
   }
 }

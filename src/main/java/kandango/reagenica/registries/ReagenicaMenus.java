@@ -3,6 +3,7 @@ package kandango.reagenica.registries;
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.menu.CookingPotMenu;
 import kandango.reagenica.menu.DraftChamberMenu;
+import kandango.reagenica.menu.OnsenGeneratorMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
@@ -16,4 +17,6 @@ public class ReagenicaMenus {
     MENUS.register("cooking_pot", () -> IMenuTypeExtension.create(CookingPotMenu::new));
   public static final DeferredHolder<MenuType<?>,MenuType<DraftChamberMenu>> DRAFT_CHAMBER_MENU = 
     MENUS.register("draft_chamber", () -> IMenuTypeExtension.create(DraftChamberMenu::new));
+  public static final DeferredHolder<MenuType<?>,MenuType<OnsenGeneratorMenu>> ONSEN_GENERATOR_MENU = 
+    MENUS.register("onsen_generator", () -> IMenuTypeExtension.create(OnsenGeneratorMenu::new));
 }
