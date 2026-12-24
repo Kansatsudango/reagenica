@@ -11,10 +11,12 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
 import kandango.reagenica.Reagenica;
+import kandango.reagenica.block.Andon;
 import kandango.reagenica.block.BlockShapes;
 import kandango.reagenica.block.BlockWithBlockEntity;
 import kandango.reagenica.block.DraftChamberBlock;
 import kandango.reagenica.block.FacedBlockWithBlockEntity;
+import kandango.reagenica.block.HolidayTree;
 import kandango.reagenica.block.ReagenicaMushroomBlock;
 import kandango.reagenica.block.farming.AdvancedCropBlock;
 import kandango.reagenica.block.farming.AdvancedFarmland;
@@ -74,6 +76,9 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<BlockWithBlockEntity<OnsenGeneratorBlockEntity>> ONSEN_GENERATOR = ReagenicaBlockData.Builder.of("onsen_generator", p -> new BlockWithBlockEntity<>(p, OnsenGeneratorBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.TOPBOTTOM).build();
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_WOOD = ReagenicaBlockData.Builder.of("spring_outlet_wood", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_WOOD, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_STONE = ReagenicaBlockData.Builder.of("spring_outlet_stone", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_STONE, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
+  
+  public static final ReagenicaBlockData<HolidayTree> HOLIDAY_TREE = ReagenicaBlockData.Builder.of("holiday_tree", HolidayTree::new).properties(p -> p.mapColor(MapColor.COLOR_GREEN).strength(0.8F).sound(SoundType.WOOD).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<Andon> ANDON = ReagenicaBlockData.Builder.of("andon", Andon::new).properties(Andon::props).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
   
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();

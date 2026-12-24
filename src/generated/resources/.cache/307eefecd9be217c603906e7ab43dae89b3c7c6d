@@ -1,4 +1,4 @@
-// 26.3	2026-12-22T22:21:15.7291443	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-24T18:11:16.4827484	Registries for Reloadable (reagenica[0]): [reagenica]
 15a40f99b50570bea35935bdd8ad2a9a9c6f108b data/reagenica/advancement/recipes/food/cooking/apple_jam.json
 0a8d9578a5536ef1b02808fc26b05b16660ebbd2 data/reagenica/advancement/recipes/food/cooking/beans_soup.json
 6faf23360fcbbffa13b15c9d750bbf926c6d64d8 data/reagenica/advancement/recipes/food/cooking/beef_stew.json
@@ -95,6 +95,7 @@ b5d43712c46cf1d2e77fc1ad19a73053971efdcd data/reagenica/advancement/recipes/misc
 fa79c70132c434f709f77699ada926a825633f59 data/reagenica/advancement/recipes/misc/draft_chamber/sulfuric_acid_ch.json
 7d5837ccf72691cd4198079f9af27edf1acb8b7f data/reagenica/advancement/recipes/misc/draft_chamber/sulfuric_acid_co.json
 53a2c7109b64553b103b2b0feadbcdb830c3ea69 data/reagenica/loot_table/blocks/advanced_farmland.json
+99ca9fda5cd9d9eb94cffcd3df10e0c48dff0438 data/reagenica/loot_table/blocks/andon.json
 1a2c7c034fdcade24f8b8f0c212c5828b281c80d data/reagenica/loot_table/blocks/apatite_ore.json
 654d4e2cec228043040a9a61ecf76bcfe9579b2c data/reagenica/loot_table/blocks/bauxite_ore.json
 7d4574d779949e0c07cd710fc1a82087c18010bc data/reagenica/loot_table/blocks/bioluminescence_blue_mushroom.json
@@ -116,6 +117,7 @@ c08be03059fdc1bbfcd9953a4fb19c0edbe5000b data/reagenica/loot_table/blocks/grape_
 cb66e04952b6b63582b53803499a95b8ed586bcc data/reagenica/loot_table/blocks/grape_sapling.json
 6602ff7d5ce056fb784fdb851db8f8e3ef8a72fa data/reagenica/loot_table/blocks/grape_stem.json
 c5438ddf3227af7efcfe55dc92c6c6a4533a39d9 data/reagenica/loot_table/blocks/grifola_frondosa.json
+11442b0b0e3c653cbcdb77f37fe0ed5dadf3f90a data/reagenica/loot_table/blocks/holiday_tree.json
 7e8ac44d6205b9f86e84aedb98f9cb8721d33803 data/reagenica/loot_table/blocks/initial_block.json
 5091e4877daae02e7d91564160f75af6dcd201cb data/reagenica/loot_table/blocks/iridium_ore.json
 25de27128cd0279c1966bd78a0c34072810a7daa data/reagenica/loot_table/blocks/lead_ore.json
