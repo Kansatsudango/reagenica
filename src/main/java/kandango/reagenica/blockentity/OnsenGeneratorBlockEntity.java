@@ -60,7 +60,7 @@ public class OnsenGeneratorBlockEntity extends BlockEntity implements MenuProvid
   public static FluidStacksResourceHandler getFakeTank(){
     return new FluidStacksResourceHandler(1, 8000);
   }
-  private boolean dirty = true;
+  private int turbo = 0;
 
   public OnsenGeneratorBlockEntity(BlockPos worldPosition, BlockState blockState) {
     super(ReagenicaBlockEntities.ONSEN_GENERATOR.get(), worldPosition, blockState);
@@ -69,7 +69,6 @@ public class OnsenGeneratorBlockEntity extends BlockEntity implements MenuProvid
   @Override
   public void setChanged(){
     super.setChanged();
-    this.dirty = true;
   }
   private void onTankChange(){
     this.setChanged();
@@ -83,6 +82,7 @@ public class OnsenGeneratorBlockEntity extends BlockEntity implements MenuProvid
     super.loadAdditional(input);
     itemHandler.deserialize(input.childOrEmpty("items"));
     fluidHandler.deserialize(input.childOrEmpty("fluids"));
+    this.turbo = input.getIntOr("Turbo", 0);
   }
 
   @Override
@@ -90,6 +90,7 @@ public class OnsenGeneratorBlockEntity extends BlockEntity implements MenuProvid
     super.saveAdditional(output);
     itemHandler.serialize(output.child("items"));
     fluidHandler.serialize(output.child("fluids"));
+    output.putInt("Turbo", this.turbo);
   }
 
   @Override
@@ -119,10 +120,11 @@ public class OnsenGeneratorBlockEntity extends BlockEntity implements MenuProvid
   public void serverTick(ServerLevel level, BlockPos pos, BlockState state) {
     final OnsenTypes type = OnsenTypes.getOnsenTypeAt(level, pos);
     try (Transaction root = Transaction.openRoot()) {
-      this.fluidHandler.insert(FluidResource.of(type.getFluid()), 2, root);
+      int amount = turbo>0?100:2;
+      this.fluidHandler.insert(FluidResource.of(type.getFluid()), amount, root);
       root.commit();
     }
-    if(dirty){}
+    if(turbo>0)turbo--;
   }
   @Override
   public @Nullable SlotAccess getSlot(int slot) {

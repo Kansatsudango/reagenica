@@ -24,6 +24,7 @@ import kandango.reagenica.block.farming.GrapeSaplingBlock;
 import kandango.reagenica.block.farming.GrapeStemBlock;
 import kandango.reagenica.block.farming.PargolaBlock;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.blockentity.OnsenFillerBlockEntity;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelType;
@@ -71,6 +72,8 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CookingPotBlockEntity>> COOKING_POT = ReagenicaBlockData.Builder.of("cooking_pot", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.COOKING_POT, CookingPotBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<DraftChamberBlock> DRAFT_CHAMBER = ReagenicaBlockData.Builder.of("draft_chamber", DraftChamberBlock::new).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<BlockWithBlockEntity<OnsenGeneratorBlockEntity>> ONSEN_GENERATOR = ReagenicaBlockData.Builder.of("onsen_generator", p -> new BlockWithBlockEntity<>(p, OnsenGeneratorBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.TOPBOTTOM).build();
+  public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_WOOD = ReagenicaBlockData.Builder.of("spring_outlet_wood", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_WOOD, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_STONE = ReagenicaBlockData.Builder.of("spring_outlet_stone", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_STONE, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();

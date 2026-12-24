@@ -1,8 +1,8 @@
-// 26.3	2026-12-21T22:10:16.353404	reagenica-global/Tags for minecraft:block mod id reagenica
+// 26.3	2026-12-22T22:21:15.7281431	reagenica-global/Tags for minecraft:block mod id reagenica
 903092c5678f41ae5b42a9c40457e790103a1db4 data/minecraft/tags/block/crops.json
 903092c5678f41ae5b42a9c40457e790103a1db4 data/minecraft/tags/block/maintains_farmland.json
-4dc89dd32b89d1ae7203df02c6e8467b036937ba data/minecraft/tags/block/mineable/axe.json
-937c916cece050504dd2227bccc0d7bb881813d4 data/minecraft/tags/block/mineable/pickaxe.json
+eaf46febb908edae4f3ac89937948170e5c76f01 data/minecraft/tags/block/mineable/axe.json
+c5743ec9ac92209af62e74e84fe873d6b9b5d346 data/minecraft/tags/block/mineable/pickaxe.json
 9fab7c531fd4f3999aafc7227c30701236613bb5 data/minecraft/tags/block/mineable/shovel.json
 0a19eaefaacfd4214ed36c83e00c405e7714517d data/minecraft/tags/block/needs_diamond_tool.json
 6e374ae7d0e7b3ecfe079c06d851be3e117940f7 data/minecraft/tags/block/needs_iron_tool.json

@@ -1,4 +1,4 @@
-// 26.3	2026-12-21T22:10:16.3544018	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-22T22:21:15.7291443	Registries for Reloadable (reagenica[0]): [reagenica]
 15a40f99b50570bea35935bdd8ad2a9a9c6f108b data/reagenica/advancement/recipes/food/cooking/apple_jam.json
 0a8d9578a5536ef1b02808fc26b05b16660ebbd2 data/reagenica/advancement/recipes/food/cooking/beans_soup.json
 6faf23360fcbbffa13b15c9d750bbf926c6d64d8 data/reagenica/advancement/recipes/food/cooking/beef_stew.json
@@ -126,6 +126,8 @@ a406d47719d25082e23353909aa28ed66671ce1c data/reagenica/loot_table/blocks/onion.
 f845e7e211624d1bcd0f3dc0aec44fe78e56e048 data/reagenica/loot_table/blocks/pargola.json
 03b7e3f7d836a4b52e3391aba117970e0f1aab73 data/reagenica/loot_table/blocks/rice.json
 52aa775fda01009fad9edbb0cdc7d63a1ef6df82 data/reagenica/loot_table/blocks/soybeans.json
+69aae3f0c25ced59f9aed685c1aa3f2a72e0e16e data/reagenica/loot_table/blocks/spring_outlet_stone.json
+d9fe6bcf29cc242d0e7b7e3189e574818757f444 data/reagenica/loot_table/blocks/spring_outlet_wood.json
 6ecfd1be1d18f2424ad9f0a6535d592ceecf936b data/reagenica/loot_table/blocks/tomato.json
 ae22bf255b9de41c887e7ab13cb90cd412d9f036 data/reagenica/loot_table/blocks/tricholoma_matsutake.json
 1c94c15c265b6a955dc037459c7454de2a6d4400 data/reagenica/loot_table/blocks/white_bisporus.json
