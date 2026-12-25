@@ -8,11 +8,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "reagenica:onsen_generator"
+          "name": "reagenica:hotspring_miner"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "reagenica:blocks/onsen_generator"
+  "random_sequence": "reagenica:blocks/hotspring_miner"
 }

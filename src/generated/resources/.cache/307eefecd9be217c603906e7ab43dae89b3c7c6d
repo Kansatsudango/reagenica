@@ -1,4 +1,4 @@
-// 26.3	2026-12-24T18:11:16.4827484	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-25T18:13:32.1770449	Registries for Reloadable (reagenica[0]): [reagenica]
 15a40f99b50570bea35935bdd8ad2a9a9c6f108b data/reagenica/advancement/recipes/food/cooking/apple_jam.json
 0a8d9578a5536ef1b02808fc26b05b16660ebbd2 data/reagenica/advancement/recipes/food/cooking/beans_soup.json
 6faf23360fcbbffa13b15c9d750bbf926c6d64d8 data/reagenica/advancement/recipes/food/cooking/beef_stew.json
@@ -118,13 +118,13 @@ cb66e04952b6b63582b53803499a95b8ed586bcc data/reagenica/loot_table/blocks/grape_
 6602ff7d5ce056fb784fdb851db8f8e3ef8a72fa data/reagenica/loot_table/blocks/grape_stem.json
 c5438ddf3227af7efcfe55dc92c6c6a4533a39d9 data/reagenica/loot_table/blocks/grifola_frondosa.json
 11442b0b0e3c653cbcdb77f37fe0ed5dadf3f90a data/reagenica/loot_table/blocks/holiday_tree.json
+cc173e10a4ca55aa586a8e4d4a4a99da23eab8c9 data/reagenica/loot_table/blocks/hotspring_miner.json
 7e8ac44d6205b9f86e84aedb98f9cb8721d33803 data/reagenica/loot_table/blocks/initial_block.json
 5091e4877daae02e7d91564160f75af6dcd201cb data/reagenica/loot_table/blocks/iridium_ore.json
 25de27128cd0279c1966bd78a0c34072810a7daa data/reagenica/loot_table/blocks/lead_ore.json
 6011354bb8feada40e4f6a6fc602734266ac2a19 data/reagenica/loot_table/blocks/mizuna.json
 91d53ac9106901e4e2a84c33d83be4a526c0ac3e data/reagenica/loot_table/blocks/oilsand_ore.json
 a406d47719d25082e23353909aa28ed66671ce1c data/reagenica/loot_table/blocks/onion.json
-51cefd680bb7c5eeb3f1ac1d8bff0704b0c483f1 data/reagenica/loot_table/blocks/onsen_generator.json
 f845e7e211624d1bcd0f3dc0aec44fe78e56e048 data/reagenica/loot_table/blocks/pargola.json
 03b7e3f7d836a4b52e3391aba117970e0f1aab73 data/reagenica/loot_table/blocks/rice.json
 52aa775fda01009fad9edbb0cdc7d63a1ef6df82 data/reagenica/loot_table/blocks/soybeans.json

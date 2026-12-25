@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "reagenica:block/hotspring_miner_bottom",
+    "side": "reagenica:block/hotspring_miner_side",
+    "top": "reagenica:block/hotspring_miner_top"
+  }
+}

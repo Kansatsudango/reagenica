@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:block/onsen_generator"
+    "model": "reagenica:block/hotspring_miner"
   }
 }
