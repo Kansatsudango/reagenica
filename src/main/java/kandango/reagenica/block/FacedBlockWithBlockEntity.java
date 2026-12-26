@@ -43,6 +43,12 @@ public class FacedBlockWithBlockEntity<T extends BlockEntity> extends BlockWithB
     this.singleShape = Optional.of(shape);
   }
 
+  public void setLit(BlockState state, boolean lit){
+    state.getOptionalValue(LIT).filter(current -> current != lit).ifPresent(_ -> {
+      state.setValue(LIT, lit);
+    });
+  }
+
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(LIT, false);

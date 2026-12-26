@@ -11,17 +11,9 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 public class ReagenicaScreens {
   @SubscribeEvent
   public static void registerScreens(RegisterMenuScreensEvent event) {
-    event.register(
-      ReagenicaMenus.COOKING_POT_MENU.get(),
-      CookingPotScreen::new
-    );
-    event.register(
-      ReagenicaMenus.DRAFT_CHAMBER_MENU.get(),
-      DraftChamberScreen::new
-    );
-    event.register(
-      ReagenicaMenus.ONSEN_GENERATOR_MENU.get(),
-      OnsenGeneratorScreen::new
-    );
+    event.register(ReagenicaMenus.COOKING_POT_MENU.get(), CookingPotScreen::new);
+    event.register(ReagenicaMenus.DRAFT_CHAMBER_MENU.get(), DraftChamberScreen::new);
+    event.register(ReagenicaMenus.ONSEN_GENERATOR_MENU.get(), OnsenGeneratorScreen::new);
+    event.register(ReagenicaMenus.FUEL_GENERATOR_MENU.get(), FuelGeneratorScreen::new);
   }
 }

@@ -26,6 +26,7 @@ import kandango.reagenica.block.farming.GrapeSaplingBlock;
 import kandango.reagenica.block.farming.GrapeStemBlock;
 import kandango.reagenica.block.farming.PargolaBlock;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.blockentity.FuelGeneratorBlockEntity;
 import kandango.reagenica.blockentity.OnsenFillerBlockEntity;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.LootType;
@@ -50,6 +51,7 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -73,6 +75,9 @@ public class ReagenicaBlocks {
 
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CookingPotBlockEntity>> COOKING_POT = ReagenicaBlockData.Builder.of("cooking_pot", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.COOKING_POT, CookingPotBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<DraftChamberBlock> DRAFT_CHAMBER = ReagenicaBlockData.Builder.of("draft_chamber", DraftChamberBlock::new).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
+
+  public static final ReagenicaBlockData<FacedBlockWithBlockEntity<FuelGeneratorBlockEntity>> FUEL_GENERATOR = ReagenicaBlockData.Builder.of("fuel_generator", p -> new FacedBlockWithBlockEntity<>(p, Shapes.block(), FuelGeneratorBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.DIRECTIONAL).build();
+
   public static final ReagenicaBlockData<BlockWithBlockEntity<OnsenGeneratorBlockEntity>> ONSEN_GENERATOR = ReagenicaBlockData.Builder.of("hotspring_miner", p -> new BlockWithBlockEntity<>(p, OnsenGeneratorBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.TOPBOTTOM).build();
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_WOOD = ReagenicaBlockData.Builder.of("spring_outlet_wood", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_WOOD, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_STONE = ReagenicaBlockData.Builder.of("spring_outlet_stone", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_STONE, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();

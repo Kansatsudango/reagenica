@@ -1,4 +1,4 @@
-// 26.3	2026-12-25T18:13:32.1670444	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-26T09:52:35.6390779	reagenica-global/Model Definitions - reagenica
 5282e1602595bb9fad378dded129b2dc3eccaa76 assets/reagenica/blockstates/advanced_farmland.json
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
@@ -32,6 +32,7 @@ aec5c691a017abc19f9ce4352738a18a9669b095 assets/reagenica/blockstates/deepslate_
 f61e59243df24c5b4fe0b40766ec7f637ae65faa assets/reagenica/blockstates/ethanol.json
 d74c0efea0400ecc7cc4b74ea702c7561508a3a0 assets/reagenica/blockstates/ethylene.json
 7e7d51abb9ca45d244c89a4d6fc4469c2e533773 assets/reagenica/blockstates/fruit_vinegar.json
+d85c5bc3d5f81b548fec60440ce9352c095e0f33 assets/reagenica/blockstates/fuel_generator.json
 46007e4cb2d803a91566ae0c3b6fe8c5b9febca1 assets/reagenica/blockstates/gold_solution.json
 4987ca0e4b861b448f0b0d0ee2eb5bc56de1fafd assets/reagenica/blockstates/grape_sapling.json
 8e78b7ff346592198adc95ae1ad1243fe281c154 assets/reagenica/blockstates/grifola_frondosa.json
@@ -208,6 +209,7 @@ deafb3a25e44cf7f5c1ac552c04606efcdb1a8d2 assets/reagenica/items/fried_salmon.jso
 912c351f390983286f5252d799a75af7dbc6f482 assets/reagenica/items/fruit_salad.json
 b2f3c7abaf9225b98069621fed729602dc87c00c assets/reagenica/items/fruit_vinegar.json
 f76800ed86e9e7c347a25686ba33116e6f991f2d assets/reagenica/items/fruit_vinegar_bucket.json
+bf742806d54938d94f99adf6ac4d975af6dbbdcb assets/reagenica/items/fuel_generator.json
 7fb969163aad428159fd0cc402da20c0adb9fedf assets/reagenica/items/fugusashi.json
 47aea7c89988085c2c0dff6a5985686a2e118c6c assets/reagenica/items/garden_salad.json
 0ad2be8ebb5b6978b1d88a9b1d77f9b7ad1a3e29 assets/reagenica/items/geological_surveyor.json
@@ -472,6 +474,7 @@ dcf480dd3f3a61b25ae9c6a65634c20ae7c175a5 assets/reagenica/models/block/deepslate
 3a58b3d42ed01d54e20c443ec6076ceeb71cd994 assets/reagenica/models/block/deepslate_chalcopyrite_ore.json
 bd107310d70cfe1af50046b83214f23cf60c63d2 assets/reagenica/models/block/deepslate_lead_ore.json
 f001830d2aa2ac4f3c6f4dea634c3fcd23ed05f0 assets/reagenica/models/block/deepslate_oilsand_ore.json
+88bf3c8413cce87831c48b13428811f15b633c39 assets/reagenica/models/block/fuel_generator.json
 14a495070a93dc4b590260227f2fcd362120b517 assets/reagenica/models/block/grape_sapling.json
 17d3a1a578c4789830744bbc9b283824177287d5 assets/reagenica/models/block/grifola_frondosa.json
 43c5a98d79c4215a380b12d9013a196952c0299c assets/reagenica/models/block/hotspring_miner.json

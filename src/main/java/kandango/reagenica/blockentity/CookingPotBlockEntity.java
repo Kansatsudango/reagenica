@@ -3,7 +3,7 @@ package kandango.reagenica.blockentity;
 import java.util.List;
 import java.util.Optional;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import kandango.reagenica.blockentity.handler.ItemHandlerProvider;
 import kandango.reagenica.blockentity.handler.ReagenicaItemHandler;

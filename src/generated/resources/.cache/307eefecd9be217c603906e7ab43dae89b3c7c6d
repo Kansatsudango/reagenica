@@ -1,4 +1,4 @@
-// 26.3	2026-12-25T18:13:32.1770449	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-26T09:52:35.6496	Registries for Reloadable (reagenica[0]): [reagenica]
 15a40f99b50570bea35935bdd8ad2a9a9c6f108b data/reagenica/advancement/recipes/food/cooking/apple_jam.json
 0a8d9578a5536ef1b02808fc26b05b16660ebbd2 data/reagenica/advancement/recipes/food/cooking/beans_soup.json
 6faf23360fcbbffa13b15c9d750bbf926c6d64d8 data/reagenica/advancement/recipes/food/cooking/beef_stew.json
@@ -113,6 +113,7 @@ d4122cfd96437c505c3abb2608daf3179c009c24 data/reagenica/loot_table/blocks/deepsl
 004886c70009cfbe845685756dda0f0ddd5e85ce data/reagenica/loot_table/blocks/deepslate_lead_ore.json
 af10df354d04f2f3cefbfb1f901eca588f4867e0 data/reagenica/loot_table/blocks/deepslate_oilsand_ore.json
 7e3cbbd5be3d9a33817bb684536e888175916593 data/reagenica/loot_table/blocks/draft_chamber.json
+a13a2142e52b2080f730280449fe093c7efda00b data/reagenica/loot_table/blocks/fuel_generator.json
 c08be03059fdc1bbfcd9953a4fb19c0edbe5000b data/reagenica/loot_table/blocks/grape_pargola.json
 cb66e04952b6b63582b53803499a95b8ed586bcc data/reagenica/loot_table/blocks/grape_sapling.json
 6602ff7d5ce056fb784fdb851db8f8e3ef8a72fa data/reagenica/loot_table/blocks/grape_stem.json

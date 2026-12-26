@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import kandango.reagenica.Reagenica;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
 import kandango.reagenica.blockentity.slot.SlotPriorityRule;
 import kandango.reagenica.registries.ReagenicaBlocks;
@@ -33,7 +32,6 @@ public class OnsenGeneratorMenu extends ReagenicaBlockEntityMenu<OnsenGeneratorB
         id,inv,be,Optional.empty(),level,pos,
         ReagenicaBlocks.ONSEN_GENERATOR.block().get()
     );
-    Reagenica.LOGGER.info("Side: {}, Fluid: {}",level.isClientSide(), getSidedBlockEntity(OnsenGeneratorBlockEntity.class).map(b -> FluidUtil.getStack(b.getTank(), 0).toString()).orElse("Failed to fetch"));
   }
 
   public FluidStack getFluidStackInTank(){

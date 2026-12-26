@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.blockentity.FuelGeneratorBlockEntity;
 import kandango.reagenica.blockentity.OnsenFillerBlockEntity;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -23,5 +24,9 @@ public class ReagenicaBlockEntities {
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OnsenFillerBlockEntity>> ONSEN_FILLER = 
               BLOCK_ENTITIES.register("hotspring_outlet", 
               () -> new BlockEntityType<>(OnsenFillerBlockEntity::new , ReagenicaBlocks.ONSEN_FILLER_STONE.block().get(), ReagenicaBlocks.ONSEN_FILLER_WOOD.block().get())
+            );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelGeneratorBlockEntity>> FUEL_GENERATOR = 
+              BLOCK_ENTITIES.register("fuel_generator", 
+              () -> new BlockEntityType<>(FuelGeneratorBlockEntity::new , ReagenicaBlocks.FUEL_GENERATOR.block().get())
             );
 }
