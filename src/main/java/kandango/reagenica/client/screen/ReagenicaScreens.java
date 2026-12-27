@@ -15,5 +15,6 @@ public class ReagenicaScreens {
     event.register(ReagenicaMenus.DRAFT_CHAMBER_MENU.get(), DraftChamberScreen::new);
     event.register(ReagenicaMenus.ONSEN_GENERATOR_MENU.get(), OnsenGeneratorScreen::new);
     event.register(ReagenicaMenus.FUEL_GENERATOR_MENU.get(), FuelGeneratorScreen::new);
+    event.register(ReagenicaMenus.CRUSHER_MENU.get(), CrusherScreen::new);
   }
 }

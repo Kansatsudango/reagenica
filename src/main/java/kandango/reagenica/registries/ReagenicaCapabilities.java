@@ -12,14 +12,24 @@ public class ReagenicaCapabilities {
   public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 
     event.registerBlockEntity(
-        Capabilities.Item.BLOCK,
-        ReagenicaBlockEntities.COOKING_POT.get(),
-        (blockEntity, side) -> blockEntity.getItemHandler()
+      Capabilities.Item.BLOCK,
+      ReagenicaBlockEntities.COOKING_POT.get(),
+      (blockEntity, side) -> blockEntity.getItemHandler()
     );
     event.registerBlockEntity(
-        Capabilities.Fluid.BLOCK,
-        ReagenicaBlockEntities.ONSEN_GENERATOR.get(),
-        (blockEntity, side) -> blockEntity.getTank()
+      Capabilities.Fluid.BLOCK,
+      ReagenicaBlockEntities.ONSEN_GENERATOR.get(),
+      (blockEntity, side) -> blockEntity.getTank()
     );
-}
+    event.registerBlockEntity(
+      Capabilities.Energy.BLOCK,
+      ReagenicaBlockEntities.FUEL_GENERATOR.get(),
+      (blockEntity, side) -> blockEntity.energyCapability()
+    );
+    event.registerBlockEntity(
+      Capabilities.Energy.BLOCK,
+      ReagenicaBlockEntities.CRUSHER.get(),
+      (blockEntity, side) -> blockEntity.energyCapability()
+    );
+  }
 }

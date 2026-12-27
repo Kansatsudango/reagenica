@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.recipe.CookingRecipe;
+import kandango.reagenica.recipe.CrusherRecipe;
 import kandango.reagenica.recipe.DraftChamberRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -12,13 +13,9 @@ public class ReagenicaRecipes {
     public static final DeferredRegister<RecipeType<?>> TYPES =DeferredRegister.create(Registries.RECIPE_TYPE,Reagenica.MODID);
 
     public static final DeferredHolder<RecipeType<?>,RecipeType<CookingRecipe>> COOKING = 
-      TYPES.register(
-        "cooking",
-        () -> new RecipeType<CookingRecipe>() {}
-      );
+          TYPES.register("cooking", () -> new RecipeType<CookingRecipe>(){});
     public static final DeferredHolder<RecipeType<?>,RecipeType<DraftChamberRecipe>> DRAFT_CHAMBER = 
-      TYPES.register(
-        "draft_chamber",
-        () -> new RecipeType<DraftChamberRecipe>() {}
-      );
+          TYPES.register("draft_chamber", () -> new RecipeType<DraftChamberRecipe>() {});
+    public static final DeferredHolder<RecipeType<?>,RecipeType<CrusherRecipe>> CRUSHER = 
+          TYPES.register("crusher", () -> new RecipeType<CrusherRecipe>() {});
 }

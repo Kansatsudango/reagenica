@@ -2,6 +2,7 @@ package kandango.reagenica.blockentity;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
 
@@ -18,6 +19,7 @@ import kandango.reagenica.blockentity.util.ReagenicaFuelUtils.ResolvedFuelData;
 import kandango.reagenica.menu.FuelGeneratorMenu;
 import kandango.reagenica.registries.ReagenicaBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.MenuProvider;
@@ -37,6 +39,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -55,6 +58,9 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
   private final ReagenicaElectricityManager energy = new ReagenicaElectricityManager(
                           new CallbackSimpleEnergyHandler(MAX_STORE_ENERGY, 200, this::setChanged), 
                           EnergyPolicy.GENERATOR);
+  public EnergyHandler energyCapability(){
+    return energy.getCapability(null, null);
+  }
   private int fuel = 0;
   public int getFuel(){return fuel;}
   private float fuelSpeedMul = 1.0f;
@@ -131,6 +137,7 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     if(state.getBlock() instanceof FacedBlockWithBlockEntity machine){
       machine.setLit(state, lit);
     }
+    this.energy.sendEnergy(level, pos, Set.of(EnergyPolicy.CONSUMER, EnergyPolicy.BATTERY), Direction.values());
   }
   @Override
   public @Nullable SlotAccess getSlot(int slot) {

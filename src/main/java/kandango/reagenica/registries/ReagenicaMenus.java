@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.menu.CookingPotMenu;
+import kandango.reagenica.menu.CrusherMenu;
 import kandango.reagenica.menu.DraftChamberMenu;
 import kandango.reagenica.menu.FuelGeneratorMenu;
 import kandango.reagenica.menu.OnsenGeneratorMenu;
@@ -22,4 +23,6 @@ public class ReagenicaMenus {
     MENUS.register("onsen_generator", () -> IMenuTypeExtension.create(OnsenGeneratorMenu::new));
   public static final DeferredHolder<MenuType<?>,MenuType<FuelGeneratorMenu>> FUEL_GENERATOR_MENU = 
     MENUS.register("fuel_generator", () -> IMenuTypeExtension.create(FuelGeneratorMenu::new));
+  public static final DeferredHolder<MenuType<?>,MenuType<CrusherMenu>> CRUSHER_MENU = 
+    MENUS.register("crusher", () -> IMenuTypeExtension.create(CrusherMenu::new));
 }

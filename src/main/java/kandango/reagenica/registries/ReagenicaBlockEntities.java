@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.blockentity.CrusherBlockEntity;
 import kandango.reagenica.blockentity.FuelGeneratorBlockEntity;
 import kandango.reagenica.blockentity.OnsenFillerBlockEntity;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
@@ -28,5 +29,9 @@ public class ReagenicaBlockEntities {
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelGeneratorBlockEntity>> FUEL_GENERATOR = 
               BLOCK_ENTITIES.register("fuel_generator", 
               () -> new BlockEntityType<>(FuelGeneratorBlockEntity::new , ReagenicaBlocks.FUEL_GENERATOR.block().get())
+            );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrusherBlockEntity>> CRUSHER = 
+              BLOCK_ENTITIES.register("crusher", 
+              () -> new BlockEntityType<>(CrusherBlockEntity::new , ReagenicaBlocks.CRUSHER.block().get())
             );
 }

@@ -14,6 +14,7 @@ import kandango.reagenica.Reagenica;
 import kandango.reagenica.block.Andon;
 import kandango.reagenica.block.BlockShapes;
 import kandango.reagenica.block.BlockWithBlockEntity;
+import kandango.reagenica.block.CableBlock;
 import kandango.reagenica.block.DraftChamberBlock;
 import kandango.reagenica.block.FacedBlockWithBlockEntity;
 import kandango.reagenica.block.HolidayTree;
@@ -26,6 +27,7 @@ import kandango.reagenica.block.farming.GrapeSaplingBlock;
 import kandango.reagenica.block.farming.GrapeStemBlock;
 import kandango.reagenica.block.farming.PargolaBlock;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
+import kandango.reagenica.blockentity.CrusherBlockEntity;
 import kandango.reagenica.blockentity.FuelGeneratorBlockEntity;
 import kandango.reagenica.blockentity.OnsenFillerBlockEntity;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
@@ -77,6 +79,8 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<DraftChamberBlock> DRAFT_CHAMBER = ReagenicaBlockData.Builder.of("draft_chamber", DraftChamberBlock::new).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.EXTERNAL).build();
 
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<FuelGeneratorBlockEntity>> FUEL_GENERATOR = ReagenicaBlockData.Builder.of("fuel_generator", p -> new FacedBlockWithBlockEntity<>(p, Shapes.block(), FuelGeneratorBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.DIRECTIONAL).build();
+  public static final ReagenicaBlockData<CableBlock> COPPER_CABLE = ReagenicaBlockData.Builder.of("copper_cable", CableBlock::new).properties(p -> p.strength(0.1f).noOcclusion().sound(SoundType.WOOL)).model(ModelType.EXTERNAL).build();
+  public static final ReagenicaBlockData<FacedBlockWithBlockEntity<CrusherBlockEntity>> CRUSHER = ReagenicaBlockData.Builder.of("crusher", p -> new FacedBlockWithBlockEntity<>(p, Shapes.block(), CrusherBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.DIRECTIONAL).build();
 
   public static final ReagenicaBlockData<BlockWithBlockEntity<OnsenGeneratorBlockEntity>> ONSEN_GENERATOR = ReagenicaBlockData.Builder.of("hotspring_miner", p -> new BlockWithBlockEntity<>(p, OnsenGeneratorBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.PICKAXE).model(ModelType.TOPBOTTOM).build();
   public static final ReagenicaBlockData<FacedBlockWithBlockEntity<OnsenFillerBlockEntity>> ONSEN_FILLER_WOOD = ReagenicaBlockData.Builder.of("spring_outlet_wood", p -> new FacedBlockWithBlockEntity<>(p, BlockShapes.ONSEN_WOOD, OnsenFillerBlockEntity::new)).properties(p -> p.strength(1.0f).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();

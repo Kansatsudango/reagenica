@@ -1,4 +1,4 @@
-// 26.3	2026-12-26T09:52:35.6496	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-27T03:54:48.9483033	Registries for Reloadable (reagenica[0]): [reagenica]
 15a40f99b50570bea35935bdd8ad2a9a9c6f108b data/reagenica/advancement/recipes/food/cooking/apple_jam.json
 0a8d9578a5536ef1b02808fc26b05b16660ebbd2 data/reagenica/advancement/recipes/food/cooking/beans_soup.json
 6faf23360fcbbffa13b15c9d750bbf926c6d64d8 data/reagenica/advancement/recipes/food/cooking/beef_stew.json
@@ -106,7 +106,9 @@ bfbb96bfbc6e1a6c25ed1bcb7d36d6a68fd11d0d data/reagenica/loot_table/blocks/biolum
 799483a58eb142873cd04dc8d0b9e32d3e58b34a data/reagenica/loot_table/blocks/brown_bisporus.json
 26b6aeb7a8565823df89cc42a4fb7b6b1f9985e4 data/reagenica/loot_table/blocks/chalcopyrite_ore.json
 b070ef2318383ce7dc544546e404795fbd682ed5 data/reagenica/loot_table/blocks/cooking_pot.json
+b335de68e02f852fef1c5e5161baf8b39913968c data/reagenica/loot_table/blocks/copper_cable.json
 837daafc08fb6699e5cec0c57893e1cb1b720b17 data/reagenica/loot_table/blocks/corn.json
+42604f4fa2bb0ebd257409e9b87e73ce90996c22 data/reagenica/loot_table/blocks/crusher.json
 d4122cfd96437c505c3abb2608daf3179c009c24 data/reagenica/loot_table/blocks/deepslate_apatite_ore.json
 7ca98429f72fd52a649e37c9b7afdb278c5ced51 data/reagenica/loot_table/blocks/deepslate_bauxite_ore.json
 878fd26d2cedace063f083f95ee993a54e784dad data/reagenica/loot_table/blocks/deepslate_chalcopyrite_ore.json

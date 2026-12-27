@@ -114,9 +114,10 @@ public class ReagenicaElectricityManager {
   }
 
   public EnergyHandler getCapability(Supplier<Direction> facing, Direction dir){
+    if(policy==EnergyPolicy.BATTERY && facing==null) throw new NullPointerException("Facing must be nonNull when on Battery");
     return switch (policy) {
-      case CONSUMER -> new ExtractOnlyEnergyHandler(energyHandler);
-      case GENERATOR -> new InputOnlyEnergyHandler(energyHandler);
+      case CONSUMER -> new InputOnlyEnergyHandler(energyHandler);
+      case GENERATOR -> new ExtractOnlyEnergyHandler(energyHandler);
       case BATTERY -> facing.get() == dir ? new ExtractOnlyEnergyHandler(energyHandler)
                                           : new InputOnlyEnergyHandler(energyHandler);
     };

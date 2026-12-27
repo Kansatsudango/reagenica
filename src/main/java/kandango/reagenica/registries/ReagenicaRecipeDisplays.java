@@ -2,6 +2,7 @@ package kandango.reagenica.registries;
 
 import kandango.reagenica.Reagenica;
 import kandango.reagenica.recipe.CookingRecipeDisplay;
+import kandango.reagenica.recipe.CrusherRecipeDisplay;
 import kandango.reagenica.recipe.DraftChamberRecipeDisplay;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
@@ -25,6 +26,14 @@ public class ReagenicaRecipeDisplays {
       () -> new RecipeDisplay.Type<>(
           DraftChamberRecipeDisplay.CODEC,
           DraftChamberRecipeDisplay.STREAM_CODEC
+      )
+    );
+  public static final DeferredHolder<RecipeDisplay.Type<?>,RecipeDisplay.Type<CrusherRecipeDisplay>> CRUSHER = 
+    RECIPE_DISPLAY_TYPES.register(
+      "crusher",
+      () -> new RecipeDisplay.Type<>(
+          CrusherRecipeDisplay.CODEC,
+          CrusherRecipeDisplay.STREAM_CODEC
       )
     );
 }
