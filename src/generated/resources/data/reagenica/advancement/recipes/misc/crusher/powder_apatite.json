@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "apatite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reagenica:raw_apatite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reagenica:crusher/powder_apatite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "apatite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reagenica:crusher/powder_apatite"
+    ]
+  }
+}

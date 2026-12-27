@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "#minecraft:planks",
+  "result": {
+    "id": "reagenica:wood_chips"
+  }
+}

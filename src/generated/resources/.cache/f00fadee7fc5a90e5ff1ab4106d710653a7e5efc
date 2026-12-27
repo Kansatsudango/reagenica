@@ -1,4 +1,4 @@
-// 26.3	2026-12-27T03:54:48.9437987	reagenica-global/Model Definitions - reagenica
+// 26.3	2026-12-27T20:20:41.1687425	reagenica-global/Model Definitions - reagenica
 5282e1602595bb9fad378dded129b2dc3eccaa76 assets/reagenica/blockstates/advanced_farmland.json
 1f5ad6946d58c82e44f59ea08e807447ce6ae115 assets/reagenica/blockstates/alumina_melt.json
 74bb6a6f0e4b2733b7545e40613a282a67b4d5c3 assets/reagenica/blockstates/ammonia.json
@@ -22,6 +22,7 @@ d52cdf4eb65453ee0e3fe7aa680789c38712dca2 assets/reagenica/blockstates/cooking_oi
 80e001c4b38fc6fe9d4d6cb5cfd8062d15a7e223 assets/reagenica/blockstates/corn.json
 7cf0d41eb156c7cfcb2e5409a549c08d9b31f94e assets/reagenica/blockstates/crude_oil.json
 121a9347446f158c4914c71f1ba5d269a3162c60 assets/reagenica/blockstates/crusher.json
+3b45c5c843cf3edd9f834c7e8b1cb287e28b8162 assets/reagenica/blockstates/cryolite.json
 aec5c691a017abc19f9ce4352738a18a9669b095 assets/reagenica/blockstates/deepslate_apatite_ore.json
 765b3165642da9e994fd0b10114b3aa8699e7471 assets/reagenica/blockstates/deepslate_bauxite_ore.json
 84ea3ea402f5ad0110398e7214560acbb1b8b248 assets/reagenica/blockstates/deepslate_chalcopyrite_ore.json
@@ -161,6 +162,7 @@ aedc36fb3fb3df2b565004d7b86688519a3f6441 assets/reagenica/items/cream_stew.json
 d55177dc26c2a73fa01c150dd3fa1fed23d3d0bb assets/reagenica/items/crude_oil.json
 8b902551edf18eded106010969a655d9e8600626 assets/reagenica/items/crude_oil_bucket.json
 67b842686ae0f09938b2412dccb7d2ea37c8a433 assets/reagenica/items/crusher.json
+5f0805924696b99cacb36fffec8db5c595c2cc14 assets/reagenica/items/cryolite.json
 1089b78b54ca3ed6f1c79c73b490228b4b9b7ae6 assets/reagenica/items/crystal_bag.json
 b40c9bd1944037961c5544bfd76ca2d554845840 assets/reagenica/items/crystal_detector_aquamarine.json
 d2a44a9fb470e1347b91bf5195863e05837d3f42 assets/reagenica/items/crystal_detector_base.json
@@ -472,6 +474,7 @@ a701ad6b09bfe2cf6abd7425f4da55e2da3315e1 assets/reagenica/models/block/corn_stag
 4170c78f9c5207323872744718d9cd099914a035 assets/reagenica/models/block/corn_stage2.json
 0b2537e10dcc57a7c771a388b5a18346b302b4d5 assets/reagenica/models/block/corn_stage3.json
 93bcfd05e2c80c4b9e2862b761717024ee091e42 assets/reagenica/models/block/crusher.json
+e255aba14d03ec39c4adb9ecb0fa18adf6f4fc04 assets/reagenica/models/block/cryolite.json
 70b3802ec9c52c940c4c9169a5c587a2a0d7038a assets/reagenica/models/block/deepslate_apatite_ore.json
 dcf480dd3f3a61b25ae9c6a65634c20ae7c175a5 assets/reagenica/models/block/deepslate_bauxite_ore.json
 3a58b3d42ed01d54e20c443ec6076ceeb71cd994 assets/reagenica/models/block/deepslate_chalcopyrite_ore.json

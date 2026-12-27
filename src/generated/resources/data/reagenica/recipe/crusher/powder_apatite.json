@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "reagenica:raw_apatite",
+  "result": {
+    "id": "reagenica:powder_apatite"
+  }
+}

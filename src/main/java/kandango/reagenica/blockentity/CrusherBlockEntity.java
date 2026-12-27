@@ -12,6 +12,7 @@ import kandango.reagenica.blockentity.handler.CallbackSimpleEnergyHandler;
 import kandango.reagenica.blockentity.handler.ItemHandlerProvider;
 import kandango.reagenica.blockentity.handler.ReagenicaItemHandler;
 import kandango.reagenica.blockentity.slot.SlotPriorityRule;
+import kandango.reagenica.blockentity.util.ReagenicaItemUtils;
 import kandango.reagenica.menu.CrusherMenu;
 import kandango.reagenica.recipe.CrusherRecipe;
 import kandango.reagenica.registries.ReagenicaBlockEntities;
@@ -25,15 +26,11 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -42,6 +39,8 @@ import net.neoforged.neoforge.transfer.item.ItemUtil;
 
 public class CrusherBlockEntity extends BlockEntity implements MenuProvider, ItemHandlerProvider, SlotProvider, ITickable{
   public static final int slotCount = 2;
+  private static final int ENERGY_TICK_UNIT = 12;
+  private static final int MAX_PROGRESS = 200;
   private static final int MAX_STORE_ENERGY = 7000;
   public static int getMaxStoreEnergy(){return MAX_STORE_ENERGY;}
   public static final List<SlotPriorityRule> rules = List.of();
@@ -121,11 +120,30 @@ public class CrusherBlockEntity extends BlockEntity implements MenuProvider, Ite
     if(isChanged){
       this.cachedRecipe = CrusherRecipe.getRecipe(level.recipeAccess(), new CrusherRecipe.Input(
         ItemUtil.getStack(itemHandler, 0)
-      ));
+      )).filter(this::canInsert);
     }
     this.isChanged = false;
-    this.cachedRecipe.ifPresent(recipe -> {
-    });
+    if(energy.getAmount() >= ENERGY_TICK_UNIT){
+      this.cachedRecipe.ifPresent(recipe -> {
+        if(canInsert(recipe)){
+          energy.consume(ENERGY_TICK_UNIT);
+          this.progress++;
+          if(this.progress >= MAX_PROGRESS){
+            this.progress = 0;
+            ItemStack result = recipe.peekResult().create();
+            ReagenicaItemUtils.insert(itemHandler, 1, result);
+            ReagenicaItemUtils.consume(itemHandler, 0, 1);
+          }
+        }
+      });
+    }
+    if(this.cachedRecipe.isEmpty()){
+      this.progress = Math.max(0, this.progress-4);
+    }
+  }
+  private boolean canInsert(CrusherRecipe recipe){
+    ItemStack stack = recipe.peekResult().create();
+    return ReagenicaItemUtils.canInsert(itemHandler, 1, stack);
   }
   @Override
   public @Nullable SlotAccess getSlot(int slot) {
@@ -134,17 +152,5 @@ public class CrusherBlockEntity extends BlockEntity implements MenuProvider, Ite
           () -> ItemUtil.getStack(itemHandler, slot),
           stack -> itemHandler.set(slot, ItemResource.of(stack), stack.count())
         );
-  }
-
-  private LootContext createLootContext(ServerLevel level){
-    LootParams params = new LootParams.Builder(level)
-        .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(worldPosition))
-        .withParameter(LootContextParams.BLOCK_STATE, getBlockState())
-        .withParameter(LootContextParams.BLOCK_ENTITY, this)
-        .withParameter(LootContextParams.CONTAINER, this)
-        .create(LootContextParamSets.CONTAINER_PROCESS);
-    return new LootContext.Builder(params)
-        .create(Optional.empty());
-
   }
 }

@@ -1,4 +1,4 @@
-// 26.3	2026-12-27T03:54:48.9483033	Registries for Reloadable (reagenica[0]): [reagenica]
+// 26.3	2026-12-27T20:20:41.1737426	Registries for Reloadable (reagenica[0]): [reagenica]
 15a40f99b50570bea35935bdd8ad2a9a9c6f108b data/reagenica/advancement/recipes/food/cooking/apple_jam.json
 0a8d9578a5536ef1b02808fc26b05b16660ebbd2 data/reagenica/advancement/recipes/food/cooking/beans_soup.json
 6faf23360fcbbffa13b15c9d750bbf926c6d64d8 data/reagenica/advancement/recipes/food/cooking/beef_stew.json
@@ -35,6 +35,15 @@ ae6f5583ce25b452e920037a69d320a2bc8a61fb data/reagenica/advancement/recipes/food
 133804a7bbfac4f094a75a08597b148b3d6508f9 data/reagenica/advancement/recipes/food/cooking/seasoned_gohan.json
 f1e8234baddb83a0fb74cc83577dbb420370f527 data/reagenica/advancement/recipes/food/cooking/simmered_mizuna_and_mushroom.json
 24e1168d0baf7ce32b64205d03a9719dfa81e381 data/reagenica/advancement/recipes/food/cooking/tomato_soup.json
+ea272fcb52da912d1f91d715cffd72727a13f80c data/reagenica/advancement/recipes/misc/crusher/powder_apatite.json
+1ced012adcc704cf815fdbdd41eff93fbbf01fb7 data/reagenica/advancement/recipes/misc/crusher/powder_bauxite.json
+8e9915c22b9491fdc27712cf2546411e43f89db6 data/reagenica/advancement/recipes/misc/crusher/powder_chalcopyrite.json
+9d68cfa2e0d5f1a66c8ff829f609b4dde7866d82 data/reagenica/advancement/recipes/misc/crusher/powder_cryolite.json
+f85780f05aa6bb70ad4a89c3c66866d10dce7f02 data/reagenica/advancement/recipes/misc/crusher/powder_gold_ore.json
+67faa17f5a133bc51598fe39a738bc9b8a5b4993 data/reagenica/advancement/recipes/misc/crusher/powder_iridium_ore.json
+a0acb6411ecbcbd06902692c7f3527e1e013e66a data/reagenica/advancement/recipes/misc/crusher/powder_iron_ore.json
+0c17fae35a9809d28ea76f8809e79157045e3cac data/reagenica/advancement/recipes/misc/crusher/powder_lead.json
+1223b992bc62bfe50828c4090fa81fdee6d1acc4 data/reagenica/advancement/recipes/misc/crusher/wood_chips.json
 e166c39d0db49c211830ac1fea235c67fdaad506 data/reagenica/advancement/recipes/misc/draft_chambers/adipamide.json
 bc5087a9c8a67ea09758801c3c1cd3bbcda82e7f data/reagenica/advancement/recipes/misc/draft_chambers/adipic_acid.json
 69587bdfc75c8476dbd49fb3704b3e3d1efcf143 data/reagenica/advancement/recipes/misc/draft_chambers/agar.json
@@ -109,6 +118,7 @@ b070ef2318383ce7dc544546e404795fbd682ed5 data/reagenica/loot_table/blocks/cookin
 b335de68e02f852fef1c5e5161baf8b39913968c data/reagenica/loot_table/blocks/copper_cable.json
 837daafc08fb6699e5cec0c57893e1cb1b720b17 data/reagenica/loot_table/blocks/corn.json
 42604f4fa2bb0ebd257409e9b87e73ce90996c22 data/reagenica/loot_table/blocks/crusher.json
+bca956d97fa10a8137c64d685a880db3fd8e8ee1 data/reagenica/loot_table/blocks/cryolite.json
 d4122cfd96437c505c3abb2608daf3179c009c24 data/reagenica/loot_table/blocks/deepslate_apatite_ore.json
 7ca98429f72fd52a649e37c9b7afdb278c5ced51 data/reagenica/loot_table/blocks/deepslate_bauxite_ore.json
 878fd26d2cedace063f083f95ee993a54e784dad data/reagenica/loot_table/blocks/deepslate_chalcopyrite_ore.json
@@ -177,6 +187,15 @@ c898bfbf7c1bc66f7f0bc11171ae1c8ccfcd0b2b data/reagenica/recipe/cooking/pork_onio
 2c0cd1df93d9b7e20ce801268c22951d23994818 data/reagenica/recipe/cooking/seasoned_gohan.json
 b2e566eb6e7bccc0252e2cb43034228e050e0a04 data/reagenica/recipe/cooking/simmered_mizuna_and_mushroom.json
 bba6eac42f01b7cd4f4eb45f6c2d1086be12c100 data/reagenica/recipe/cooking/tomato_soup.json
+073c5d22c092f5d5f5e8623e4fd151e9d1a53d17 data/reagenica/recipe/crusher/powder_apatite.json
+34b8624d5176a2217a0a2ac9c4f7d9241dc838d2 data/reagenica/recipe/crusher/powder_bauxite.json
+d75394fcbec094e043ffdc580f0ad82d281f782e data/reagenica/recipe/crusher/powder_chalcopyrite.json
+c951012cee68aea9842a391a49963904bf1b418e data/reagenica/recipe/crusher/powder_cryolite.json
+5b1255a102230aaa5cd2732fa2b9e673fdcecbe2 data/reagenica/recipe/crusher/powder_gold_ore.json
+4c64c10833da7f3b4fdc8ea9de6dd3c9650b47c2 data/reagenica/recipe/crusher/powder_iridium_ore.json
+20760f9b7f5f1ce0937e8b1fc7c3da0a38880613 data/reagenica/recipe/crusher/powder_iron_ore.json
+ff87a3308272b45804bc6b3bcf839da3949a4f7d data/reagenica/recipe/crusher/powder_lead.json
+384b8951e78acf0417a76ebc15af660c31c665fd data/reagenica/recipe/crusher/wood_chips.json
 6fd0956b9a8f2dd3fa7ddc7d8aa5f344206aa497 data/reagenica/recipe/draft_chambers/adipamide.json
 1f739e1efcd3efc2db5c86d587a8593696606265 data/reagenica/recipe/draft_chambers/adipic_acid.json
 744e21a19238ffafc471fd348cd89eb3127c03a3 data/reagenica/recipe/draft_chambers/agar.json

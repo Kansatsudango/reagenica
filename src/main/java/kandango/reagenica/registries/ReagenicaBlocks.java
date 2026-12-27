@@ -89,6 +89,8 @@ public class ReagenicaBlocks {
   public static final ReagenicaBlockData<HolidayTree> HOLIDAY_TREE = ReagenicaBlockData.Builder.of("holiday_tree", HolidayTree::new).properties(p -> p.mapColor(MapColor.COLOR_GREEN).strength(0.8F).sound(SoundType.WOOD).noOcclusion()).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
   public static final ReagenicaBlockData<Andon> ANDON = ReagenicaBlockData.Builder.of("andon", Andon::new).properties(Andon::props).tool(Tool.AXE).model(ModelType.EXTERNAL).build();
   
+  public static final ReagenicaBlockData<Block> CRYOLITE = ReagenicaBlockData.Builder.of("cryolite").properties(p -> p.strength(1.2f).sound(SoundType.CALCITE)).tool(Tool.PICKAXE).blockTags(BlockTags.TRAIL_RUINS_REPLACEABLE).build();
+  
   private static final UnaryOperator<BlockBehaviour.Properties> stoneOresProps = p -> p.mapColor(MapColor.STONE).strength(3.0f, 6.0f).sound(SoundType.STONE).requiresCorrectToolForDrops();
   private static final UnaryOperator<BlockBehaviour.Properties> deepslateOresProps = p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5f, 6.0f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops();
   public static final ReagenicaBlockData<DropExperienceBlock> OILSAND_ORE = ReagenicaBlockData.Builder.of("oilsand_ore", p -> new DropExperienceBlock(UniformInt.of(1,2), p)).properties(stoneOresProps).tool(Tool.PICKAXE).loot(new LootType.Ore(ReagenicaItems.OIL_SAND.item(),1,3)).blockAndItemTags(BlockItemTags.ORES).build();

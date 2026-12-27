@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "reagenica:cryolite",
+  "result": {
+    "id": "reagenica:powder_cryolite"
+  }
+}

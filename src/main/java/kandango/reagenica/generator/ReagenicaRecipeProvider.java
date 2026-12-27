@@ -1,6 +1,7 @@
 package kandango.reagenica.generator;
 
 import kandango.reagenica.generator.recipebuilder.CookingRecipeBuilder;
+import kandango.reagenica.generator.recipebuilder.CrusherRecipeBuilder;
 import kandango.reagenica.generator.recipebuilder.DraftChamberRecipeBuilder;
 import kandango.reagenica.recipe.io.IngredientWithCount;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData;
@@ -13,6 +14,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -68,6 +70,7 @@ public class ReagenicaRecipeProvider extends RecipeProvider{
   protected void buildRecipes() {
     cookingRecipes();
     reactionRecipes();
+    crusherRecipes();
   }
   private void cookingRecipes(){
     CookingRecipeBuilder.cooking(items, RecipeCategory.FOOD, item(APPLE_JAM))
@@ -496,6 +499,52 @@ public class ReagenicaRecipeProvider extends RecipeProvider{
     DraftChamberRecipeBuilder.reaction(items, RecipeCategory.MISC, item(YELLOW_AZO, 2))
       .addIngredients(single(BENZENEDIAZONIUM_CHLORIDE, 1), single(ANILINE, 1))
       .unlockedBy("bdc", has(BENZENEDIAZONIUM_CHLORIDE.item()))
+      .save(output);
+  }
+  private void crusherRecipes(){
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_APATITE))
+      .ingredient(single(RAW_APATITE))
+      .unlockedBy("apatite", has(RAW_APATITE.item()))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_BAUXITE))
+      .ingredient(single(RAW_BAUXITE))
+      .unlockedBy("bauxite", has(RAW_BAUXITE.item()))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_CHALCOPYRITE))
+      .ingredient(single(RAW_CHALCOPYRITE))
+      .unlockedBy("chalcopyrite", has(RAW_CHALCOPYRITE.item()))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_CRYOLITE))
+      .ingredient(single(CRYOLITE))
+      .unlockedBy("apatite", has(RAW_APATITE.item()))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_GOLD_ORE))
+      .ingredient(single(RAW_GOLD))
+      .unlockedBy("gold", has(RAW_GOLD))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(GRAVEL))
+      .ingredient(single(COBBLESTONE))
+      .unlockedBy("cobblestone", has(COBBLESTONE))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_IRIDIUM))
+      .ingredient(single(RAW_IRIDIUM))
+      .unlockedBy("iridium", has(RAW_IRIDIUM.item()))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_IRON_ORE, 2))
+      .ingredient(single(RAW_IRON))
+      .unlockedBy("iron", has(RAW_IRON))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(POWDER_LEAD, 2))
+      .ingredient(single(RAW_LEAD))
+      .unlockedBy("lead", has(RAW_LEAD.item()))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(SAND))
+      .ingredient(single(GRAVEL))
+      .unlockedBy("gravel", has(GRAVEL))
+      .save(output);
+    CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(WOOD_CHIPS))
+      .addTag(ItemTags.PLANKS)
+      .unlockedBy("planks", has(ItemTags.PLANKS))
       .save(output);
   }
   private ResourceKey<Recipe<?>> path(String category, String name){

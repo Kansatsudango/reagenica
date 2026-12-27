@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "reagenica:raw_iridium",
+  "result": {
+    "id": "reagenica:powder_iridium_ore"
+  }
+}

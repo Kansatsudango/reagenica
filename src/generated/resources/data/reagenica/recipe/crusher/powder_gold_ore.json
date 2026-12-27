@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "minecraft:raw_gold",
+  "result": {
+    "id": "reagenica:powder_gold_ore"
+  }
+}

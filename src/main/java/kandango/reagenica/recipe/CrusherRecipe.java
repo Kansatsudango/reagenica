@@ -89,7 +89,7 @@ public class CrusherRecipe implements Recipe<CrusherRecipe.Input>{
       new CrusherRecipeDisplay(
         ingredient.display(),
         new SlotDisplay.ItemStackSlotDisplay(result),
-        new SlotDisplay.ItemSlotDisplay(ReagenicaBlocks.COOKING_POT.block().get().asItem())
+        new SlotDisplay.ItemSlotDisplay(ReagenicaBlocks.CRUSHER.block().get().asItem())
       )
     );
   }

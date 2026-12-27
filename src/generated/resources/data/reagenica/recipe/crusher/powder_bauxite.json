@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "reagenica:raw_bauxite",
+  "result": {
+    "id": "reagenica:powder_bauxite"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:crusher",
+  "input": "reagenica:raw_chalcopyrite",
+  "result": {
+    "id": "reagenica:powder_chalcopyrite"
+  }
+}
