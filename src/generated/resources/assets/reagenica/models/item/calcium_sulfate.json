@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "reagenica:item/calcium_sulfate"
+    "layer0": "reagenica:item/powder_industrial"
   }
 }

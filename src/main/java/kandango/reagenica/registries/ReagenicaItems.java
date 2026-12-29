@@ -139,14 +139,14 @@ public class ReagenicaItems {
   public static final ReagenicaItemData<Item> IRIDIUM_INGOT = ReagenicaItemData.Builder.of("iridium_ingot").rarity(Rarity.UNCOMMON).build();
   public static final ReagenicaItemData<Item> PINK_GOLD_INGOT = ReagenicaItemData.Builder.of("pink_gold_ingot").build();
 
-  public static final ReagenicaItemData<ColoredPowderItem> IRON_OXIDE =ReagenicaItemData.Builder.of("iron_oxide", p -> new ColoredPowderItem(p, 0xFF8B0000)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> COPPER_OXIDE =ReagenicaItemData.Builder.of("copper_oxide", p -> new ColoredPowderItem(p, 0xFF222222)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> LEAD_OXIDE =ReagenicaItemData.Builder.of("lead_oxide", p -> new ColoredPowderItem(p, 0xFFf9c89b)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> ALUMINIUM_HYDROXIDE =ReagenicaItemData.Builder.of("aluminium_hydroxide", p -> new ColoredPowderItem(p, 0xFFEEEEEE)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> ALUMINA =ReagenicaItemData.Builder.of("alumina", p -> new ColoredPowderItem(p, 0xFFFAF0E6)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> SALT =ReagenicaItemData.Builder.of("salt", p -> new ColoredPowderItem(p, 0xFFF0F8FF)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> CALCIUM_SULFATE =ReagenicaItemData.Builder.of("calcium_sulfate", p -> new ColoredPowderItem(p,0xFFFFFFE0)).build();
-  public static final ReagenicaItemData<ColoredPowderItem> SULFUR =ReagenicaItemData.Builder.of("sulfur", p -> new ColoredPowderItem(p, 0xFFF2EA13)).build();
+  public static final ReagenicaItemData<ColoredPowderItem> IRON_OXIDE =ReagenicaItemData.Builder.of("iron_oxide", p -> new ColoredPowderItem(p, 0xFF8B0000)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> COPPER_OXIDE =ReagenicaItemData.Builder.of("copper_oxide", p -> new ColoredPowderItem(p, 0xFF222222)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> LEAD_OXIDE =ReagenicaItemData.Builder.of("lead_oxide", p -> new ColoredPowderItem(p, 0xFFf9c89b)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> ALUMINIUM_HYDROXIDE =ReagenicaItemData.Builder.of("aluminium_hydroxide", p -> new ColoredPowderItem(p, 0xFFEEEEEE)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> ALUMINA =ReagenicaItemData.Builder.of("alumina", p -> new ColoredPowderItem(p, 0xFFFAF0E6)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> SALT =ReagenicaItemData.Builder.of("salt", p -> new ColoredPowderItem(p, 0xFFF0F8FF)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> CALCIUM_SULFATE =ReagenicaItemData.Builder.of("calcium_sulfate", p -> new ColoredPowderItem(p,0xFFFFFFE0)).model(ItemModelType.INDUSTRY_POWDER).build();
+  public static final ReagenicaItemData<ColoredPowderItem> SULFUR =ReagenicaItemData.Builder.of("sulfur", p -> new ColoredPowderItem(p, 0xFFF2EA13)).model(ItemModelType.INDUSTRY_POWDER).build();
   public static final ReagenicaItemData<Item> POWDER_CRYOLITE = ReagenicaItemData.Builder.of("powder_cryolite").build();
   public static final ReagenicaItemData<Item> ALUMINA_WITH_CRYOLITE = ReagenicaItemData.Builder.of("alumina_with_cryolite").build();
   public static final ReagenicaItemData<Item> WOOD_CHIPS = ReagenicaItemData.Builder.of("wood_chips").build();
@@ -370,6 +370,7 @@ public class ReagenicaItems {
       REAGENT_FLUID,
       REAGENT_GAS,
       REAGENT_POWDER,
+      INDUSTRY_POWDER,
       TINTED
     }
     public static class Builder<I extends Item> {

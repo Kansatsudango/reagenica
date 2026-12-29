@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/salt"
+    "model": "reagenica:item/salt",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -984833
+      }
+    ]
   }
 }

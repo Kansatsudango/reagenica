@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/sulfur"
+    "model": "reagenica:item/sulfur",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -857581
+      }
+    ]
   }
 }

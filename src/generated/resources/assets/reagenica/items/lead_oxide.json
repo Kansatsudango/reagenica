@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/lead_oxide"
+    "model": "reagenica:item/lead_oxide",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -407397
+      }
+    ]
   }
 }

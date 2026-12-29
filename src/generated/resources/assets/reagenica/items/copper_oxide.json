@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/copper_oxide"
+    "model": "reagenica:item/copper_oxide",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -14540254
+      }
+    ]
   }
 }

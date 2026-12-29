@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import kandango.reagenica.Reagenica;
+import kandango.reagenica.item.ColoredPowderItem;
 import kandango.reagenica.item.Reagent;
 import kandango.reagenica.registries.ReagenicaBlocks;
 import kandango.reagenica.registries.ReagenicaItems;
@@ -12,10 +13,12 @@ import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData.ModelTyp
 import kandango.reagenica.registries.ReagenicaFluids;
 import kandango.reagenica.registries.ReagenicaItems.ReagenicaItemData.ItemModelType;
 import net.minecraft.client.color.item.Constant;
+import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -72,6 +75,7 @@ public class ReagenicaModelProvider extends ModelProvider{
         case REAGENT_FLUID -> generateReagentItem(itemModels, (Reagent)entry.item().get(), TESTTUBE, TESTTUBE_LIQUID);
         case REAGENT_GAS -> generateReagentItem(itemModels, (Reagent)entry.item().get(), TESTTUBE, TESTTUBE_GAS);
         case REAGENT_POWDER -> generateReagentItem(itemModels, (Reagent)entry.item().get(), REAGENT_PAPER, POWDER_ON_PAPER);
+        case INDUSTRY_POWDER -> generateIndustrialPowder(itemModels, (ColoredPowderItem)entry.item().get());
         case TINTED -> itemModels.generateItemWithTintedBaseLayer(entry.item().get(), 0);
       }
     });
@@ -86,6 +90,12 @@ public class ReagenicaModelProvider extends ModelProvider{
     Identifier model = itemModels.generateLayeredItem(item, new Material(base), new Material(tinted));
     itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(model, ItemModelGenerators.BLANK_LAYER, new Constant(item.getColor())));
   }
+  public void generateIndustrialPowder(ItemModelGenerators itemModels, ColoredPowderItem item) {
+    Material layer = new Material(Identifier.fromNamespaceAndPath(modId, "item/powder_industrial"));
+    Identifier model = ModelLocationUtils.getModelLocation(item);
+    ModelTemplates.FLAT_ITEM.create(model,TextureMapping.layer0(layer),itemModels.modelOutput);
+    itemModels.itemModelOutput.accept(item,ItemModelUtils.tintedModel(model,new Dye(item.getColor())));
+}
   private void createYunohanaLike(BlockModelGenerators blockModels, ReagenicaBlockData<? extends Block> blockData) {
     blockModels.createMultifaceBlockStates(blockData.block().get());
     Identifier itemModel = blockModels.createFlatItemModel(blockData.item().get());

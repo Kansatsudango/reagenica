@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/alumina"
+    "model": "reagenica:item/alumina",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -331546
+      }
+    ]
   }
 }

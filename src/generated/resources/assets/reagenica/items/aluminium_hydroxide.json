@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/aluminium_hydroxide"
+    "model": "reagenica:item/aluminium_hydroxide",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -1118482
+      }
+    ]
   }
 }

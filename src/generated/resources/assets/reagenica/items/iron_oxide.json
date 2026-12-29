@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "reagenica:item/iron_oxide"
+    "model": "reagenica:item/iron_oxide",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -7667712
+      }
+    ]
   }
 }
