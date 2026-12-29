@@ -31,5 +31,8 @@ public class ReagenicaFuelUtils {
   }
   public record ResolvedFuelData(int burnTime, float speedMultiplier) {
     static final ResolvedFuelData NULL = new ResolvedFuelData(0, 1.0f);
+    public boolean isPresent(){
+      return this != NULL;
+    }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:heat_furnace",
+  "input": "minecraft:copper_ingot",
+  "result_item": {
+    "id": "reagenica:copper_oxide"
+  }
+}

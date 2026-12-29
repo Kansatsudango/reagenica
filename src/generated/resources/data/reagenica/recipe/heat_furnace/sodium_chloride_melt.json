@@ -1,0 +1,8 @@
+{
+  "type": "reagenica:heat_furnace",
+  "input": "reagenica:salt",
+  "result_fluid": {
+    "amount": 100,
+    "id": "reagenica:sodium_chloride_melt"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "reagenica:heat_furnace",
+  "input": "reagenica:powder_iron_ore",
+  "result_item": {
+    "id": "reagenica:iron_oxide"
+  }
+}

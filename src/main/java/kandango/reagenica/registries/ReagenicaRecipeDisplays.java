@@ -4,6 +4,7 @@ import kandango.reagenica.Reagenica;
 import kandango.reagenica.recipe.CookingRecipeDisplay;
 import kandango.reagenica.recipe.CrusherRecipeDisplay;
 import kandango.reagenica.recipe.DraftChamberRecipeDisplay;
+import kandango.reagenica.recipe.HeatFurnaceRecipeDisplay;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -34,6 +35,14 @@ public class ReagenicaRecipeDisplays {
       () -> new RecipeDisplay.Type<>(
           CrusherRecipeDisplay.CODEC,
           CrusherRecipeDisplay.STREAM_CODEC
+      )
+    );
+  public static final DeferredHolder<RecipeDisplay.Type<?>,RecipeDisplay.Type<HeatFurnaceRecipeDisplay>> HEAT_FURNACE = 
+    RECIPE_DISPLAY_TYPES.register(
+      "heat_furnace",
+      () -> new RecipeDisplay.Type<>(
+          HeatFurnaceRecipeDisplay.CODEC,
+          HeatFurnaceRecipeDisplay.STREAM_CODEC
       )
     );
 }

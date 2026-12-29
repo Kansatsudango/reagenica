@@ -1,0 +1,8 @@
+{
+  "type": "reagenica:heat_furnace",
+  "input": "reagenica:alumina_with_cryolite",
+  "result_fluid": {
+    "amount": 100,
+    "id": "reagenica:alumina_melt"
+  }
+}

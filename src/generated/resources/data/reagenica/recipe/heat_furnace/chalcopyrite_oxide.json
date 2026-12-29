@@ -1,0 +1,18 @@
+{
+  "type": "reagenica:heat_furnace",
+  "byproduct": {
+    "id": "reagenica:copper_oxide"
+  },
+  "input": "reagenica:powder_chalcopyrite",
+  "input_fluid": {
+    "amount": 100,
+    "ingredient": "minecraft:water"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "reagenica:sulfuric_acid"
+  },
+  "result_item": {
+    "id": "reagenica:iron_oxide"
+  }
+}

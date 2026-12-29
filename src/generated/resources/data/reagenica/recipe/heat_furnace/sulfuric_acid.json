@@ -1,0 +1,12 @@
+{
+  "type": "reagenica:heat_furnace",
+  "input": "reagenica:sulfur",
+  "input_fluid": {
+    "amount": 100,
+    "ingredient": "minecraft:water"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "reagenica:sulfuric_acid"
+  }
+}

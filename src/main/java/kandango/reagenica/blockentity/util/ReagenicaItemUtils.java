@@ -40,6 +40,9 @@ public class ReagenicaItemUtils {
     }
     return false;
   }
+  public static boolean insert(ItemStacksResourceHandler handler, int slot, ItemStackTemplate stackTemplate){
+    return insert(handler, slot, stackTemplate.create());
+  }
   public static void insertOrDrop(ItemStacksResourceHandler handler, int slot, ItemStack stackToAdd, ServerLevel slv, BlockPos pos){
     if(stackToAdd.isEmpty())return;
     ItemStack stackInSlot = ItemUtil.getStack(handler, slot);

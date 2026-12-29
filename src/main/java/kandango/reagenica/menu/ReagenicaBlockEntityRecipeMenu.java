@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 import kandango.reagenica.blockentity.handler.ItemHandlerProvider;
 import kandango.reagenica.blockentity.slot.SlotPriorityRule;
+import kandango.reagenica.util.ObjectUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -43,6 +44,9 @@ public abstract class ReagenicaBlockEntityRecipeMenu<T extends BlockEntity & Ite
   @Override
   public final ItemStack quickMoveStack(Player player, int index) {
     return ReagenicaMenuUtils.quickMoveStackFunc(this, this::moveItemStackTo, slotCount, player, index, quickMoveRules());
+  }
+  protected Optional<T> getSidedBlockEntity(Class<T> clazz){
+    return be.or(() -> ObjectUtils.safeCast(level.getBlockEntity(pos), clazz));
   }
 
   protected ItemStacksResourceHandler getHandler(){

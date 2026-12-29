@@ -17,6 +17,12 @@
       "name": "REAGENICA_CRUSHER",
       "constructor": "()V",
       "parameters": []
+    },
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "REAGENICA_HEAT_FURNACE",
+      "constructor": "()V",
+      "parameters": []
     }
   ]
 }

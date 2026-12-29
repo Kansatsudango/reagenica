@@ -15,4 +15,6 @@ public class ReagenicaRecipeBookCategories {
     RECIPE_BOOK_CATEGORIES.register("draft_chamber", RecipeBookCategory::new);
   public static final DeferredHolder<RecipeBookCategory,RecipeBookCategory> CRUSHER = 
     RECIPE_BOOK_CATEGORIES.register("crusher", RecipeBookCategory::new);
+  public static final DeferredHolder<RecipeBookCategory,RecipeBookCategory> HEAT_FURNACE = 
+    RECIPE_BOOK_CATEGORIES.register("heat_furnace", RecipeBookCategory::new);
 }

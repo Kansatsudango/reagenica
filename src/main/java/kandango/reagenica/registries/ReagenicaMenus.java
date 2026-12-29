@@ -5,6 +5,7 @@ import kandango.reagenica.menu.CookingPotMenu;
 import kandango.reagenica.menu.CrusherMenu;
 import kandango.reagenica.menu.DraftChamberMenu;
 import kandango.reagenica.menu.FuelGeneratorMenu;
+import kandango.reagenica.menu.HeatFurnaceMenu;
 import kandango.reagenica.menu.OnsenGeneratorMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -25,4 +26,6 @@ public class ReagenicaMenus {
     MENUS.register("fuel_generator", () -> IMenuTypeExtension.create(FuelGeneratorMenu::new));
   public static final DeferredHolder<MenuType<?>,MenuType<CrusherMenu>> CRUSHER_MENU = 
     MENUS.register("crusher", () -> IMenuTypeExtension.create(CrusherMenu::new));
+  public static final DeferredHolder<MenuType<?>,MenuType<HeatFurnaceMenu>> HEAT_FURNACE_MENU = 
+    MENUS.register("heat_furnace", () -> IMenuTypeExtension.create(HeatFurnaceMenu::new));
 }

@@ -3,8 +3,12 @@ package kandango.reagenica.generator;
 import kandango.reagenica.generator.recipebuilder.CookingRecipeBuilder;
 import kandango.reagenica.generator.recipebuilder.CrusherRecipeBuilder;
 import kandango.reagenica.generator.recipebuilder.DraftChamberRecipeBuilder;
+import kandango.reagenica.generator.recipebuilder.HeatFurnaceRecipeBuilder;
 import kandango.reagenica.recipe.io.IngredientWithCount;
 import kandango.reagenica.registries.ReagenicaBlocks.ReagenicaBlockData;
+import kandango.reagenica.registries.ReagenicaFluids.ReagenicaFluidData;
+import kandango.reagenica.registries.ReagenicaFluids;
+import kandango.reagenica.registries.ReagenicaItems;
 import kandango.reagenica.registries.ReagenicaTags;
 import kandango.reagenica.registries.ReagenicaItems.ReagenicaItemData;
 import net.minecraft.advancements.Advancement;
@@ -19,6 +23,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import static kandango.reagenica.registries.ReagenicaItems.*;
 import static kandango.reagenica.registries.ReagenicaBlocks.*;
@@ -59,11 +68,23 @@ public class ReagenicaRecipeProvider extends RecipeProvider{
   protected IngredientWithCount single(Item item, int count){
     return new IngredientWithCount(Ingredient.of(item), count);
   }
-  protected  ItemStackTemplate testtube(int count){
+  protected ItemStackTemplate testtube(int count){
     return item(TESTTUBE, count);
   }
-  protected  IngredientWithCount itesttube(int count){
+  protected IngredientWithCount itesttube(int count){
     return single(TESTTUBE, count);
+  }
+  protected FluidStackTemplate fluid(Fluid fluid, int amount){
+    return new FluidStackTemplate(fluid, amount);
+  } 
+  protected FluidStackTemplate fluid(ReagenicaFluidData<?> fluid, int amount){
+    return new FluidStackTemplate(fluid.fluid().getDelegate(), amount);
+  }
+  protected SizedFluidIngredient fluidIng(Fluid fluid, int amount){
+    return new SizedFluidIngredient(FluidIngredient.of(fluid), amount);
+  }
+  protected SizedFluidIngredient fluidIng(ReagenicaFluidData<?> fluid, int amount){
+    return new SizedFluidIngredient(FluidIngredient.of(fluid.fluid().getDelegate().value()), amount);
   }
 
   @Override
@@ -71,6 +92,7 @@ public class ReagenicaRecipeProvider extends RecipeProvider{
     cookingRecipes();
     reactionRecipes();
     crusherRecipes();
+    heatFurnaceRecipes();
   }
   private void cookingRecipes(){
     CookingRecipeBuilder.cooking(items, RecipeCategory.FOOD, item(APPLE_JAM))
@@ -545,6 +567,48 @@ public class ReagenicaRecipeProvider extends RecipeProvider{
     CrusherRecipeBuilder.crusher(items, RecipeCategory.MISC, item(WOOD_CHIPS))
       .addTag(ItemTags.PLANKS)
       .unlockedBy("planks", has(ItemTags.PLANKS))
+      .save(output);
+  }
+  private void heatFurnaceRecipes(){
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(ALUMINA_WITH_CRYOLITE))
+      .resultFluid(fluid(ReagenicaFluids.ALUMINA_MELT, 100))
+      .unlockedBy("alumina_cryolite", has(ALUMINA_WITH_CRYOLITE.item()))
+      .save(output);
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(POWDER_CHALCOPYRITE))
+      .result(item(IRON_OXIDE)).byproduct(item(COPPER_OXIDE))
+      .fluidIngredient(fluidIng(Fluids.WATER, 100))
+      .resultFluid(fluid(ReagenicaFluids.SULFURIC_ACID, 100))
+      .unlockedBy("powder_chalcopyrite", has(POWDER_CHALCOPYRITE.item()))
+      .save(output, path("heat_furnace", "chalcopyrite_oxide"));
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(COPPER_INGOT))
+      .result(item(COPPER_OXIDE))
+      .unlockedBy("copper", has(COPPER_INGOT))
+      .save(output);
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(POWDER_IRON_ORE))
+      .result(item(IRON_OXIDE))
+      .unlockedBy("iron", has(POWDER_IRON_ORE.item()))
+      .save(output);
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(POWDER_LEAD))
+      .result(item(LEAD_OXIDE)).byproduct(item(URANIUM_NUGGET))
+      .fluidIngredient(fluidIng(Fluids.WATER, 100))
+      .resultFluid(fluid(ReagenicaFluids.SULFURIC_ACID, 100))
+      .unlockedBy("powder_lead", has(POWDER_LEAD.item()))
+      .save(output);
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(SALT))
+      .resultFluid(fluid(ReagenicaFluids.SODIUM_CHLORIDE_MELT, 100))
+      .unlockedBy("salt", has(SALT.item()))
+      .save(output);
+    HeatFurnaceRecipeBuilder.furnace(items, RecipeCategory.MISC)
+      .ingredient(single(ReagenicaItems.SULFUR))
+      .fluidIngredient(fluidIng(Fluids.WATER, 100))
+      .resultFluid(fluid(ReagenicaFluids.SULFURIC_ACID, 100))
+      .unlockedBy("sulfur", has(ReagenicaItems.SULFUR.item()))
       .save(output);
   }
   private ResourceKey<Recipe<?>> path(String category, String name){

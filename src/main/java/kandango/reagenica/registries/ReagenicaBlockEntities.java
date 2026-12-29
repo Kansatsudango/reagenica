@@ -4,6 +4,7 @@ import kandango.reagenica.Reagenica;
 import kandango.reagenica.blockentity.CookingPotBlockEntity;
 import kandango.reagenica.blockentity.CrusherBlockEntity;
 import kandango.reagenica.blockentity.FuelGeneratorBlockEntity;
+import kandango.reagenica.blockentity.HeatFurnaceBlockEntity;
 import kandango.reagenica.blockentity.OnsenFillerBlockEntity;
 import kandango.reagenica.blockentity.OnsenGeneratorBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -33,5 +34,9 @@ public class ReagenicaBlockEntities {
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrusherBlockEntity>> CRUSHER = 
               BLOCK_ENTITIES.register("crusher", 
               () -> new BlockEntityType<>(CrusherBlockEntity::new , ReagenicaBlocks.CRUSHER.block().get())
+            );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatFurnaceBlockEntity>> HEAT_FURNACE = 
+              BLOCK_ENTITIES.register("heat_furnace", 
+              () -> new BlockEntityType<>(HeatFurnaceBlockEntity::new , ReagenicaBlocks.HEAT_FURNACE.block().get())
             );
 }
